@@ -1,18 +1,18 @@
-Name:       fishedin
+Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
 Version:    0.1.0
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 BuildArch:  noarch
-URL:        https://github.com/solboki/fishedin
+URL:        https://github.com/solboki/harbour-fishedin
 Source0:    %{name}-%{version}.tar.gz
 Requires:   sailfishsilica-qt5
+Requires:   libsailfishapp-launcher
 Requires:   pyotherside-qml-plugin-python3-qt5
-Requires:   python3-base
 Requires:   python3-sqlite
 Requires:   sailfish-components-webview-qt5
 Requires:   nemo-qml-plugin-notifications-qt5
-Requires:   sailjail
+Requires:   nemo-qml-plugin-dbus-qt5
 AutoReqProv: no
 
 # No compiled code: no post-processing, and the phone's own Python writes
@@ -39,12 +39,12 @@ install -d %{buildroot}%{_datadir}/%{name}/qml/cover
 install -d %{buildroot}%{_datadir}/%{name}/qml/icons
 install -m 644 qml/icons/*.svg qml/icons/*.png %{buildroot}%{_datadir}/%{name}/qml/icons/
 install -d %{buildroot}%{_datadir}/%{name}/python
-install -m 644 qml/fishedin.qml %{buildroot}%{_datadir}/%{name}/qml/
+install -m 644 qml/harbour-fishedin.qml %{buildroot}%{_datadir}/%{name}/qml/
 install -m 644 qml/pages/*.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
 install -m 644 qml/components/*.qml %{buildroot}%{_datadir}/%{name}/qml/components/
 install -m 644 qml/cover/*.qml %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 python/*.py python/*.json %{buildroot}%{_datadir}/%{name}/python/
-install -D -m 644 fishedin.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
+install -D -m 644 harbour-fishedin.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
 for s in 86 108 128 172; do
     install -D -m 644 icons/$s.png %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/%{name}.png
 done

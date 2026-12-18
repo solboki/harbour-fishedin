@@ -49,8 +49,8 @@ Q_CONVERSATIONS_BY_RECIPIENTS = "messengerConversations.63990ee9d2202d495e1dbbbb
 Q_MESSAGES_BY_ANCHOR = "messengerMessages.d8ea76885a52fd5dc5c317078ab7c977"
 Q_TYPEAHEAD = "voyagerMessagingDashMessagingTypeahead.7f566173ac0c94b510b3dc2b2a6763d4"
 
-DATA_DIR = os.path.expanduser("~/.local/share/fr.solodki/fishedin")
-CACHE_DIR = os.path.expanduser("~/.cache/fr.solodki/fishedin")
+DATA_DIR = os.path.expanduser("~/.local/share/fr.solodki/harbour-fishedin")
+CACHE_DIR = os.path.expanduser("~/.cache/fr.solodki/harbour-fishedin")
 SESSION_FILE = os.path.join(DATA_DIR, "session.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -102,7 +102,7 @@ def read_webview_cookies(profile_dirs):
                 if attempt == "direct":
                     uri = "file:%s?mode=ro" % urllib.parse.quote(path)
                 else:
-                    tmp = tempfile.mkdtemp(prefix="fishedin-")
+                    tmp = tempfile.mkdtemp(prefix="harbour-fishedin-")
                     for suffix in ("", "-wal", "-shm"):
                         if os.path.exists(path + suffix):
                             shutil.copy(path + suffix, os.path.join(tmp, "c.sqlite" + suffix))

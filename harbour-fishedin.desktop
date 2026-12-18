@@ -2,11 +2,11 @@
 Type=Application
 Name=FishedIn
 Comment=Client natif pour LinkedIn
-Icon=fishedin
-Exec=/usr/bin/sailfish-qml fishedin
+Icon=harbour-fishedin
+Exec=/usr/bin/sailfish-qml harbour-fishedin
 X-Nemo-Application-Type=silica-qt5
 
 [X-Sailjail]
 Permissions=Internet;WebView;Audio
 OrganizationName=fr.solodki
-ApplicationName=fishedin
+ApplicationName=harbour-fishedin

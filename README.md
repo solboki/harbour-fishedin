@@ -20,7 +20,7 @@ account that uses it. FishedIn is not affiliated with LinkedIn.
 
 You log in on LinkedIn's own page, shown in a web view: the application
 never sees your password. It keeps the session cookies in
-`~/.local/share/fr.solodki/fishedin/session.json`, readable by you only.
+`~/.local/share/fr.solodki/harbour-fishedin/session.json`, readable by you only.
 
 ## How it is built
 

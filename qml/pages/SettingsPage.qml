@@ -39,7 +39,7 @@ Page {
                 height: width
                 sourceSize.width: width
                 sourceSize.height: height
-                source: Qt.resolvedUrl("../icons/fishedin.png")
+                source: Qt.resolvedUrl("../icons/harbour-fishedin.png")
             }
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
