@@ -4,12 +4,22 @@ A native LinkedIn client for Sailfish OS: Silica pages, not a wrapped web
 site.
 
 - **Messaging**: conversations, sending, read state, live delivery and
-  system notifications while the application runs.
+  system notifications.
 - **News feed**: publications with pictures, shared publications,
   reactions and comments.
-- **Notifications**, **search** for people and companies, **profiles**.
+- **Notifications**, opened in the application's own pages.
+- **Network**: invitations and connections; **profiles** and a search for
+  people by name; **who viewed your profile**.
+- **Jobs**: suggestions, search and offers.
 - **Games**: LinkedIn's daily games (Zip, Tango, Queens...), played in
   LinkedIn's own page inside the application.
+
+## Packages
+
+- `harbour-fishedin` (noarch): the application.
+- `fishedin-service` (aarch64, armv7hl), optional: a small background
+  service, written in Rust, that shows a notification for each message
+  received while the application is closed.
 
 ## Unofficial, at your own risk
 
@@ -27,9 +37,10 @@ never sees your password. It keeps the session cookies in
 - `qml/`: the interface (Sailfish Silica).
 - `python/linkedin.py`: the client, standard library only.
 - `python/backend.py`: the bridge between the two (PyOtherSide).
+- `service/`: the background service (Rust).
 
-The package is a `noarch` RPM; `./make-dist.sh` builds it on a Debian or
-Ubuntu computer, and GitHub Actions on every push.
+`./make-dist.sh` builds the application package on a Debian or Ubuntu
+computer; GitHub Actions builds both packages on every push.
 
 During development the client has a command line, once logged in:
 
