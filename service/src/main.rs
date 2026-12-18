@@ -406,6 +406,12 @@ fn main() {
             std::process::exit(1);
         }
     };
+    // Shows a sample notification and exits: checks the path to the screen
+    // without waiting for a real message.
+    if std::env::args().any(|argument| argument == "--test-notification") {
+        notify(&bus, "FishedIn", "Notification d'essai du service");
+        return;
+    }
     let never = AtomicBool::new(false);
     let mut seen: VecDeque<String> = VecDeque::new();
     let mut refused = String::new(); // li_at of the session LinkedIn refused
