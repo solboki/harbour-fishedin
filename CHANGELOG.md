@@ -6,6 +6,7 @@
   search, profile views) is in the pull-down menu of every page.
 - Settings: choose which sections are in the bottom bar, and their order.
 - New briefcase (jobs) and eye (profile views) icons.
+- New application icon (package release 2).
 
 ## 0.1.0
 
