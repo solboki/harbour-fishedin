@@ -100,10 +100,9 @@ Page {
 
         header: PageHeader { title: page.title }
 
-        PullDownMenu {
+        MainMenu {
             busy: page.busy
-            MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("ProfileViewsPage.qml")) }
-            MenuItem { text: "Accueil"; onClicked: app.goHome() }
+            canRefresh: false
             MenuItem { text: "Actualiser"; onClicked: page.load(false) }
             MenuItem { text: "Messages précédents"; visible: page.more; onClicked: page.load(true) }
         }

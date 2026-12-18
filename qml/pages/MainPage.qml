@@ -1,4 +1,4 @@
-// The five sections of the application, behind a bar of tabs.
+// The sections chosen for the bottom bar, behind a bar of tabs.
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "../components"
@@ -7,30 +7,28 @@ Page {
     id: page
 
     property int tab: 0
-    readonly property var tabs: [
-        { icon: "icon-m-home", source: "FeedView.qml" },
-        { icon: Qt.resolvedUrl("../icons/network.svg"), source: "NetworkView.qml" },
-        { icon: "icon-m-message", source: "ConversationsView.qml" },
-        { icon: "icon-m-notifications", source: "NotificationsView.qml" },
-        { icon: Qt.resolvedUrl("../icons/puzzle.svg"), source: "GamesView.qml" }
-    ]
+    readonly property var tabs: app.bar       // keys of the sections, in order
 
-    // Whether a tab has something new to show.
-    function fresh(index) {
-        return index === 1 ? app.newInvitations
-             : index === 2 ? app.unreadMessages > 0
-             : index === 3 ? app.newNotifications
-             : index === 4 ? app.gamesPlayed.length < app.games.length : false
+    onTabsChanged: tab = 0
+    Component.onCompleted: app.mainPage = page
+
+    // Whether a section has something new to show.
+    function fresh(key) {
+        return key === "network" ? app.newInvitations
+             : key === "messages" ? app.unreadMessages > 0
+             : key === "notifications" ? app.newNotifications
+             : key === "games" ? app.gamesPlayed.length < app.games.length : false
     }
 
     Connections {
         target: app
-        onHomeRequested: page.select(0)
         onTabRequested: page.select(index)
     }
 
     function select(index) {
-        views.itemAt(index).used = true
+        var loader = views.itemAt(index)
+        if (!loader) return
+        loader.used = true
         tab = index
     }
 
@@ -47,7 +45,7 @@ Page {
                 anchors.fill: parent
                 active: used && app.me !== null
                 visible: page.tab === index
-                source: Qt.resolvedUrl("../components/" + modelData.source)
+                source: Qt.resolvedUrl("../components/" + app.section(modelData).source)
                 // `current`: the section is the one on screen.
                 onLoaded: item.current = Qt.binding(function() { return page.tab === index })
             }
@@ -100,8 +98,7 @@ Page {
                     Icon {
                         id: icon
                         anchors.centerIn: parent
-                        source: modelData.icon.indexOf("icon-") === 0 ? "image://theme/" + modelData.icon
-                                                                        : modelData.icon
+                        source: app.section(modelData).icon
                         width: Theme.iconSizeMedium
                         height: width
                         sourceSize.width: width
@@ -112,7 +109,7 @@ Page {
                     Dot {
                         anchors { horizontalCenter: icon.right; verticalCenter: icon.top
                                   verticalCenterOffset: Theme.paddingSmall }
-                        visible: page.fresh(index)
+                        visible: page.fresh(modelData)
                     }
                 }
             }

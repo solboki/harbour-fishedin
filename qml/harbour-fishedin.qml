@@ -19,13 +19,62 @@ ApplicationWindow {
     // uses for linkedin.com): LinkedIn then serves its mobile layout.
     readonly property string mobileUserAgent: "Mozilla/5.0 (Android 8.1.0; U; Mobile; rv:115.0) Gecko/115.0 Firefox/115.0"
 
-    signal homeRequested()
     signal tabRequested(int index)
 
-    // Back to the main page, on the news feed.
+    // Every section of the application. Those named in `bar` are the tabs of
+    // the bottom bar, in that order; the others open as pages from the menu.
+    readonly property var sections: [
+        { key: "feed", title: "Accueil", icon: "image://theme/icon-m-home", source: "FeedView.qml" },
+        { key: "network", title: "Réseau", icon: Qt.resolvedUrl("icons/network.svg"), source: "NetworkView.qml" },
+        { key: "messages", title: "Messagerie", icon: "image://theme/icon-m-message", source: "ConversationsView.qml" },
+        { key: "notifications", title: "Notifications", icon: "image://theme/icon-m-notifications", source: "NotificationsView.qml" },
+        { key: "games", title: "Jeux", icon: Qt.resolvedUrl("icons/puzzle.svg"), source: "GamesView.qml" },
+        { key: "jobs", title: "Emploi", icon: Qt.resolvedUrl("icons/briefcase.svg"), source: "JobsView.qml" },
+        { key: "search", title: "Recherche", icon: "image://theme/icon-m-search", source: "SearchView.qml" },
+        { key: "views", title: "Vues du profil", icon: Qt.resolvedUrl("icons/eye.svg"), source: "ProfileViewsView.qml" }
+    ]
+    readonly property int barMaximum: 6
+    property var bar: ["feed", "network", "messages", "notifications", "games"]
+    property var mainPage: null       // set by the main page
+
+    function section(key) {
+        for (var i = 0; i < sections.length; i++) if (sections[i].key === key) return sections[i]
+        return sections[0]
+    }
+
+    // Keeps the known keys, once each, within the allowed number.
+    function cleanBar(keys) {
+        var out = []
+        for (var i = 0; keys && i < keys.length; i++)
+            if (section(keys[i]).key === keys[i] && out.indexOf(keys[i]) < 0 && out.length < barMaximum)
+                out.push(keys[i])
+        return out
+    }
+
+    function setBar(keys) {
+        var clean = cleanBar(keys)
+        if (clean.length === 0) return
+        bar = clean
+        request("set_bar", [clean])
+    }
+
+    // Shows a section: its tab when it is in the bottom bar, a page otherwise.
+    // With options (a search to run, say) it is always a page, on top of the
+    // current one.
+    function openSection(key, options) {
+        var index = bar.indexOf(key)
+        if (!options && index >= 0) {
+            pageStack.pop(null)
+            tabRequested(index)
+        } else if (options || pageStack.currentPage === mainPage) {
+            pageStack.push(Qt.resolvedUrl("pages/SectionPage.qml"), { section: key, options: options || {} })
+        } else {
+            pageStack.replaceAbove(mainPage, Qt.resolvedUrl("pages/SectionPage.qml"), { section: key })
+        }
+    }
+
     function goHome() {
-        pageStack.pop(null)
-        homeRequested()
+        openSection("feed")
     }
 
     property var me: null             // profile of the logged-in user
@@ -132,23 +181,20 @@ ApplicationWindow {
         } else if ((m = /^\/jobs\/view\/(\d+)/.exec(path)) || (m = /[?&]currentJobId=(\d+)/.exec(path))) {
             pageStack.push(Qt.resolvedUrl("pages/JobPage.qml"), { jobId: m[1] })
         } else if (/^\/jobs\/(search|search-results|collections)?\/?(\?|$)/.test(path) || /^\/jobs\/?$/.test(path)) {
-            pageStack.push(Qt.resolvedUrl("pages/JobsPage.qml"), { keywords: parameter(path, "keywords") })
+            var keywords = parameter(path, "keywords")
+            if (keywords) openSection("jobs", { keywords: keywords })
+            else openSection("jobs")
         } else if (/^\/(analytics|me)\/profile-views/.test(path)) {
-            pageStack.push(Qt.resolvedUrl("pages/ProfileViewsPage.qml"))
+            openSection("views")
         } else if (/^\/games\/?(\?|$)/.test(path)) {
-            showTab(4)
+            openSection("games")
         } else if (/^\/mynetwork\//.test(path)) {
-            showTab(1)
+            openSection("network")
         } else if (/^\/messaging\//.test(path)) {
-            showTab(2)
+            openSection("messages")
         } else {
             openWeb(u, title)
         }
-    }
-
-    function showTab(index) {
-        pageStack.pop(null)
-        tabRequested(index)
     }
 
     function openProfileOrWeb(url) {
@@ -200,9 +246,15 @@ ApplicationWindow {
                 var cb = app._callbacks[id]
                 delete app._callbacks[id]
                 if (!cb) return
-                if (ok) { if (cb[0]) cb[0](data) }
-                else if (cb[1]) cb[1](data)
-                else console.log("request failed: " + JSON.stringify(data))
+                // The page or tab that asked may be gone by now (the bottom
+                // bar was rearranged, say): its answer is then dropped.
+                try {
+                    if (ok) { if (cb[0]) cb[0](data) }
+                    else if (cb[1]) cb[1](data)
+                    else console.log("request failed: " + JSON.stringify(data))
+                } catch (e) {
+                    console.log("answer dropped: " + e)
+                }
             })
             setHandler("event", function(kind, data) {
                 if (kind === "connected") app.online = true
@@ -231,8 +283,16 @@ ApplicationWindow {
             importModule("backend", function() {
                 app.request("start", [], function(me) {
                     app.started = true
-                    if (me) app.me = me
-                    else app.showLogin(false)
+                    if (me) {
+                        // The bar first: the main page builds its tabs once.
+                        app.request("settings", [], function(saved) {
+                            var keys = app.cleanBar(saved.bar)
+                            if (keys.length > 0) app.bar = keys
+                            app.me = me
+                        }, function() { app.me = me })
+                    } else {
+                        app.showLogin(false)
+                    }
                 }, function(error) {
                     app.started = true
                     if (error.auth) app.showLogin(false)

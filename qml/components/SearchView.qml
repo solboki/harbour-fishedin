@@ -5,6 +5,7 @@ import Sailfish.Silica 1.0
 SilicaListView {
     id: view
 
+    property bool current      // set by the page or tab that shows this section
     property bool busy
     property string error
     property string keywords
@@ -24,10 +25,9 @@ SilicaListView {
 
     model: ListModel { id: results }
 
-    PullDownMenu {
+    MainMenu {
         busy: view.busy
-        MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/ProfileViewsPage.qml")) }
-        MenuItem { text: "Accueil"; onClicked: app.goHome() }
+        canRefresh: false
     }
 
     header: Column {

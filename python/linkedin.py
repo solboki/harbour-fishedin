@@ -1111,6 +1111,15 @@ class Client:
         with open(os.path.join(DATA_DIR, "state.json"), "w") as f:
             json.dump(state, f)
 
+    def settings(self):
+        return {"bar": self._state().get("bar") or []}
+
+    def set_bar(self, keys):
+        """Remembers which sections are in the bottom bar, in order."""
+        state = self._state()
+        state["bar"] = [str(k) for k in keys]
+        self._save_state(state)
+
     def badges(self, with_messages=False):
         """What is new since the user last looked at each section.
 

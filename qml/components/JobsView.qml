@@ -1,10 +1,11 @@
 // Job offers: LinkedIn's suggestions, or a search by keywords.
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import "../components"
 
-Page {
+Item {
     id: page
+
+    property bool current      // set by the page or tab that shows this section
 
     property bool busy
     property string error
@@ -34,10 +35,9 @@ Page {
         anchors.fill: parent
         model: ListModel { id: jobs }
 
-        PullDownMenu {
+        MainMenu {
             busy: page.busy
-            MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("ProfileViewsPage.qml")) }
-            MenuItem { text: "Accueil"; onClicked: app.goHome() }
+            canRefresh: false
             MenuItem { text: "Actualiser"; onClicked: page.load(false) }
         }
 
@@ -59,7 +59,7 @@ Page {
         delegate: ListItem {
             id: item
             contentHeight: Math.max(Theme.itemSizeLarge, column.height + 2 * Theme.paddingMedium)
-            onClicked: pageStack.push(Qt.resolvedUrl("JobPage.qml"),
+            onClicked: pageStack.push(Qt.resolvedUrl("../pages/JobPage.qml"),
                                       { jobId: model.id, title: model.title, company: model.company,
                                         location: model.location, picture: model.picture })
             Avatar {

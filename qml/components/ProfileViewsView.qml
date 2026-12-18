@@ -1,10 +1,11 @@
 // Who viewed the member's profile.
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import "../components"
 
-Page {
+Item {
     id: page
+
+    property bool current      // set by the page or tab that shows this section
 
     property bool busy
     property string error
@@ -39,9 +40,9 @@ Page {
         anchors.fill: parent
         model: ListModel { id: viewers }
 
-        PullDownMenu {
+        MainMenu {
             busy: page.busy
-            MenuItem { text: "Accueil"; onClicked: app.goHome() }
+            canRefresh: false
             MenuItem { text: "Actualiser"; onClicked: page.load() }
         }
 
@@ -77,7 +78,7 @@ Page {
             id: item
             contentHeight: Math.max(Theme.itemSizeLarge, column.height + 2 * Theme.paddingMedium)
             enabled: model.known
-            onClicked: pageStack.push(Qt.resolvedUrl("ProfilePage.qml"), { identity: model.identity })
+            onClicked: pageStack.push(Qt.resolvedUrl("../pages/ProfilePage.qml"), { identity: model.identity })
             Avatar {
                 id: avatar
                 x: Theme.horizontalPageMargin

@@ -28,10 +28,9 @@ Page {
         anchors.fill: parent
         contentHeight: column.height + Theme.paddingLarge
 
-        PullDownMenu {
+        MainMenu {
             busy: page.busy
-            MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("ProfileViewsPage.qml")) }
-            MenuItem { text: "Accueil"; onClicked: app.goHome() }
+            canRefresh: false
             MenuItem {
                 text: "Copier le lien"
                 onClicked: Clipboard.text = "https://www.linkedin.com/jobs/view/" + page.jobId + "/"
