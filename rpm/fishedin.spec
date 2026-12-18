@@ -1,0 +1,60 @@
+Name:       fishedin
+Summary:    Native LinkedIn client for Sailfish OS
+Version:    0.1.0
+Release:    %{?release_override}%{!?release_override:1}
+License:    AGPLv3+
+BuildArch:  noarch
+URL:        https://github.com/solboki/fishedin
+Source0:    %{name}-%{version}.tar.gz
+Requires:   sailfishsilica-qt5
+Requires:   pyotherside-qml-plugin-python3-qt5
+Requires:   python3-base
+Requires:   python3-sqlite
+Requires:   sailfish-components-webview-qt5
+Requires:   nemo-qml-plugin-notifications-qt5
+Requires:   sailjail
+AutoReqProv: no
+
+# No compiled code: no post-processing, and the phone's own Python writes
+# its .pyc files.
+%global __os_install_post %{nil}
+%global __brp_python_bytecompile %{nil}
+%global debug_package %{nil}
+
+%description
+Messaging with live notifications, news feed, notifications, search and
+profiles of LinkedIn in native Sailfish pages, plus LinkedIn's daily games.
+Unofficial: it talks to the private API of LinkedIn's web site with the
+session of a login made in LinkedIn's own page.
+
+%prep
+%setup -q
+
+%build
+
+%install
+install -d %{buildroot}%{_datadir}/%{name}/qml/pages
+install -d %{buildroot}%{_datadir}/%{name}/qml/components
+install -d %{buildroot}%{_datadir}/%{name}/qml/cover
+install -d %{buildroot}%{_datadir}/%{name}/qml/icons
+install -m 644 qml/icons/*.svg qml/icons/*.png %{buildroot}%{_datadir}/%{name}/qml/icons/
+install -d %{buildroot}%{_datadir}/%{name}/python
+install -m 644 qml/fishedin.qml %{buildroot}%{_datadir}/%{name}/qml/
+install -m 644 qml/pages/*.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+install -m 644 qml/components/*.qml %{buildroot}%{_datadir}/%{name}/qml/components/
+install -m 644 qml/cover/*.qml %{buildroot}%{_datadir}/%{name}/qml/cover/
+install -m 644 python/*.py python/*.json %{buildroot}%{_datadir}/%{name}/python/
+install -D -m 644 fishedin.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
+for s in 86 108 128 172; do
+    install -D -m 644 icons/$s.png %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/%{name}.png
+done
+
+%files
+%license LICENSE
+%{_datadir}/%{name}
+%{_datadir}/applications/%{name}.desktop
+%{_datadir}/icons/hicolor/*/apps/%{name}.png
+
+%changelog
+* Fri Dec 18 2026 Boris Solodki <solboki@solodki.fr> - 0.1.0-1
+- First version: messaging, feed, notifications, search, profiles, games.

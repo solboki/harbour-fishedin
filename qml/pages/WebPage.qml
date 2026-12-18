@@ -1,0 +1,71 @@
+// A LinkedIn page shown as is, with the session of the login page: used
+// for the games and for what the native pages do not cover.
+//
+// LinkedIn gets the mobile browser identity Sailfish Browser itself uses
+// for it: with a desktop identity the page is laid out 980 pixels wide and
+// keeps rescaling. The page is locked in portrait and cannot be swiped
+// away, so that the drags of the games reach the games; the header has
+// buttons instead.
+import QtQuick 2.6
+import Sailfish.Silica 1.0
+import Sailfish.WebView 1.0
+import Sailfish.WebEngine 1.0
+
+WebViewPage {
+    id: page
+
+    property string address
+    property string title
+
+    allowedOrientations: Orientation.Portrait
+    backNavigation: false
+
+    Component.onCompleted: WebEngineSettings.setPreference(
+        "ui.systemUsesDarkTheme", Theme.colorScheme === Theme.LightOnDark ? 1 : 0)
+
+    PageHeader {
+        id: header
+        title: page.title || web.title
+        leftMargin: buttons.width + Theme.paddingLarge
+    }
+    Row {
+        id: buttons
+        x: Theme.paddingMedium
+        anchors.verticalCenter: header.verticalCenter
+        IconButton {
+            icon.source: "image://theme/icon-m-back"
+            onClicked: web.canGoBack ? web.goBack() : pageStack.pop()
+        }
+        IconButton {
+            icon.source: "image://theme/icon-m-home"
+            onClicked: app.goHome()
+        }
+        IconButton {
+            icon.source: web.loading ? "image://theme/icon-m-reset" : "image://theme/icon-m-refresh"
+            onClicked: web.loading ? web.stop() : web.reload()
+        }
+    }
+
+    WebView {
+        id: web
+        // A fixed height: the page shrinks when the keyboard opens, and a
+        // web view that followed it would lay the game out again at each
+        // key press. The engine is told about the keyboard by itself and
+        // scrolls the content instead.
+        y: header.height
+        width: parent.width
+        height: Screen.height - header.height
+        httpUserAgent: app.mobileUserAgent
+        url: page.address
+        // Links meant for a new window (results, leaderboards): same view.
+        onLinkClicked: web.load(url)
+    }
+
+    Rectangle {
+        anchors.top: web.top
+        width: parent.width * web.loadProgress / 100
+        height: Theme.paddingSmall
+        color: Theme.highlightColor
+        visible: web.loading
+    }
+}
