@@ -26,6 +26,7 @@ SilicaListView {
 
     PullDownMenu {
         busy: view.busy
+        MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/ProfileViewsPage.qml")) }
         MenuItem { text: "Accueil"; onClicked: app.goHome() }
     }
 

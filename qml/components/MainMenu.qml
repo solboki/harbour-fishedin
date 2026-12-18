@@ -7,6 +7,7 @@ PullDownMenu {
     signal refresh()
 
     MenuItem { text: "Paramètres"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/SettingsPage.qml")) }
+    MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/ProfileViewsPage.qml")) }
     MenuItem { text: "Emploi"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/JobsPage.qml")) }
     MenuItem { text: "Recherche"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/SearchPage.qml")) }
     MenuItem { text: "Accueil"; onClicked: app.goHome() }

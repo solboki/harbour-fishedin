@@ -40,6 +40,7 @@ Page {
 
         PullDownMenu {
             busy: page.busy
+            MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("ProfileViewsPage.qml")) }
             MenuItem { text: "Accueil"; onClicked: app.goHome() }
             MenuItem { text: "Ouvrir dans LinkedIn"; onClicked: app.openWeb(page.address) }
             MenuItem {

@@ -978,6 +978,65 @@ class Client:
             })
         return {"items": out, "next": start + count, "more": len(order) >= count}
 
+    def profile_views(self):
+        """Who viewed the member's profile: the count over the period and the
+        viewers LinkedIn agrees to show (some are anonymous or aggregated)."""
+        data = self.get("/identity/wvmpCards", name="profile-views")
+        inc = Included(data)
+        result = {"views": 0, "change": 0, "period": "", "items": []}
+        # The summary lists the latest viewers; the other insight cards (notable
+        # viewers, by company, by job title, by source) name some more.
+        order = []
+        for item in inc.items:
+            if not item.get("$type", "").endswith(".WvmpCard"):
+                continue
+            for wrapper in (item.get("value") or {}).get("insightCards") or []:
+                insight = wrapper.get("value") or {}
+                if insight.get("$type", "").endswith("WvmpSummaryInsightCard"):
+                    result["views"] = insight.get("numViews") or 0
+                    result["change"] = insight.get("numViewsChangeInPercentage") or 0
+                    result["period"] = insight.get("timeFrame") or ""
+                order += [u for u in insight.get("*cards") or [] if u not in order]
+        cards = [inc.by_urn[u] for u in order if u in inc.by_urn] or [
+            i for i in inc.items if i.get("$type", "").endswith(".me.Card")]
+        seen = set()
+        for card in cards:
+            value = card.get("value") or {}
+            viewer = value.get("viewer") or {}
+            entry = {"name": "", "headline": "", "picture": "", "profileId": "", "identity": "",
+                     "degree": "", "note": "", "time": value.get("viewedAt") or 0, "known": False}
+            mini = inc.get(viewer.get("profile") or {}, "miniProfile")
+            if mini:
+                entry["name"] = ("%s %s" % (mini.get("firstName") or "", mini.get("lastName") or "")).strip()
+                entry["headline"] = mini.get("occupation") or ""
+                entry["picture"] = inc.find_image(mini.get("picture"), 200)
+                entry["profileId"] = urn_id(mini.get("entityUrn"))
+                entry["identity"] = mini.get("publicIdentifier") or entry["profileId"]
+                entry["known"] = True
+                distance = ((viewer.get("profile") or {}).get("distance") or {}).get("value") or ""
+                entry["degree"] = {"DISTANCE_1": "1er", "DISTANCE_2": "2e", "DISTANCE_3": "3e"}.get(distance, "")
+            elif viewer.get("obfuscationString"):
+                # A member in private mode: LinkedIn only gives a description.
+                entry["name"] = viewer["obfuscationString"]
+                entry["headline"] = (viewer.get("occupation") or {}).get("entityName") or ""
+                entry["picture"] = inc.find_image(viewer.get("organizationLogo"), 200)
+            else:
+                entry["name"] = text_of(value.get("headline"))
+            notes = [text_of((i.get("value") or {}).get("relevanceReason"))
+                     for i in value.get("insights") or []]
+            insight = (value.get("insight") or {}).get("value") or {}
+            notes.append(text_of(insight.get("headline")))
+            common = insight.get("numConnectionsInCommon") or 0
+            if common:
+                notes.append("%d relation%s en commun" % (common, "s" if common > 1 else ""))
+            entry["note"] = " · ".join(n for n in notes if n)
+            key = entry["profileId"] or card.get("entityUrn")
+            if entry["name"] and key not in seen:
+                seen.add(key)
+                result["items"].append(entry)
+        result["items"].sort(key=lambda e: -e["time"])
+        return result
+
     # -- jobs -----------------------------------------------------------
 
     def jobs(self, keywords="", start=0, count=20):

@@ -133,6 +133,8 @@ ApplicationWindow {
             pageStack.push(Qt.resolvedUrl("pages/JobPage.qml"), { jobId: m[1] })
         } else if (/^\/jobs\/(search|search-results|collections)?\/?(\?|$)/.test(path) || /^\/jobs\/?$/.test(path)) {
             pageStack.push(Qt.resolvedUrl("pages/JobsPage.qml"), { keywords: parameter(path, "keywords") })
+        } else if (/^\/(analytics|me)\/profile-views/.test(path)) {
+            pageStack.push(Qt.resolvedUrl("pages/ProfileViewsPage.qml"))
         } else if (/^\/games\/?(\?|$)/.test(path)) {
             showTab(4)
         } else if (/^\/mynetwork\//.test(path)) {

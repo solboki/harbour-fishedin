@@ -8,6 +8,7 @@ Page {
         contentHeight: column.height + Theme.paddingLarge
 
         PullDownMenu {
+            MenuItem { text: "Vues du profil"; onClicked: pageStack.push(Qt.resolvedUrl("ProfileViewsPage.qml")) }
             MenuItem { text: "Accueil"; onClicked: app.goHome() }
         }
 
