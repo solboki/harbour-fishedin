@@ -14,7 +14,7 @@ ApplicationWindow {
     // session cookies to the browser that logged in.
     readonly property string userAgent: "Mozilla/5.0 (X11; Linux x86_64; rv:115.0) Gecko/20100101 Firefox/115.0"
 
-    readonly property string version: "0.1.0"    // keep equal to rpm/harbour-fishedin.spec
+    readonly property string version: "0.2.0"    // keep equal to rpm/harbour-fishedin.spec
     // Identity sent by the embedded LinkedIn pages (the one Sailfish Browser
     // uses for linkedin.com): LinkedIn then serves its mobile layout.
     readonly property string mobileUserAgent: "Mozilla/5.0 (Android 8.1.0; U; Mobile; rv:115.0) Gecko/115.0 Firefox/115.0"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Every section (feed, network, messaging, notifications, games, jobs,
+  search, profile views) is in the pull-down menu of every page.
+- Settings: choose which sections are in the bottom bar, and their order.
+- New briefcase (jobs) and eye (profile views) icons.
+
 ## 0.1.0
 
 - First version: messaging with live notifications, news feed with
