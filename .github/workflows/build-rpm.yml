@@ -42,6 +42,30 @@ jobs:
           rpm -qpR dist/*.rpm
           (cd dist && sha256sum *.rpm > SHA256SUMS)
 
+      # The background service is a Rust program, cross-compiled here because
+      # the phone has no Rust toolchain. It links only to glibc (TLS is rustls),
+      # and the runner's glibc is older than the one of Sailfish OS 5.
+      - name: Build the background service
+        run: |
+          sudo apt-get install -y -q gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
+          rustup target add aarch64-unknown-linux-gnu armv7-unknown-linux-gnueabihf
+          export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
+          export CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=arm-linux-gnueabihf-gcc
+          export CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc
+          export CC_armv7_unknown_linux_gnueabihf=arm-linux-gnueabihf-gcc
+          if [ "${GITHUB_REF#refs/tags/v}" = "$GITHUB_REF" ]; then
+            export RELEASE=0.ci${{ github.run_number }}
+          fi
+          cd service
+          cargo build --release --target aarch64-unknown-linux-gnu
+          cargo build --release --target armv7-unknown-linux-gnueabihf
+          ./make-rpm.sh aarch64 target/aarch64-unknown-linux-gnu/release/fishedin-service
+          ./make-rpm.sh armv7hl target/armv7-unknown-linux-gnueabihf/release/fishedin-service
+          cd ..
+          file service/target/*/release/fishedin-service
+          rpm -qplv dist/fishedin-service-*.rpm
+          (cd dist && sha256sum *.rpm > SHA256SUMS)
+
       - uses: actions/upload-artifact@v4
         with:
           name: harbour-fishedin-run${{ github.run_number }}
