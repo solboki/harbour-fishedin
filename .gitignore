@@ -2,3 +2,5 @@ __pycache__/
 dist/
 rpmbuild/
 *.pyc
+service/target/
+rpmbuild-service/
