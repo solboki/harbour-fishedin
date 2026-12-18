@@ -737,6 +737,17 @@ class Client:
         return {"items": posts, "token": meta.get("paginationToken") or "",
                 "next": start + count}
 
+    def update(self, urn):
+        """One publication, by its urn (urn:li:activity:..., ugcPost, share)."""
+        data = self.get("/feed/updates/" + quote(urn), name="update")
+        posts, _root = self._updates(data)
+        for post in posts:
+            if post["urn"] == urn:
+                return post
+        if posts:
+            return posts[0]
+        raise ApiError(404, "post not found")
+
     def react(self, thread_urn, reaction="LIKE", on=True):
         if on:
             self.post("/voyagerSocialDashReactions", {"reactionType": reaction},

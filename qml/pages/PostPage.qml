@@ -6,7 +6,9 @@ import "../components"
 Page {
     id: page
 
-    property var post
+    property var post: null
+    property string urn            // set instead of post: the page fetches it
+    property string address        // LinkedIn's page for it, when post is not known yet
     property bool liked
     property int likes
     property bool busy
@@ -15,7 +17,7 @@ Page {
 
     function send() {
         var text = input.text.trim()
-        if (text === "" || sending) return
+        if (text === "" || sending || !post) return
         sending = true
         app.request("comment", [post.threadUrn, text], function(c) {
             sending = false
@@ -29,6 +31,15 @@ Page {
     function load() {
         busy = true
         error = ""
+        if (!post) {
+            app.request("update", [urn], function(p) {
+                liked = p.liked
+                likes = p.likes
+                post = p
+                load()
+            }, function(e) { busy = false; error = e.message })
+            return
+        }
         app.request("comments", [post.urn], function(result) {
             busy = false
             comments.clear()
@@ -50,18 +61,22 @@ Page {
 
         PullDownMenu {
             MenuItem { text: "Accueil"; onClicked: app.goHome() }
-            MenuItem { text: "Ouvrir dans LinkedIn"; onClicked: app.openWeb(page.post.url) }
-            MenuItem { text: "Copier le lien"; onClicked: Clipboard.text = page.post.url }
+            MenuItem { text: "Ouvrir dans LinkedIn"; onClicked: app.openWeb(page.post ? page.post.url : page.address) }
+            MenuItem { text: "Copier le lien"; onClicked: Clipboard.text = page.post ? page.post.url : page.address }
         }
 
         header: Column {
             width: list.width
             spacing: Theme.paddingLarge
             PageHeader { title: "Publication" }
-            PostItem {
-                post: page.post
-                full: true
-                Component.onCompleted: { liked = page.liked; likes = page.likes }
+            Loader {
+                width: parent.width
+                active: page.post !== null
+                sourceComponent: PostItem {
+                    post: page.post
+                    full: true
+                    Component.onCompleted: { liked = page.liked; likes = page.likes }
+                }
             }
             SectionHeader { text: "Commentaires" }
             BusyIndicator {

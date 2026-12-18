@@ -40,7 +40,7 @@ SilicaListView {
     delegate: ListItem {
         id: item
         contentHeight: Math.max(Theme.itemSizeLarge, column.height + 2 * Theme.paddingMedium)
-        onClicked: if (model.url) app.openWeb(model.url)
+        onClicked: if (model.url) app.openLink(model.url)
         Avatar {
             id: avatar
             x: Theme.horizontalPageMargin

@@ -20,6 +20,7 @@ ApplicationWindow {
     readonly property string mobileUserAgent: "Mozilla/5.0 (Android 8.1.0; U; Mobile; rv:115.0) Gecko/115.0 Firefox/115.0"
 
     signal homeRequested()
+    signal tabRequested(int index)
 
     // Back to the main page, on the news feed.
     function goHome() {
@@ -98,12 +99,58 @@ ApplicationWindow {
         })
     }
 
+    // LinkedIn often gives addresses without the site ("/feed/...").
+    function absolute(url) {
+        var u = String(url || "")
+        return u.charAt(0) === "/" ? "https://www.linkedin.com" + u : u
+    }
+
     function openWeb(url, title) {
-        pageStack.push(Qt.resolvedUrl("pages/WebPage.qml"), { address: url, title: title || "" })
+        pageStack.push(Qt.resolvedUrl("pages/WebPage.qml"), { address: absolute(url), title: title || "" })
+    }
+
+    function parameter(path, name) {
+        var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(path)
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""
+    }
+
+    // Opens a LinkedIn address in the page of the application that shows the
+    // same thing; LinkedIn's own page is the last resort.
+    function openLink(url, title) {
+        var u = absolute(url)
+        if (u === "") return
+        var path = u.replace(/^https?:\/\/([a-z]+\.)?linkedin\.com/, "")
+        var m
+        if (path === u) { openWeb(u, title); return }       // another site
+        var post = parameter(path, "highlightedUpdateUrn")
+        if (post === "" && (m = /^\/feed\/update\/([^\/?#]+)/.exec(path))) post = decodeURIComponent(m[1])
+        if (post === "" && (m = /^\/video\/event\/([^\/?#]+)/.exec(path))) post = decodeURIComponent(m[1])
+        if (post.indexOf("urn:li:") === 0) {
+            pageStack.push(Qt.resolvedUrl("pages/PostPage.qml"), { urn: post, address: u })
+        } else if ((m = /^\/in\/([^\/?#]+)\/?(\?.*)?$/.exec(path))) {
+            pageStack.push(Qt.resolvedUrl("pages/ProfilePage.qml"), { identity: decodeURIComponent(m[1]) })
+        } else if ((m = /^\/jobs\/view\/(\d+)/.exec(path)) || (m = /[?&]currentJobId=(\d+)/.exec(path))) {
+            pageStack.push(Qt.resolvedUrl("pages/JobPage.qml"), { jobId: m[1] })
+        } else if (/^\/jobs\/(search|search-results|collections)?\/?(\?|$)/.test(path) || /^\/jobs\/?$/.test(path)) {
+            pageStack.push(Qt.resolvedUrl("pages/JobsPage.qml"), { keywords: parameter(path, "keywords") })
+        } else if (/^\/games\/?(\?|$)/.test(path)) {
+            showTab(4)
+        } else if (/^\/mynetwork\//.test(path)) {
+            showTab(1)
+        } else if (/^\/messaging\//.test(path)) {
+            showTab(2)
+        } else {
+            openWeb(u, title)
+        }
+    }
+
+    function showTab(index) {
+        pageStack.pop(null)
+        tabRequested(index)
     }
 
     function openProfileOrWeb(url) {
-        if (url) openWeb(url)
+        if (url) openLink(url)
     }
 
     // "il y a 3 h" style timestamp from milliseconds since the epoch.

@@ -23,7 +23,11 @@ Page {
              : index === 4 ? app.gamesPlayed.length < app.games.length : false
     }
 
-    Connections { target: app; onHomeRequested: page.select(0) }
+    Connections {
+        target: app
+        onHomeRequested: page.select(0)
+        onTabRequested: page.select(index)
+    }
 
     function select(index) {
         views.itemAt(index).used = true
