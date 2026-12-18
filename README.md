@@ -21,6 +21,21 @@ site.
   service, written in Rust, that shows a notification for each message
   received while the application is closed.
 
+## Installation
+
+[![Add to Harpoon](add-to-harpoon.png)](https://github.com/JuhaniLehtimaeki/Harpoon)
+
+With [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon), scan this code
+(or add `https://github.com/solboki/harbour-fishedin`): Harpoon installs the
+package and follows its updates.
+
+Or download the RPMs from the [releases page](https://github.com/solboki/harbour-fishedin/releases)
+and install them:
+
+```bash
+devel-su pkcon install-local harbour-fishedin-*.noarch.rpm
+```
+
 ## Unofficial, at your own risk
 
 LinkedIn offers no public API for any of this. FishedIn talks to the private
