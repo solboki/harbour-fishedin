@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The background service was left stopped, until the next restart of the
+  phone, by the update from the two former packages: it now starts again.
+
 ## 0.3.3
 
 - One package: the background service is now part of `harbour-fishedin`

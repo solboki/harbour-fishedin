@@ -1,7 +1,7 @@
 %{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.3.3
+Version:    0.3.4
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 URL:        https://github.com/solboki/harbour-fishedin
@@ -78,7 +78,10 @@ install -d %{buildroot}%{_userunitdir}/user-session.target.wants
 ln -s ../fishedin-service.service %{buildroot}%{_userunitdir}/user-session.target.wants/fishedin-service.service
 install -D -m 644 service/data/fr.solodki.harbour-fishedin.service %{buildroot}%{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
-%post
+# In %posttrans, not %post: when this package replaces the former
+# fishedin-service package, that one's removal script stops the service
+# after %post has run.
+%posttrans
 if command -v systemctl-user >/dev/null 2>&1; then
     systemctl-user daemon-reload >/dev/null 2>&1 || :
     systemctl-user restart fishedin-service.service >/dev/null 2>&1 || :
@@ -102,6 +105,9 @@ exit 0
 %{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
 %changelog
+* Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.4-1
+- The background service starts again after the update from two packages.
+
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.3-1
 - One package: the background service is part of harbour-fishedin.
 - Settings: switch for the notifications while the application is closed.
