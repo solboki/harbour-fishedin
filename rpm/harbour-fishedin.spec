@@ -1,9 +1,9 @@
+%{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
 Version:    0.3.2
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
-BuildArch:  noarch
 URL:        https://github.com/solboki/harbour-fishedin
 Source0:    %{name}-%{version}.tar.gz
 Requires:   sailfishsilica-qt5
@@ -13,6 +13,9 @@ Requires:   python3-sqlite
 Requires:   sailfish-components-webview-qt5
 Requires:   nemo-qml-plugin-notifications-qt5
 Requires:   nemo-qml-plugin-dbus-qt5
+# The background service was a package of its own up to 0.3.2.
+Obsoletes:  fishedin-service <= 0.1.1
+Provides:   fishedin-service = %{version}-%{release}
 AutoReqProv: no
 
 # No compiled code: no post-processing, and the phone's own Python writes
@@ -21,11 +24,18 @@ AutoReqProv: no
 %global __brp_python_bytecompile %{nil}
 %global debug_package %{nil}
 
+# The service binary is built beforehand (cross-compiled, see the workflow):
+# make-dist.sh gives its path as service_binary.
 %description
 Messaging with live notifications, news feed, notifications, search and
 profiles of LinkedIn in native Sailfish pages, plus LinkedIn's daily games.
 Unofficial: it talks to the private API of LinkedIn's web site with the
 session of a login made in LinkedIn's own page.
+
+Comes with a small background service (fishedin-service, a Rust program)
+that keeps LinkedIn's realtime stream open with the session of the
+application and shows a notification for each message received while the
+application is closed.
 
 %prep
 %setup -q
@@ -61,11 +71,35 @@ for s in 86 108 128 172; do
     install -D -m 644 icons/$s.png %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/%{name}.png
 done
 
+# The background service.
+install -D -m 755 %{service_binary} %{buildroot}%{_bindir}/fishedin-service
+install -D -m 644 service/data/fishedin-service.service %{buildroot}%{_userunitdir}/fishedin-service.service
+install -d %{buildroot}%{_userunitdir}/user-session.target.wants
+ln -s ../fishedin-service.service %{buildroot}%{_userunitdir}/user-session.target.wants/fishedin-service.service
+install -D -m 644 service/data/fr.solodki.harbour-fishedin.service %{buildroot}%{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
+
+%post
+if command -v systemctl-user >/dev/null 2>&1; then
+    systemctl-user daemon-reload >/dev/null 2>&1 || :
+    systemctl-user restart fishedin-service.service >/dev/null 2>&1 || :
+fi
+exit 0
+
+%preun
+if [ "$1" -eq 0 ] && command -v systemctl-user >/dev/null 2>&1; then
+    systemctl-user stop fishedin-service.service >/dev/null 2>&1 || :
+fi
+exit 0
+
 %files
 %license LICENSE
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_bindir}/fishedin-service
+%{_userunitdir}/fishedin-service.service
+%{_userunitdir}/user-session.target.wants/fishedin-service.service
+%{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
 %changelog
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.2-1

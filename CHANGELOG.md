@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- One package: the background service is now part of `harbour-fishedin`
+  (aarch64 and armv7hl), which replaces `fishedin-service`.
+
 ## 0.3.2
 
 - New application icon: a tie in the shape of a fish.

@@ -1,5 +1,5 @@
-# Builds the RPM (noarch) on every push and on demand. A vX.Y.Z tag also
-# publishes it in a GitHub Release, with the CHANGELOG.md entry as notes.
+# Builds the RPMs (aarch64, armv7hl) on every push and on demand. A vX.Y.Z tag
+# also publishes them in a GitHub Release, with the CHANGELOG.md entry as notes.
 name: Build RPM
 
 on:
@@ -29,19 +29,6 @@ jobs:
           version=$(awk '/^Version:/ {print $2}' rpm/harbour-fishedin.spec)
           test "v${version}" = "${GITHUB_REF_NAME}"
 
-      # Outside a tag, the run number goes into the package Release so that a
-      # test build is never mistaken for a published version.
-      - name: Build the RPM
-        run: |
-          if [ "${GITHUB_REF#refs/tags/v}" = "$GITHUB_REF" ]; then
-            export RELEASE=0.ci${{ github.run_number }}
-          fi
-          ./make-dist.sh
-          rpm -qpi dist/*.rpm
-          rpm -qplv dist/*.rpm
-          rpm -qpR dist/*.rpm
-          (cd dist && sha256sum *.rpm > SHA256SUMS)
-
       # The background service is a Rust program, cross-compiled here because
       # the phone has no Rust toolchain. It links only to glibc (TLS is rustls),
       # and the runner's glibc is older than the one of Sailfish OS 5.
@@ -53,17 +40,26 @@ jobs:
           export CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=arm-linux-gnueabihf-gcc
           export CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc
           export CC_armv7_unknown_linux_gnueabihf=arm-linux-gnueabihf-gcc
-          if [ "${GITHUB_REF#refs/tags/v}" = "$GITHUB_REF" ]; then
-            export RELEASE=0.ci${{ github.run_number }}
-          fi
           cd service
           cargo build --release --target aarch64-unknown-linux-gnu
           cargo build --release --target armv7-unknown-linux-gnueabihf
-          ./make-rpm.sh aarch64 target/aarch64-unknown-linux-gnu/release/fishedin-service
-          ./make-rpm.sh armv7hl target/armv7-unknown-linux-gnueabihf/release/fishedin-service
-          cd ..
-          file service/target/*/release/fishedin-service
-          rpm -qplv dist/fishedin-service-*.rpm
+          file target/*/release/fishedin-service
+
+      # One package per architecture, application and service together.
+      # Outside a tag, the run number goes into the package Release so that a
+      # test build is never mistaken for a published version.
+      - name: Build the RPMs
+        run: |
+          if [ "${GITHUB_REF#refs/tags/v}" = "$GITHUB_REF" ]; then
+            export RELEASE=0.ci${{ github.run_number }}
+          fi
+          ./make-dist.sh \
+            aarch64=service/target/aarch64-unknown-linux-gnu/release/fishedin-service \
+            armv7hl=service/target/armv7-unknown-linux-gnueabihf/release/fishedin-service
+          rpm -qpi dist/*.rpm
+          rpm -qplv dist/*.rpm
+          rpm -qpR dist/*.rpm
+          rpm -qp --obsoletes --scripts dist/*.aarch64.rpm
           (cd dist && sha256sum *.rpm > SHA256SUMS)
 
       - uses: actions/upload-artifact@v4

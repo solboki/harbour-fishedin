@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds the Sailfish OS package (noarch RPM) and the source archive in dist/.
+# Builds the Sailfish OS packages (one RPM per architecture) and the source
+# archive in dist/.
 # Run it on a Debian or Ubuntu computer:
 #   sudo apt install rpm qttools5-dev-tools
 # GitHub Actions runs it too (.github/workflows/build-rpm.yml). RELEASE, when
@@ -34,10 +35,21 @@ tar --transform "s,^\.,harbour-fishedin-$V," \
     --exclude=./.github --exclude='__pycache__' --exclude=./service/target \
     -czf "rpmbuild/SOURCES/harbour-fishedin-$V.tar.gz" .
 cp "rpmbuild/SOURCES/harbour-fishedin-$V.tar.gz" dist/
+# One package per architecture: the application itself is the same on all,
+# the background service is a compiled program. Its binaries are built
+# beforehand (see the workflow) and given as  <rpm arch>=<binary>  arguments:
+#   ./make-dist.sh aarch64=service/target/aarch64-unknown-linux-gnu/release/fishedin-service
 # gzip payload: readable by the rpm of every Sailfish OS release.
 # --nodeps: the dependencies are those of Sailfish OS, not of this computer.
-rpmbuild --define "_topdir $TOP/rpmbuild" --define "release_override $R" \
-    --define "_binary_payload w9.gzdio" --nodeps -bb rpm/harbour-fishedin.spec
-cp rpmbuild/RPMS/noarch/harbour-fishedin-$V-$R.noarch.rpm dist/
+[ $# -gt 0 ] || { echo "usage: $0 <rpm arch>=<service binary> ..." >&2; exit 1; }
+for pair in "$@"; do
+    ARCH=${pair%%=*}
+    BIN=$(readlink -f "${pair#*=}")
+    [ -f "$BIN" ] || { echo "no service binary for $ARCH" >&2; exit 1; }
+    rpmbuild --define "_topdir $TOP/rpmbuild" --define "release_override $R" \
+        --define "service_binary $BIN" \
+        --define "_binary_payload w9.gzdio" --target "$ARCH" --nodeps -bb rpm/harbour-fishedin.spec
+    cp "rpmbuild/RPMS/$ARCH/harbour-fishedin-$V-$R.$ARCH.rpm" dist/
+done
 rm -rf rpmbuild build-qm
 ls -l dist

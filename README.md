@@ -14,12 +14,13 @@ site.
 - **Games**: LinkedIn's daily games (Zip, Tango, Queens...), played in
   LinkedIn's own page inside the application.
 
-## Packages
+## Package
 
-- `harbour-fishedin` (noarch): the application.
-- `fishedin-service` (aarch64, armv7hl), optional: a small background
-  service, written in Rust, that shows a notification for each message
-  received while the application is closed.
+One package, `harbour-fishedin`, for aarch64 and armv7hl. It holds the
+application and a small background service, written in Rust, that shows a
+notification for each message received while the application is closed.
+(Up to 0.3.2 the service was a package of its own, `fishedin-service`; the
+single package replaces it.)
 
 ## Installation
 
@@ -33,7 +34,7 @@ Or download the RPMs from the [releases page](https://github.com/solboki/harbour
 and install them:
 
 ```bash
-devel-su pkcon install-local harbour-fishedin-*.noarch.rpm
+devel-su pkcon install-local harbour-fishedin-*.aarch64.rpm
 ```
 
 ## Recent games and the web engine
