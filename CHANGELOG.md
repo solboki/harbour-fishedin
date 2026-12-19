@@ -8,6 +8,8 @@
 - Games: where the newer web engine (the "next153" packages) is installed,
   the web pages use it; Wend and other recent games need it to show fully.
   A switch in the settings goes back to the standard engine.
+- Games: Crossclimb is typed on a fixed row of letters instead of the system
+  keyboard, which kept closing and reshaping the page.
 - Games: up-to-date list of the day's games, LinkedIn's bars hidden in the
   game pages, swipes left to the game.
 

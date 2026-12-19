@@ -9,6 +9,7 @@ const FISHEDIN_RULES =
     "[data-fishedin-bar], #global-nav, .global-nav, #msg-overlay, " +
     ".pr-game-results__toolbar, .pr-game-results-toolbar, " +
     ".pr-game-web__toolbar-linkedin-icon, " +
+    ".pr-game-web__back-button, " +
     "[role='toolbar'] button[aria-label='Retour'], " +
     "[role='toolbar'] button[aria-label='Back'], " +
     "[role='toolbar'] a[href='https://www.linkedin.com/'] " +
@@ -25,11 +26,69 @@ function fishedinStyle(win) {
     }
 }
 
+// Games typed one letter per field (Crossclimb): the focus moves to the next
+// field at each letter, the system keyboard closes and opens again each
+// time, and the page is laid out again around it. These fields ask for no
+// system keyboard; the application shows a fixed row of letters instead and
+// sends each key here, to be typed as a real key press.
+const FISHEDIN_CELLS = "input[data-crossclimb-guess-input-idx]";
+
+function fishedinIsCell(node) {
+    try {
+        return !!(node && node.matches && node.matches(FISHEDIN_CELLS));
+    } catch (e) {
+        return false;
+    }
+}
+
+function fishedinKey(key) {
+    try {
+        let tip = Cc["@mozilla.org/text-input-processor;1"].createInstance(Ci.nsITextInputProcessor);
+        if (!tip.beginInputTransactionForTests(content)) return;
+        let init = key === "Backspace"
+            ? { key: "Backspace", code: "Backspace", keyCode: 8 }
+            : { key: key, code: "Key" + key.toUpperCase(), keyCode: key.toUpperCase().charCodeAt(0) };
+        let event = new content.KeyboardEvent("", init);
+        tip.keydown(event);
+        tip.keyup(event);
+    } catch (e) {
+        sendAsyncMessage("fishedin:keys", { error: String(e) });
+    }
+}
+
+// Whether such a field has the focus, told to the application when it
+// changes. Asked of the document at regular intervals and at each focus
+// change: the focus events alone do not come while the window is inactive.
+let fishedinCellFocused = false;
+function fishedinTellFocus() {
+    try {
+        let on = fishedinIsCell(content.document.activeElement);
+        if (on === fishedinCellFocused) return;
+        fishedinCellFocused = on;
+        sendAsyncMessage("fishedin:keys", { on: on });
+    } catch (e) {
+    }
+}
+addEventListener("focus", fishedinTellFocus, true);
+addEventListener("blur", function() { content.setTimeout(fishedinTellFocus, 200); }, true);
+addEventListener("DOMContentLoaded", function(event) {
+    let win = event.target.defaultView;
+    if (win && win.top === win) win.setInterval(fishedinTellFocus, 400);
+}, true);
+addMessageListener("fishedin:key", function(message) {
+    fishedinKey(String((message.data || message.json || {}).key || ""));
+});
+
 // LinkedIn's navigation bar has no stable name in the newer pages: it is the
 // header that holds the navigation (links to the feed, a <nav>). Only that
 // one is marked and hidden: a game may use header elements of its own, for
 // the words to find for instance.
 function fishedinMark(doc) {
+    try {
+        let cells = doc.querySelectorAll(FISHEDIN_CELLS + ":not([inputmode='none'])");
+        for (let i = 0; i < cells.length; i++) cells[i].setAttribute("inputmode", "none");
+    } catch (e) {
+    }
     try {
         let headers = doc.querySelectorAll("header:not([data-fishedin-bar])");
         for (let i = 0; i < headers.length; i++) {

@@ -19,6 +19,8 @@ WebViewPage {
     // A game: LinkedIn's own bars are hidden, so that nothing leads out of
     // the game, and the header only has a cross that closes the page.
     property bool game
+    // A game typed one letter per field has the focus: the letters show.
+    property bool letters
 
     // Portrait only, and no swipe back to the previous page: a drag in a
     // game must reach the game. The header's buttons close the page.
@@ -110,7 +112,71 @@ WebViewPage {
         url: page.address
         // Links meant for a new window (results, leaderboards): same view.
         onLinkClicked: web.load(url)
-        onViewInitialized: if (page.game) web.loadFrameScript(Qt.resolvedUrl("../js/game-bars.js"))
+        onViewInitialized: if (page.game) {
+            web.addMessageListener("fishedin:keys")
+            web.loadFrameScript(Qt.resolvedUrl("../js/game-bars.js"))
+        }
+        onRecvAsyncMessage: if (message === "fishedin:keys") {
+            if (data.error) console.log("game keys:", data.error)
+            else page.letters = !!data.on
+        }
+        onUrlChanged: page.letters = false
+    }
+
+    // The letters of a game typed one letter per field (see game-bars.js):
+    // fixed at the bottom of the page, in place of the system keyboard.
+    Connections {
+        target: Qt.inputMethod
+        onVisibleChanged: if (page.letters && Qt.inputMethod.visible) Qt.inputMethod.hide()
+    }
+    Rectangle {
+        id: letterKeys
+        visible: page.letters
+        anchors.bottom: parent.bottom
+        width: parent.width
+        height: keyRows.height + 2 * Theme.paddingMedium
+        color: Theme.rgba(Theme.overlayBackgroundColor, 0.95)
+        readonly property var rows: {
+            var language = Qt.locale().name.substring(0, 2)
+            if (language === "fr") return ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN<"]
+            if (language === "de") return ["QWERTZUIOP", "ASDFGHJKL", "YXCVBNM<"]
+            return ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM<"]
+        }
+        readonly property real keyWidth: width / 10
+        MouseArea { anchors.fill: parent }   // nothing reaches the page through the gaps
+        Column {
+            id: keyRows
+            y: Theme.paddingMedium
+            width: parent.width
+            Repeater {
+                model: letterKeys.rows
+                Row {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    Repeater {
+                        model: modelData.split("")
+                        BackgroundItem {
+                            width: modelData === "<" ? letterKeys.keyWidth * 1.5 : letterKeys.keyWidth
+                            height: Theme.itemSizeSmall
+                            onClicked: web.sendAsyncMessage("fishedin:key",
+                                                            { key: modelData === "<" ? "Backspace" : modelData.toLowerCase() })
+                            Label {
+                                visible: modelData !== "<"
+                                anchors.centerIn: parent
+                                text: modelData
+                                font.pixelSize: Theme.fontSizeLarge
+                                color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
+                            }
+                            Icon {
+                                visible: modelData === "<"
+                                anchors.centerIn: parent
+                                source: "image://theme/icon-m-backspace-keypad"
+                                highlighted: parent.highlighted
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     Rectangle {
