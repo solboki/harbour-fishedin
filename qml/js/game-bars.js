@@ -32,8 +32,9 @@ function fishedinStyle(win) {
 // Games typed one letter per field (Crossclimb): the focus moves to the next
 // field at each letter, the system keyboard closes and opens again each
 // time, and the page is laid out again around it. These fields ask for no
-// system keyboard; the application shows a fixed row of letters instead and
-// sends each key here, to be typed as a real key press.
+// system keyboard; the application shows fixed rows of letters for as long
+// as the game shows such fields, and sends each key here, to be typed as a
+// real key press.
 const FISHEDIN_CELLS = "input[data-crossclimb-guess-input-idx]";
 
 function fishedinIsCell(node) {
@@ -46,6 +47,12 @@ function fishedinIsCell(node) {
 
 function fishedinKey(key) {
     try {
+        let doc = content.document;
+        if (!fishedinIsCell(doc.activeElement)) {
+            let cell = fishedinLastCell && fishedinLastCell.isConnected && !fishedinLastCell.disabled
+                ? fishedinLastCell : doc.querySelector(FISHEDIN_CELLS + ":not([disabled])");
+            if (cell) cell.focus();
+        }
         let tip = Cc["@mozilla.org/text-input-processor;1"].createInstance(Ci.nsITextInputProcessor);
         if (!tip.beginInputTransactionForTests(content)) return;
         let init = key === "Backspace"
@@ -59,24 +66,29 @@ function fishedinKey(key) {
     }
 }
 
-// Whether such a field has the focus, told to the application when it
-// changes. Asked of the document at regular intervals and at each focus
-// change: the focus events alone do not come while the window is inactive.
-let fishedinCellFocused = false;
-function fishedinTellFocus() {
+// The letters stay for as long as the page shows such fields, whether one
+// has the focus or not: told to the application when that changes, checked
+// at regular intervals (the game builds and removes its grid by itself).
+// The last field that had the focus is remembered: a key pressed while the
+// focus is elsewhere goes back to it.
+let fishedinCellsShown = false;
+let fishedinLastCell = null;
+function fishedinTellCells() {
     try {
-        let on = fishedinIsCell(content.document.activeElement);
-        if (on === fishedinCellFocused) return;
-        fishedinCellFocused = on;
+        let doc = content.document;
+        if (fishedinIsCell(doc.activeElement)) fishedinLastCell = doc.activeElement;
+        let cells = doc.querySelectorAll(FISHEDIN_CELLS), on = false;
+        for (let i = 0; i < cells.length && !on; i++) on = cells[i].getClientRects().length > 0;
+        if (on === fishedinCellsShown) return;
+        fishedinCellsShown = on;
         sendAsyncMessage("fishedin:keys", { on: on });
     } catch (e) {
     }
 }
-addEventListener("focus", fishedinTellFocus, true);
-addEventListener("blur", function() { content.setTimeout(fishedinTellFocus, 200); }, true);
+addEventListener("focus", fishedinTellCells, true);
 addEventListener("DOMContentLoaded", function(event) {
     let win = event.target.defaultView;
-    if (win && win.top === win) win.setInterval(fishedinTellFocus, 400);
+    if (win && win.top === win) win.setInterval(fishedinTellCells, 400);
 }, true);
 addMessageListener("fishedin:key", function(message) {
     fishedinKey(String((message.data || message.json || {}).key || ""));

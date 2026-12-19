@@ -19,7 +19,7 @@ WebViewPage {
     // A game: LinkedIn's own bars are hidden, so that nothing leads out of
     // the game, and the header only has a cross that closes the page.
     property bool game
-    // A game typed one letter per field has the focus: the letters show.
+    // The page shows a game typed one letter per field: the letters show.
     property bool letters
 
     // Portrait only, and no swipe back to the previous page: a drag in a
