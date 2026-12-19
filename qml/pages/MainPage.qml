@@ -46,8 +46,9 @@ Page {
                 active: used && app.me !== null
                 visible: page.tab === index
                 source: Qt.resolvedUrl("../components/" + app.section(modelData).source)
-                // `current`: the section is the one on screen.
-                onLoaded: item.current = Qt.binding(function() { return page.tab === index })
+                // `current`: the section is the one on screen, with no page above.
+                onLoaded: item.current = Qt.binding(function() {
+                    return page.tab === index && page.status === PageStatus.Active })
             }
         }
 

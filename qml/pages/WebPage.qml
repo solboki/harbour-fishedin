@@ -16,9 +16,9 @@ WebViewPage {
 
     property string address
     property string title
-
-    allowedOrientations: Orientation.Portrait
-    backNavigation: false
+    // A game: LinkedIn's own bars are hidden, so that nothing leads out of
+    // the game, and the header only has a cross that closes the page.
+    property bool game
 
     Component.onCompleted: WebEngineSettings.setPreference(
         "ui.systemUsesDarkTheme", Theme.colorScheme === Theme.LightOnDark ? 1 : 0)
@@ -33,14 +33,22 @@ WebViewPage {
         x: Theme.paddingMedium
         anchors.verticalCenter: header.verticalCenter
         IconButton {
+            visible: page.game
+            icon.source: "image://theme/icon-m-cancel"
+            onClicked: pageStack.pop()
+        }
+        IconButton {
+            visible: !page.game
             icon.source: "image://theme/icon-m-back"
             onClicked: web.canGoBack ? web.goBack() : pageStack.pop()
         }
         IconButton {
+            visible: !page.game
             icon.source: "image://theme/icon-m-home"
             onClicked: app.goHome()
         }
         IconButton {
+            visible: !page.game
             icon.source: web.loading ? "image://theme/icon-m-reset" : "image://theme/icon-m-refresh"
             onClicked: web.loading ? web.stop() : web.reload()
         }
@@ -59,6 +67,7 @@ WebViewPage {
         url: page.address
         // Links meant for a new window (results, leaderboards): same view.
         onLinkClicked: web.load(url)
+        onViewInitialized: if (page.game) web.loadFrameScript(Qt.resolvedUrl("../js/game-bars.js"))
     }
 
     Rectangle {

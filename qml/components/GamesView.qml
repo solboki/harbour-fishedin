@@ -46,8 +46,9 @@ SilicaListView {
         id: item
         readonly property bool done: modelData.done === true
         contentHeight: Math.max(Theme.itemSizeLarge, column.height + 2 * Theme.paddingMedium)
-        onClicked: app.openWeb(modelData.url || "https://www.linkedin.com/games/" + modelData.path + "/",
-                               modelData.name)
+        onClicked: pageStack.push(Qt.resolvedUrl("../pages/WebPage.qml"), {
+            address: modelData.url || "https://www.linkedin.com/games/" + modelData.path + "/",
+            title: modelData.name, game: true })
         Rectangle {
             id: tile
             x: Theme.horizontalPageMargin
@@ -110,7 +111,7 @@ SilicaListView {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
                 text: (item.done ? "Terminé · voir les résultats" : "À faire")
-                      + (modelData.played ? "  ·  " + modelData.played : "")
+                      + (modelData.note ? "  ·  " + modelData.note : "")
             }
         }
     }

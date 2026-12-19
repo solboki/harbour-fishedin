@@ -1130,7 +1130,8 @@ class Client:
             raise ApiError(status, "games page not served")
         items = []
         for href, slug, body in re.findall(
-                r'<a [^>]*href="(/games/([a-z0-9\-]+)/[^"]*)"[^>]*>(.*?)</a>', page, flags=re.S):
+                r'<a [^>]*href="((?:https://www\.linkedin\.com)?/games/([a-z0-9\-]+)/[^"]*)"[^>]*>(.*?)</a>',
+                page, flags=re.S):
             texts = []
             for raw in re.findall(r"<(?:p|span)[^>]*>(.*?)</(?:p|span)>", body, flags=re.S):
                 text = html.unescape(re.sub(r"<[^>]+>", "", raw)).replace("\xa0", " ").strip()
@@ -1139,15 +1140,16 @@ class Client:
             if not texts or any(i["path"] == slug for i in items):
                 continue
             picture = re.search(r'<img[^>]*src="([^"]+)"', body)
-            played = [t for t in texts[1:] if re.match(r"\d", t)]
-            hints = [t for t in texts[1:-1] if t not in played]
+            # Texts: name, description, a note (connections who played, or the
+            # member's streak), and the label of the button.
+            address = html.unescape(href)
             items.append({
-                "path": slug, "name": texts[0], "hint": hints[0] if hints else "",
-                "played": played[0] if played else "",
+                "path": slug, "name": texts[0], "hint": texts[1] if len(texts) > 2 else "",
+                "note": " · ".join(texts[2:-1]),
                 "picture": html.unescape(picture.group(1)) if picture else "",
                 # LinkedIn links a finished game to its results.
                 "done": "/results/" in href,
-                "url": BASE + html.unescape(href),
+                "url": address if address.startswith("http") else BASE + address,
             })
         if not items:
             raise ApiError(502, "no game found in the games page")

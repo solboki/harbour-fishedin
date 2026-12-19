@@ -37,6 +37,8 @@ install -d %{buildroot}%{_datadir}/%{name}/qml/pages
 install -d %{buildroot}%{_datadir}/%{name}/qml/components
 install -d %{buildroot}%{_datadir}/%{name}/qml/cover
 install -d %{buildroot}%{_datadir}/%{name}/qml/icons
+install -d %{buildroot}%{_datadir}/%{name}/qml/js
+install -m 644 qml/js/*.js %{buildroot}%{_datadir}/%{name}/qml/js/
 install -m 644 qml/icons/*.svg qml/icons/*.png %{buildroot}%{_datadir}/%{name}/qml/icons/
 install -d %{buildroot}%{_datadir}/%{name}/python
 install -m 644 qml/harbour-fishedin.qml %{buildroot}%{_datadir}/%{name}/qml/
