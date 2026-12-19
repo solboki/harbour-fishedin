@@ -21,17 +21,21 @@ ApplicationWindow {
 
     signal tabRequested(int index)
 
+    // Not shown by the application: the description of the launcher, kept
+    // here so that it is translated with the rest (tools/translations.py).
+    readonly property string launcherComment: qsTr("Native client for LinkedIn")
+
     // Every section of the application. Those named in `bar` are the tabs of
     // the bottom bar, in that order; the others open as pages from the menu.
     readonly property var sections: [
-        { key: "feed", title: "Accueil", icon: "image://theme/icon-m-home", source: "FeedView.qml" },
-        { key: "network", title: "Réseau", icon: Qt.resolvedUrl("icons/network.svg"), source: "NetworkView.qml" },
-        { key: "messages", title: "Messagerie", icon: "image://theme/icon-m-message", source: "ConversationsView.qml" },
-        { key: "notifications", title: "Notifications", icon: "image://theme/icon-m-notifications", source: "NotificationsView.qml" },
-        { key: "games", title: "Jeux", icon: Qt.resolvedUrl("icons/puzzle.svg"), source: "GamesView.qml" },
-        { key: "jobs", title: "Emploi", icon: Qt.resolvedUrl("icons/briefcase.svg"), source: "JobsView.qml" },
-        { key: "search", title: "Recherche", icon: "image://theme/icon-m-search", source: "SearchView.qml" },
-        { key: "views", title: "Vues du profil", icon: Qt.resolvedUrl("icons/eye.svg"), source: "ProfileViewsView.qml" }
+        { key: "feed", title: qsTr("Home"), icon: "image://theme/icon-m-home", source: "FeedView.qml" },
+        { key: "network", title: qsTr("Network"), icon: Qt.resolvedUrl("icons/network.svg"), source: "NetworkView.qml" },
+        { key: "messages", title: qsTr("Messaging"), icon: "image://theme/icon-m-message", source: "ConversationsView.qml" },
+        { key: "notifications", title: qsTr("Notifications"), icon: "image://theme/icon-m-notifications", source: "NotificationsView.qml" },
+        { key: "games", title: qsTr("Games"), icon: Qt.resolvedUrl("icons/puzzle.svg"), source: "GamesView.qml" },
+        { key: "jobs", title: qsTr("Jobs"), icon: Qt.resolvedUrl("icons/briefcase.svg"), source: "JobsView.qml" },
+        { key: "search", title: qsTr("Search"), icon: "image://theme/icon-m-search", source: "SearchView.qml" },
+        { key: "views", title: qsTr("Profile views"), icon: Qt.resolvedUrl("icons/eye.svg"), source: "ProfileViewsView.qml" }
     ]
     readonly property int barMaximum: 6
     property var bar: ["feed", "network", "messages", "notifications", "games"]
@@ -221,10 +225,10 @@ ApplicationWindow {
     function ago(ms) {
         if (!ms) return ""
         var s = Math.max(0, (Date.now() - ms) / 1000)
-        if (s < 60) return "à l'instant"
-        if (s < 3600) return Math.floor(s / 60) + " min"
-        if (s < 86400) return Math.floor(s / 3600) + " h"
-        if (s < 7 * 86400) return Math.floor(s / 86400) + " j"
+        if (s < 60) return qsTr("just now")
+        if (s < 3600) return qsTr("%1 min").arg(Math.floor(s / 60))
+        if (s < 86400) return qsTr("%1 h").arg(Math.floor(s / 3600))
+        if (s < 7 * 86400) return qsTr("%1 d").arg(Math.floor(s / 86400))
         return Qt.formatDate(new Date(ms), "d MMM yyyy")
     }
 
@@ -285,7 +289,7 @@ ApplicationWindow {
                     if (!data.mine && !visible) {
                         app.unreadMessages += 1
                         banner.summary = data.senderName
-                        banner.body = data.text || "Pièce jointe"
+                        banner.body = data.text || qsTr("Attachment")
                         banner.previewSummary = banner.summary
                         banner.previewBody = banner.body
                         banner.publish()
@@ -297,6 +301,14 @@ ApplicationWindow {
                 }
             })
             importModule("backend", function() {
+                // The Python side answers in the phone's language too.
+                py.call("backend.configure", [Qt.locale().name, {
+                    present: qsTr("present"),
+                    degree1: qsTr("1st"), degree2: qsTr("2nd"), degree3: qsTr("3rd"),
+                    common1: qsTr("%1 connection in common"), commonN: qsTr("%1 connections in common"),
+                    session: qsTr("Session expired"), http: qsTr("LinkedIn answered %1"),
+                    offline: qsTr("No connection"), internal: qsTr("Internal error")
+                }])
                 app.request("start", [], function(me) {
                     app.started = true
                     if (me) {

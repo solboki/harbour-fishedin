@@ -25,7 +25,7 @@ Page {
             input.focus = false
             comments.append(c)
             toEnd.restart()
-        }, function(e) { sending = false; notice.show("Commentaire non publié : " + e.message) })
+        }, function(e) { sending = false; notice.show(qsTr("Comment not published: %1").arg(e.message)) })
     }
 
     function load() {
@@ -61,14 +61,14 @@ Page {
 
         MainMenu {
             canRefresh: false
-            MenuItem { text: "Ouvrir dans LinkedIn"; onClicked: app.openWeb(page.post ? page.post.url : page.address) }
-            MenuItem { text: "Copier le lien"; onClicked: Clipboard.text = page.post ? page.post.url : page.address }
+            MenuItem { text: qsTr("Open in LinkedIn"); onClicked: app.openWeb(page.post ? page.post.url : page.address) }
+            MenuItem { text: qsTr("Copy link"); onClicked: Clipboard.text = page.post ? page.post.url : page.address }
         }
 
         header: Column {
             width: list.width
             spacing: Theme.paddingLarge
-            PageHeader { title: "Publication" }
+            PageHeader { title: qsTr("Post") }
             Loader {
                 width: parent.width
                 active: page.post !== null
@@ -78,7 +78,7 @@ Page {
                     Component.onCompleted: { liked = page.liked; likes = page.likes }
                 }
             }
-            SectionHeader { text: "Commentaires" }
+            SectionHeader { text: qsTr("Comments") }
             BusyIndicator {
                 anchors.horizontalCenter: parent.horizontalCenter
                 running: page.busy
@@ -91,7 +91,7 @@ Page {
                 visible: !page.busy && comments.count === 0
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
-                text: page.error || "Aucun commentaire"
+                text: page.error || qsTr("No comment")
             }
         }
 
@@ -103,18 +103,18 @@ Page {
 
             function remove() {
                 var urn = model.urn
-                remorseAction("Suppression du commentaire", function() {
+                remorseAction(qsTr("Deleting the comment"), function() {
                     app.request("delete_comment", [urn], function() {
                         for (var i = 0; i < comments.count; i++)
                             if (comments.get(i).urn === urn) { comments.remove(i); break }
-                    }, function(e) { notice.show("Commentaire non supprimé : " + e.message) })
+                    }, function(e) { notice.show(qsTr("Comment not deleted: %1").arg(e.message)) })
                 })
             }
 
             menu: model.canDelete ? deleteMenu : null
             Component {
                 id: deleteMenu
-                ContextMenu { MenuItem { text: "Supprimer"; onClicked: row.remove() } }
+                ContextMenu { MenuItem { text: qsTr("Delete"); onClicked: row.remove() } }
             }
 
             Avatar {
@@ -164,7 +164,7 @@ Page {
         TextArea {
             id: input
             anchors { left: parent.left; right: sendButton.left; bottom: parent.bottom }
-            placeholderText: "Ajouter un commentaire"
+            placeholderText: qsTr("Add a comment")
             labelVisible: false
             enabled: !page.sending
         }

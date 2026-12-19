@@ -32,10 +32,10 @@ SilicaListView {
 
     header: Column {
         width: view.width
-        PageHeader { title: "Recherche" }
+        PageHeader { title: qsTr("Search") }
         SearchField {
             width: parent.width
-            placeholderText: "Nom d'une personne"
+            placeholderText: qsTr("Name of a person")
             EnterKey.iconSource: "image://theme/icon-m-enter-accept"
             EnterKey.enabled: text.trim() !== ""
             EnterKey.onClicked: { view.keywords = text; focus = false; view.search() }
@@ -98,7 +98,7 @@ SilicaListView {
         wrapMode: Text.Wrap
         visible: !view.busy && results.count === 0 && view.searched
         color: Theme.secondaryHighlightColor
-        text: view.error || "Aucun résultat"
+        text: view.error || qsTr("No result")
     }
     BusyIndicator {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom

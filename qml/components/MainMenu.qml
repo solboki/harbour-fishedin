@@ -9,14 +9,14 @@ PullDownMenu {
     property bool canRefresh: true
     signal refresh()
 
-    MenuItem { text: "Paramètres"; onClicked: pageStack.push(Qt.resolvedUrl("../pages/SettingsPage.qml")) }
-    MenuItem { text: "Vues du profil"; onClicked: app.openSection("views") }
-    MenuItem { text: "Recherche"; onClicked: app.openSection("search") }
-    MenuItem { text: "Emploi"; onClicked: app.openSection("jobs") }
-    MenuItem { text: "Jeux"; onClicked: app.openSection("games") }
-    MenuItem { text: "Notifications"; onClicked: app.openSection("notifications") }
-    MenuItem { text: "Messagerie"; onClicked: app.openSection("messages") }
-    MenuItem { text: "Réseau"; onClicked: app.openSection("network") }
-    MenuItem { text: "Accueil"; onClicked: app.openSection("feed") }
-    MenuItem { text: "Actualiser"; visible: menu.canRefresh; onClicked: menu.refresh() }
+    MenuItem { text: qsTr("Settings"); onClicked: pageStack.push(Qt.resolvedUrl("../pages/SettingsPage.qml")) }
+    MenuItem { text: qsTr("Profile views"); onClicked: app.openSection("views") }
+    MenuItem { text: qsTr("Search"); onClicked: app.openSection("search") }
+    MenuItem { text: qsTr("Jobs"); onClicked: app.openSection("jobs") }
+    MenuItem { text: qsTr("Games"); onClicked: app.openSection("games") }
+    MenuItem { text: qsTr("Notifications"); onClicked: app.openSection("notifications") }
+    MenuItem { text: qsTr("Messaging"); onClicked: app.openSection("messages") }
+    MenuItem { text: qsTr("Network"); onClicked: app.openSection("network") }
+    MenuItem { text: qsTr("Home"); onClicked: app.openSection("feed") }
+    MenuItem { text: qsTr("Refresh"); visible: menu.canRefresh; onClicked: menu.refresh() }
 }

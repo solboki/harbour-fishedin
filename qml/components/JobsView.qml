@@ -38,19 +38,19 @@ Item {
         MainMenu {
             busy: page.busy
             canRefresh: false
-            MenuItem { text: "Actualiser"; onClicked: page.load(false) }
+            MenuItem { text: qsTr("Refresh"); onClicked: page.load(false) }
         }
 
         header: Column {
             width: list.width
             PageHeader {
-                title: "Emploi"
-                description: page.keywords === "" ? "Offres suggérées pour vous"
-                           : page.total + (page.total > 1 ? " offres" : " offre")
+                title: qsTr("Jobs")
+                description: page.keywords === "" ? qsTr("Offers suggested for you")
+                           : (page.total > 1 ? qsTr("%1 offers") : qsTr("%1 offer")).arg(page.total)
             }
             SearchField {
                 width: parent.width
-                placeholderText: "Poste, mot-clé ou entreprise"
+                placeholderText: qsTr("Job title, keyword or company")
                 EnterKey.iconSource: "image://theme/icon-m-enter-accept"
                 EnterKey.onClicked: { page.keywords = text.trim(); focus = false; page.load(false) }
             }
@@ -110,7 +110,7 @@ Item {
 
         ErrorNote {
             busy: page.busy; error: page.error; empty: jobs.count === 0
-            emptyText: "Aucune offre"
+            emptyText: qsTr("No offer")
             onRetry: page.load(false)
         }
         VerticalScrollDecorator {}

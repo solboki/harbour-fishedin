@@ -51,32 +51,30 @@ Page {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            PageHeader { title: "Paramètres" }
+            PageHeader { title: qsTr("Settings") }
 
-            SectionHeader { text: "Compte" }
+            SectionHeader { text: qsTr("Account") }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
                 wrapMode: Text.Wrap
-                text: app.me ? "Connecté en tant que " + app.me.name : "Non connecté"
+                text: app.me ? qsTr("Logged in as %1").arg(app.me.name) : qsTr("Not logged in")
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: app.me !== null
-                text: "Se déconnecter"
-                onClicked: Remorse.popupAction(pageStack.currentPage, "Déconnexion", app.logout)
+                text: qsTr("Log out")
+                onClicked: Remorse.popupAction(pageStack.currentPage, qsTr("Logging out"), app.logout)
             }
 
-            SectionHeader { text: "Barre du bas" }
+            SectionHeader { text: qsTr("Bottom bar") }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryHighlightColor
-                text: "Les pages cochées apparaissent dans la barre du bas, dans cet ordre ("
-                      + app.barMaximum + " au plus). Les flèches changent l'ordre. Toutes les pages "
-                      + "restent dans le menu déroulant."
+                text: qsTr("The ticked pages appear in the bottom bar, in this order (%1 at most). The arrows change the order. All the pages stay in the pull-down menu.").arg(app.barMaximum)
             }
             Repeater {
                 model: page.rows
@@ -121,7 +119,7 @@ Page {
                 }
             }
 
-            SectionHeader { text: "À propos" }
+            SectionHeader { text: qsTr("About") }
             Image {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: Theme.iconSizeExtraLarge
@@ -139,7 +137,7 @@ Page {
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: Theme.secondaryHighlightColor
-                text: "Version " + app.version
+                text: qsTr("Version %1").arg(app.version)
             }
             Label {
                 x: Theme.horizontalPageMargin
@@ -147,7 +145,7 @@ Page {
                 wrapMode: Text.Wrap
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Theme.fontSizeSmall
-                text: "Client natif pour LinkedIn sur Sailfish OS."
+                text: qsTr("Native LinkedIn client for Sailfish OS.")
             }
             Label {
                 x: Theme.horizontalPageMargin
@@ -156,22 +154,18 @@ Page {
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: "Application non officielle, sans lien avec LinkedIn. Elle utilise l'interface "
-                      + "privée du site de LinkedIn avec votre propre session : cet usage est contraire "
-                      + "à ses conditions d'utilisation et LinkedIn peut restreindre un compte qui s'en sert."
+                text: qsTr("Unofficial application, not affiliated with LinkedIn. It uses the private interface of LinkedIn's web site with your own session: this is against LinkedIn's terms of use, and LinkedIn may restrict an account that uses it.")
             }
 
-            SectionHeader { text: "Crédits" }
+            SectionHeader { text: qsTr("Credits") }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
-                text: "Auteur : Boris Solodki.\n\n"
-                      + "Le protocole de messagerie et de temps réel suit le travail du pont "
-                      + "mautrix-linkedin (Sumner Evans et contributeurs).\n\n"
-                      + "Logiciel libre sous licence GNU Affero General Public License, version 3 "
-                      + "ou ultérieure."
+                text: qsTr("Author: %1.").arg("Boris Solodki") + "\n\n"
+                      + qsTr("The messaging and realtime protocol follows the work of the mautrix-linkedin bridge (Sumner Evans and contributors).") + "\n\n"
+                      + qsTr("Free software under the GNU Affero General Public License, version 3 or later.")
             }
         }
         VerticalScrollDecorator {}

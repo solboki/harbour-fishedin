@@ -57,6 +57,19 @@ SESSION_FILE = os.path.join(DATA_DIR, "session.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+# The language LinkedIn is asked to answer in, and the few words this module
+# puts into what it returns: both are set by the interface (see
+# backend.configure), which holds the translations.
+LANGUAGE = "en_US"
+TEXTS = {
+    "present": "present",
+    "degree1": "1st", "degree2": "2nd", "degree3": "3rd",
+    "common1": "%1 connection in common", "commonN": "%1 connections in common",
+    "session": "Session expired", "http": "LinkedIn answered %1",
+    "offline": "No connection", "internal": "Internal error",
+}
+
+
 class ApiError(Exception):
     def __init__(self, status, message=""):
         super().__init__("HTTP %s %s" % (status, message))
@@ -286,10 +299,10 @@ class Client:
         headers = {
             "User-Agent": self.user_agent,
             "Accept": accept,
-            "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+            "Accept-Language": "%s,%s;q=0.9,en;q=0.8" % (LANGUAGE.replace("_", "-"), LANGUAGE[:2]),
             "Cookie": "; ".join("%s=%s" % kv for kv in self.cookies.items()),
             "csrf-token": self.csrf,
-            "x-li-lang": "fr_FR",
+            "x-li-lang": LANGUAGE,
             "x-li-track": self.track,
             "x-li-page-instance": self.page_instance,
             "x-restli-protocol-version": "2.0.0",
@@ -468,9 +481,7 @@ class Client:
         last = last[-1] if last else None
         snippet = ""
         if last:
-            snippet = last["text"] or (last["attachments"] and "Pièce jointe") or ""
-            if last["mine"]:
-                snippet = "Vous : " + snippet
+            snippet = last["text"] or ""
         return {
             "urn": c.get("entityUrn", ""),
             "title": c.get("title") or ", ".join(p["name"] for p in others),
@@ -481,7 +492,10 @@ class Client:
             "read": bool(c.get("read")),
             "unread": c.get("unreadCount") or (0 if c.get("read") else 1),
             "time": c.get("lastActivityAt") or 0,
+            # The interface adds "You: " and names a bare attachment itself.
             "snippet": snippet,
+            "snippetMine": bool(last and last["mine"]),
+            "snippetAttachment": bool(last and not last["text"] and last["attachments"]),
             "sponsored": "INMAIL" in (c.get("categories") or []) and "PRIMARY_INBOX" not in (c.get("categories") or []),
             "canReply": not any(f.get("disabledFeature") == "REPLY" if isinstance(f, dict) else f == "REPLY"
                                 for f in c.get("disabledFeatures") or []),
@@ -864,7 +878,7 @@ class Client:
                 return ("%02d/%d" % (d["month"], d["year"])) if d.get("month") else str(d["year"])
             r = item.get("dateRange") or {}
             start, end = date(r.get("start")), date(r.get("end"))
-            return "%s – %s" % (start, end or "aujourd'hui") if start else end
+            return "%s – %s" % (start, end or TEXTS["present"]) if start else end
 
         def started(item):
             d = (item.get("dateRange") or {}).get("start") or {}
@@ -1016,7 +1030,8 @@ class Client:
                 entry["identity"] = mini.get("publicIdentifier") or entry["profileId"]
                 entry["known"] = True
                 distance = ((viewer.get("profile") or {}).get("distance") or {}).get("value") or ""
-                entry["degree"] = {"DISTANCE_1": "1er", "DISTANCE_2": "2e", "DISTANCE_3": "3e"}.get(distance, "")
+                entry["degree"] = TEXTS.get({"DISTANCE_1": "degree1", "DISTANCE_2": "degree2",
+                                            "DISTANCE_3": "degree3"}.get(distance), "")
             elif viewer.get("obfuscationString"):
                 # A member in private mode: LinkedIn only gives a description.
                 entry["name"] = viewer["obfuscationString"]
@@ -1030,7 +1045,7 @@ class Client:
             notes.append(text_of(insight.get("headline")))
             common = insight.get("numConnectionsInCommon") or 0
             if common:
-                notes.append("%d relation%s en commun" % (common, "s" if common > 1 else ""))
+                notes.append(TEXTS["commonN" if common > 1 else "common1"].replace("%1", str(common)))
             entry["note"] = " · ".join(n for n in notes if n)
             key = entry["profileId"] or card.get("entityUrn")
             if entry["name"] and key not in seen:

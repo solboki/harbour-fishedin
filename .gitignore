@@ -4,3 +4,4 @@ rpmbuild/
 *.pyc
 service/target/
 rpmbuild-service/
+build-qm/

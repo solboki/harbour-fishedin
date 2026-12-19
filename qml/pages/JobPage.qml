@@ -32,17 +32,17 @@ Page {
             busy: page.busy
             canRefresh: false
             MenuItem {
-                text: "Copier le lien"
+                text: qsTr("Copy link")
                 onClicked: Clipboard.text = "https://www.linkedin.com/jobs/view/" + page.jobId + "/"
             }
             MenuItem {
-                text: "Ouvrir dans LinkedIn"
+                text: qsTr("Open in LinkedIn")
                 onClicked: app.openWeb("https://www.linkedin.com/jobs/view/" + page.jobId + "/", page.title)
             }
             MenuItem {
-                text: "Postuler"
+                text: qsTr("Apply")
                 visible: !!page.job.applyUrl && !page.job.closed
-                onClicked: app.openWeb(page.job.applyUrl, "Postuler")
+                onClicked: app.openWeb(page.job.applyUrl, qsTr("Apply"))
             }
         }
 
@@ -51,7 +51,7 @@ Page {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            PageHeader { title: "Offre d'emploi" }
+            PageHeader { title: qsTr("Job offer") }
             Avatar {
                 x: Theme.horizontalPageMargin
                 width: Theme.itemSizeLarge
@@ -82,9 +82,9 @@ Page {
                     var parts = [page.location]
                     if (page.job.status) parts.push(page.job.status)
                     if (page.job.level) parts.push(page.job.level)
-                    if (page.job.remote) parts.push("Télétravail possible")
-                    if (page.job.time) parts.push("Publiée il y a " + app.ago(page.job.time))
-                    if (page.job.applies) parts.push(page.job.applies + " candidatures")
+                    if (page.job.remote) parts.push(qsTr("Remote work possible"))
+                    if (page.job.time) parts.push(qsTr("Posted: %1").arg(app.ago(page.job.time)))
+                    if (page.job.applies) parts.push(qsTr("%1 applications").arg(page.job.applies))
                     return parts.filter(function(p) { return p }).join(" · ")
                 }
             }
@@ -94,7 +94,7 @@ Page {
                 wrapMode: Text.Wrap
                 visible: !!page.job.closed
                 color: Theme.errorColor
-                text: "Cette offre n'accepte plus de candidatures."
+                text: qsTr("This offer no longer accepts applications.")
             }
             BusyIndicator {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -110,7 +110,7 @@ Page {
                 color: Theme.secondaryHighlightColor
                 text: page.error
             }
-            SectionHeader { text: "Description"; visible: !!page.job.description }
+            SectionHeader { text: qsTr("Description"); visible: !!page.job.description }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x

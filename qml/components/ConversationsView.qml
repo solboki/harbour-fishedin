@@ -41,7 +41,7 @@ SilicaListView {
     Timer { id: reload; interval: 1500; onTriggered: view.load(false) }
 
     model: ListModel { id: conversations }
-    header: PageHeader { title: "Messagerie"; description: app.online ? "" : "Hors ligne" }
+    header: PageHeader { title: qsTr("Messaging"); description: app.online ? "" : qsTr("Offline") }
 
     MainMenu { busy: view.busy; onRefresh: view.load(false) }
 
@@ -60,7 +60,7 @@ SilicaListView {
         }
         menu: ContextMenu {
             MenuItem {
-                text: model.read ? "Marquer comme non lu" : "Marquer comme lu"
+                text: model.read ? qsTr("Mark as unread") : qsTr("Mark as read")
                 onClicked: {
                     var read = !model.read
                     app.request("mark_read", [model.urn, read])
@@ -110,7 +110,7 @@ SilicaListView {
                 font.pixelSize: Theme.fontSizeSmall
                 font.bold: !model.read
                 color: item.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
-                text: model.snippet
+                text: (model.snippetMine ? qsTr("You: %1") : "%1").arg(model.snippet || (model.snippetAttachment ? qsTr("Attachment") : ""))
             }
         }
     }
@@ -119,7 +119,7 @@ SilicaListView {
 
     ErrorNote {
         busy: view.busy; error: view.error; empty: conversations.count === 0
-        emptyText: "Aucune conversation"
+        emptyText: qsTr("No conversation")
         onRetry: view.load(false)
     }
     VerticalScrollDecorator {}

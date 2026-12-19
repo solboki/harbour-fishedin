@@ -32,7 +32,7 @@ Item {
         Button {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: root.error !== ""
-            text: "Réessayer"
+            text: qsTr("Retry")
             onClicked: root.retry()
         }
     }

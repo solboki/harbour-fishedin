@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the Sailfish OS package (noarch RPM) and the source archive in dist/.
 # Run it on a Debian or Ubuntu computer:
-#   sudo apt install rpm
+#   sudo apt install rpm qttools5-dev-tools
 # GitHub Actions runs it too (.github/workflows/build-rpm.yml). RELEASE, when
 # set, replaces the package Release (test builds: 0.ci<run number>).
 set -e
@@ -14,11 +14,24 @@ TOP=$(pwd)
 grep -q "readonly property string version: \"$V\"" qml/harbour-fishedin.qml || {
     echo "qml/harbour-fishedin.qml does not say version $V" >&2; exit 1; }
 
+# The translations are compiled here (Qt's lrelease) and the package takes
+# the result. Chinese and Hong Kong files are also given the other names
+# Qt may look for, depending on how the phone names its locale.
+LRELEASE=$(command -v lrelease || command -v lrelease-qt5 || echo /usr/lib/qt5/bin/lrelease)
+rm -rf build-qm
+mkdir build-qm
+for ts in translations/*.ts; do
+    "$LRELEASE" -silent "$ts" -qm "build-qm/$(basename "${ts%.ts}").qm"
+done
+for pair in zh_Hans:zh zh_Hans:zh_CN zh_Hans:zh_SG zh_Hant:zh_TW zh_Hant:zh_MO zh_HK:zh_Hant_HK; do
+    cp "build-qm/harbour-fishedin-${pair%%:*}.qm" "build-qm/harbour-fishedin-${pair##*:}.qm"
+done
+
 rm -rf dist rpmbuild
 mkdir -p dist rpmbuild/SOURCES
 tar --transform "s,^\.,harbour-fishedin-$V," \
     --exclude=./dist --exclude=./rpmbuild --exclude=./.git \
-    --exclude=./.github --exclude='__pycache__' \
+    --exclude=./.github --exclude='__pycache__' --exclude=./service/target \
     -czf "rpmbuild/SOURCES/harbour-fishedin-$V.tar.gz" .
 cp "rpmbuild/SOURCES/harbour-fishedin-$V.tar.gz" dist/
 # gzip payload: readable by the rpm of every Sailfish OS release.
@@ -26,5 +39,5 @@ cp "rpmbuild/SOURCES/harbour-fishedin-$V.tar.gz" dist/
 rpmbuild --define "_topdir $TOP/rpmbuild" --define "release_override $R" \
     --define "_binary_payload w9.gzdio" --nodeps -bb rpm/harbour-fishedin.spec
 cp rpmbuild/RPMS/noarch/harbour-fishedin-$V-$R.noarch.rpm dist/
-rm -rf rpmbuild
+rm -rf rpmbuild build-qm
 ls -l dist

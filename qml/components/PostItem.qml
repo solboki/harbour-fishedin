@@ -31,7 +31,7 @@ Column {
         wrapMode: Text.Wrap
         font.pixelSize: Theme.fontSizeExtraSmall
         color: Theme.secondaryColor
-        text: root.post.header || (root.post.sponsored ? "Sponsorisé" : "")
+        text: root.post.header || (root.post.sponsored ? qsTr("Sponsored") : "")
     }
 
     BackgroundItem {
@@ -88,7 +88,7 @@ Column {
         visible: !root.full && root.cut
         x: Theme.horizontalPageMargin
         color: Theme.highlightColor
-        text: "… voir plus"
+        text: qsTr("… see more")
         MouseArea { anchors.fill: parent; onClicked: root.opened() }
     }
 
@@ -193,7 +193,7 @@ Column {
                 Label {
                     font.pixelSize: Theme.fontSizeSmall
                     color: root.liked ? Theme.highlightColor : Theme.secondaryColor
-                    text: root.likes > 0 ? root.likes : "J'aime"
+                    text: root.likes > 0 ? root.likes : qsTr("Like")
                 }
             }
         }
@@ -212,8 +212,8 @@ Column {
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.secondaryColor
                     text: root.post.comments > 0
-                          ? root.post.comments + (root.post.comments > 1 ? " commentaires" : " commentaire")
-                          : "Commenter"
+                          ? (root.post.comments > 1 ? qsTr("%1 comments") : qsTr("%1 comment")).arg(root.post.comments)
+                          : qsTr("Comment")
                 }
             }
         }

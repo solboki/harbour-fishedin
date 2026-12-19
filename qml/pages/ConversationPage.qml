@@ -61,7 +61,7 @@ Page {
             if (urn === "") urn = m.conversationUrn
             if (!has(m.urn)) add(m, false)
             toEnd.restart()
-        }, function(e) { sending = false; notice.show("Message non envoyé : " + e.message) })
+        }, function(e) { sending = false; notice.show(qsTr("Message not sent: %1").arg(e.message)) })
     }
 
     Component.onCompleted: {
@@ -103,8 +103,8 @@ Page {
         MainMenu {
             busy: page.busy
             canRefresh: false
-            MenuItem { text: "Actualiser"; onClicked: page.load(false) }
-            MenuItem { text: "Messages précédents"; visible: page.more; onClicked: page.load(true) }
+            MenuItem { text: qsTr("Refresh"); onClicked: page.load(false) }
+            MenuItem { text: qsTr("Earlier messages"); visible: page.more; onClicked: page.load(true) }
         }
 
         delegate: Item {
@@ -184,8 +184,8 @@ Page {
                                 color: Theme.secondaryColor
                                 text: modelData.type === "reply" ? "« " + modelData.name + " »"
                                     : modelData.type === "file" ? "📎 " + modelData.name
-                                    : modelData.type === "audio" ? "🎤 Message vocal"
-                                    : modelData.type === "video" ? "▶ Vidéo" : modelData.name
+                                    : modelData.type === "audio" ? "🎤 " + qsTr("Voice message")
+                                    : modelData.type === "video" ? "▶ " + qsTr("Video") : modelData.name
                             }
                         }
                     }
@@ -196,7 +196,7 @@ Page {
                         wrapMode: Text.Wrap
                         font.italic: model.recalled
                         color: model.recalled ? Theme.secondaryColor : Theme.primaryColor
-                        text: model.recalled ? "Message supprimé" : model.text
+                        text: model.recalled ? qsTr("Message deleted") : model.text
                     }
                     Label {
                         id: foot
@@ -204,7 +204,7 @@ Page {
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: Theme.secondaryColor
                         text: (model.reactions ? model.reactions + "  " : "")
-                              + (model.edited ? "modifié · " : "") + app.clock(model.time)
+                              + (model.edited ? qsTr("edited") + " · " : "") + app.clock(model.time)
                     }
                 }
             }
@@ -212,7 +212,7 @@ Page {
 
         ErrorNote {
             busy: page.busy; error: page.error; empty: messages.count === 0
-            emptyText: "Aucun message"
+            emptyText: qsTr("No message")
             onRetry: page.load(false)
         }
         VerticalScrollDecorator {}
@@ -228,7 +228,7 @@ Page {
             id: input
             visible: page.canReply
             anchors { left: parent.left; right: sendButton.left; bottom: parent.bottom }
-            placeholderText: "Message"
+            placeholderText: qsTr("Message")
             labelVisible: false
             enabled: !page.sending
         }
@@ -250,7 +250,7 @@ Page {
             wrapMode: Text.Wrap
             font.pixelSize: Theme.fontSizeSmall
             color: Theme.secondaryColor
-            text: "Il n'est pas possible de répondre à cette conversation."
+            text: qsTr("It is not possible to reply to this conversation.")
         }
     }
 }

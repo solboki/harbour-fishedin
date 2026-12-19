@@ -38,7 +38,7 @@ SilicaListView {
     Component.onCompleted: load(false)
 
     model: ListModel { id: posts }
-    header: PageHeader { title: "Fil d'actualité"; description: app.me ? app.me.name : "" }
+    header: PageHeader { title: qsTr("News feed"); description: app.me ? app.me.name : "" }
     spacing: Theme.paddingLarge
 
     MainMenu { busy: view.busy; onRefresh: view.load(false) }
@@ -69,7 +69,7 @@ SilicaListView {
 
     ErrorNote {
         busy: view.busy; error: view.error; empty: posts.count === 0
-        emptyText: "Rien à afficher"
+        emptyText: qsTr("Nothing to show")
         onRetry: view.load(false)
     }
     VerticalScrollDecorator {}

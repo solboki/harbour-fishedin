@@ -41,9 +41,9 @@ Page {
         MainMenu {
             busy: page.busy
             canRefresh: false
-            MenuItem { text: "Ouvrir dans LinkedIn"; onClicked: app.openWeb(page.address) }
+            MenuItem { text: qsTr("Open in LinkedIn"); onClicked: app.openWeb(page.address) }
             MenuItem {
-                text: "Envoyer un message"
+                text: qsTr("Send a message")
                 enabled: page.profileId !== ""
                 onClicked: app.request("conversation_with", [page.profileId], function(urn) {
                     pageStack.push(Qt.resolvedUrl("ConversationPage.qml"),
@@ -61,7 +61,7 @@ Page {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            PageHeader { title: "Profil" }
+            PageHeader { title: qsTr("Profile") }
             Avatar {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: Theme.itemSizeHuge
@@ -94,7 +94,7 @@ Page {
                 text: page.location
             }
 
-            SectionHeader { text: "Infos"; visible: page.summary !== "" }
+            SectionHeader { text: qsTr("About"); visible: page.summary !== "" }
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
@@ -104,12 +104,12 @@ Page {
                 text: page.summary
             }
 
-            SectionHeader { text: "Expérience"; visible: page.experience.length > 0 }
+            SectionHeader { text: qsTr("Experience"); visible: page.experience.length > 0 }
             Repeater {
                 model: page.experience
                 DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption }
             }
-            SectionHeader { text: "Formation"; visible: page.education.length > 0 }
+            SectionHeader { text: qsTr("Education"); visible: page.education.length > 0 }
             Repeater {
                 model: page.education
                 DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption }

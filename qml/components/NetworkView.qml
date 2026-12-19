@@ -30,7 +30,7 @@ SilicaListView {
             rows.clear()
             for (var i = 0; i < page.items.length; i++) {
                 var v = page.items[i]
-                rows.append({ kind: "invitation", section: "Invitations", id: v.id, secret: v.secret,
+                rows.append({ kind: "invitation", section: qsTr("Invitations"), id: v.id, secret: v.secret,
                               generic: v.generic, name: v.name, headline: v.headline,
                               message: v.message, picture: v.picture, profileId: v.profileId,
                               url: "", when: v.when || app.ago(v.time) })
@@ -47,7 +47,7 @@ SilicaListView {
             busy = false
             for (var i = 0; i < page.items.length; i++) {
                 var c = page.items[i]
-                rows.append({ kind: "connection", section: "Relations", id: c.profileId, secret: "",
+                rows.append({ kind: "connection", section: qsTr("Connections"), id: c.profileId, secret: "",
                               generic: false, name: c.name, headline: c.headline, message: "",
                               picture: c.picture, profileId: c.profileId, url: c.url, when: "" })
             }
@@ -61,7 +61,7 @@ SilicaListView {
         app.request("reply_invitation", [row.id, row.secret, accept, row.generic], function() {
             for (var i = 0; i < rows.count; i++)
                 if (rows.get(i).kind === "invitation" && rows.get(i).id === row.id) { rows.remove(i); break }
-        }, function(e) { notice.show("Réponse non envoyée : " + e.message) })
+        }, function(e) { notice.show(qsTr("Answer not sent: %1").arg(e.message)) })
     }
 
     Component.onCompleted: load()
@@ -70,7 +70,7 @@ SilicaListView {
     Notice { id: notice; duration: Notice.Long }
 
     model: ListModel { id: rows }
-    header: PageHeader { title: "Réseau" }
+    header: PageHeader { title: qsTr("Network") }
     section.property: "section"
     section.delegate: SectionHeader { text: section }
 
@@ -135,12 +135,12 @@ SilicaListView {
                 spacing: Theme.paddingLarge
                 Button {
                     width: Theme.buttonWidthExtraSmall
-                    text: "Accepter"
+                    text: qsTr("Accept")
                     onClicked: view.reply(index, true)
                 }
                 Button {
                     width: Theme.buttonWidthExtraSmall
-                    text: "Ignorer"
+                    text: qsTr("Ignore")
                     onClicked: view.reply(index, false)
                 }
             }
@@ -151,7 +151,7 @@ SilicaListView {
 
     ErrorNote {
         busy: view.busy; error: view.error; empty: rows.count === 0
-        emptyText: "Aucune relation"
+        emptyText: qsTr("No connections yet")
         onRetry: view.load()
     }
     VerticalScrollDecorator {}

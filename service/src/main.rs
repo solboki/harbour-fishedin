@@ -24,6 +24,8 @@ use serde_json::{json, Value};
 use zbus::blocking::Connection;
 use zbus::zvariant::Value as DValue;
 
+mod texts;
+
 const BASE: &str = "https://www.linkedin.com";
 const SERVICE_VERSION: &str = "1.13.40953";
 /// Bus name owned by the application while it runs.
@@ -229,6 +231,37 @@ fn text_of(value: Option<&Value>) -> String {
     }
 }
 
+/// The phone's language, as the session gives it to its services ("fr_FR").
+fn locale() -> String {
+    let from_file = || {
+        fs::read_to_string("/etc/locale.conf").ok().and_then(|text| {
+            text.lines()
+                .find_map(|line| line.trim().strip_prefix("LANG=").map(str::to_string))
+        })
+    };
+    let raw = std::env::var("LANG").ok().filter(|v| !v.is_empty()).or_else(from_file);
+    let raw = raw.unwrap_or_default();
+    raw.split('.').next().unwrap_or("").trim_matches('"').to_string()
+}
+
+/// What stands for a message that only carries an attachment, in the
+/// phone's language when FishedIn is translated into it.
+fn attachment_text() -> &'static str {
+    let locale = locale();
+    let language = locale.split('_').next().unwrap_or("");
+    let chinese = match locale.as_str() {
+        "zh_CN" | "zh_SG" => "zh_Hans",
+        "zh_TW" | "zh_MO" => "zh_Hant",
+        _ => "",
+    };
+    [locale.as_str(), chinese, language]
+        .iter()
+        .filter(|wanted| !wanted.is_empty())
+        .find_map(|wanted| texts::TEXTS.iter().find(|(code, _)| code == wanted))
+        .map(|(_, text)| *text)
+        .unwrap_or("Attachment")
+}
+
 /// (message id, sender, text) of a message someone else sent, if the event is one.
 fn incoming_message(event: &Value, session: &Session) -> Option<(String, String, String)> {
     let message = event.pointer(
@@ -267,7 +300,7 @@ fn incoming_message(event: &Value, session: &Session) -> Option<(String, String,
         text = text_of(message.get("renderContentFallbackText"));
     }
     if text.is_empty() {
-        text = "Pièce jointe".into();
+        text = attachment_text().into();
     }
     let id = message.get("entityUrn").and_then(Value::as_str).unwrap_or("").to_string();
     Some((id, name, text))
@@ -409,7 +442,7 @@ fn main() {
     // Shows a sample notification and exits: checks the path to the screen
     // without waiting for a real message.
     if std::env::args().any(|argument| argument == "--test-notification") {
-        notify(&bus, "FishedIn", "Notification d'essai du service");
+        notify(&bus, "FishedIn", "Test notification of the service");
         return;
     }
     let never = AtomicBool::new(false);

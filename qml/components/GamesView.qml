@@ -15,10 +15,10 @@ SilicaListView {
     header: Column {
         width: view.width
         PageHeader {
-            title: "Jeux"
-            description: !app.gamesKnown ? "Les jeux quotidiens de LinkedIn"
-                       : app.gamesLeft === 0 ? "Tous les jeux du jour sont terminés"
-                       : app.gamesLeft + (app.gamesLeft > 1 ? " jeux à faire aujourd'hui" : " jeu à faire aujourd'hui")
+            title: qsTr("Games")
+            description: !app.gamesKnown ? qsTr("LinkedIn's daily games")
+                       : app.gamesLeft === 0 ? qsTr("All of today's games are finished")
+                       : (app.gamesLeft > 1 ? qsTr("%1 games to play today") : qsTr("%1 game to play today")).arg(app.gamesLeft)
         }
         Label {
             x: Theme.horizontalPageMargin
@@ -27,7 +27,7 @@ SilicaListView {
             visible: app.gamesError !== "" && !app.gamesBusy
             font.pixelSize: Theme.fontSizeSmall
             color: Theme.secondaryHighlightColor
-            text: "Liste des jeux non actualisée : " + app.gamesError
+            text: qsTr("Games list not refreshed: %1").arg(app.gamesError)
         }
     }
 
@@ -37,8 +37,8 @@ SilicaListView {
         busy: app.gamesBusy
         onRefresh: app.loadGames()
         MenuItem {
-            text: "Page des jeux de LinkedIn"
-            onClicked: app.openWeb("https://www.linkedin.com/games/", "Jeux")
+            text: qsTr("LinkedIn's games page")
+            onClicked: app.openWeb("https://www.linkedin.com/games/", qsTr("Games"))
         }
     }
 
@@ -110,7 +110,7 @@ SilicaListView {
                 visible: app.gamesKnown
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
-                text: (item.done ? "Terminé · voir les résultats" : "À faire")
+                text: (item.done ? qsTr("Finished · see the results") : qsTr("To play"))
                       + (modelData.note ? "  ·  " + modelData.note : "")
             }
         }

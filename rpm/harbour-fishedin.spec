@@ -36,6 +36,8 @@ session of a login made in LinkedIn's own page.
 install -d %{buildroot}%{_datadir}/%{name}/qml/pages
 install -d %{buildroot}%{_datadir}/%{name}/qml/components
 install -d %{buildroot}%{_datadir}/%{name}/qml/cover
+install -d %{buildroot}%{_datadir}/%{name}/translations
+install -m 644 build-qm/*.qm %{buildroot}%{_datadir}/%{name}/translations/
 install -d %{buildroot}%{_datadir}/%{name}/qml/icons
 install -d %{buildroot}%{_datadir}/%{name}/qml/js
 install -m 644 qml/js/*.js %{buildroot}%{_datadir}/%{name}/qml/js/

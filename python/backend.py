@@ -38,15 +38,23 @@ def _run(request_id, method, args):
         client = None
         Client.forget()
         pyotherside.send("event", "logged-out", str(e))
-        _answer(request_id, False, {"auth": True, "message": "Session expirée"})
+        _answer(request_id, False, {"auth": True, "message": linkedin.TEXTS["session"]})
     except ApiError as e:
-        _answer(request_id, False, {"auth": False, "message": "LinkedIn a répondu %s" % e.status,
+        _answer(request_id, False, {"auth": False, "message": linkedin.TEXTS["http"].replace("%1", str(e.status)),
                                     "detail": str(e)})
     except OSError as e:
-        _answer(request_id, False, {"auth": False, "message": "Pas de connexion", "detail": str(e)})
+        _answer(request_id, False, {"auth": False, "message": linkedin.TEXTS["offline"], "detail": str(e)})
     except Exception as e:  # a parsing surprise must not kill the interface
         traceback.print_exc()
-        _answer(request_id, False, {"auth": False, "message": "Erreur interne", "detail": repr(e)})
+        _answer(request_id, False, {"auth": False, "message": linkedin.TEXTS["internal"], "detail": repr(e)})
+
+
+def configure(language, texts):
+    """Called once by the interface, before anything else: the language of
+    the phone (a locale name such as fr_FR) and the translated words."""
+    if language and language != "C":
+        linkedin.LANGUAGE = language
+    linkedin.TEXTS.update({k: v for k, v in (texts or {}).items() if v})
 
 
 def request(request_id, method, args):

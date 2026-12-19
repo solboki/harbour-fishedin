@@ -16,7 +16,7 @@ Item {
 
     function periodText() {
         var m = /^LAST_(\d+)_DAYS$/.exec(period)
-        return m ? "sur les " + m[1] + " derniers jours" : ""
+        return m ? qsTr("over the last %1 days").arg(m[1]) : ""
     }
 
     function load() {
@@ -43,12 +43,12 @@ Item {
         MainMenu {
             busy: page.busy
             canRefresh: false
-            MenuItem { text: "Actualiser"; onClicked: page.load() }
+            MenuItem { text: qsTr("Refresh"); onClicked: page.load() }
         }
 
         header: Column {
             width: list.width
-            PageHeader { title: "Vues du profil" }
+            PageHeader { title: qsTr("Profile views") }
             Item {
                 width: parent.width
                 height: summary.height + Theme.paddingLarge
@@ -66,9 +66,9 @@ Item {
                         width: parent.width
                         wrapMode: Text.Wrap
                         color: Theme.secondaryHighlightColor
-                        text: (page.views > 1 ? "vues" : "vue") + " de votre profil " + page.periodText()
-                              + (page.change !== 0 ? "\n" + (page.change > 0 ? "+" : "") + page.change
-                                                     + " % par rapport à la période précédente" : "")
+                        text: (page.views > 1 ? qsTr("views of your profile %1") : qsTr("view of your profile %1")).arg(page.periodText())
+                              + (page.change !== 0 ? "\n" + qsTr("%1 % compared with the previous period").arg(
+                                    (page.change > 0 ? "+" : "") + page.change) : "")
                     }
                 }
             }
@@ -128,7 +128,7 @@ Item {
 
         ErrorNote {
             busy: page.busy; error: page.error; empty: viewers.count === 0
-            emptyText: "LinkedIn ne montre aucun visiteur de votre profil"
+            emptyText: qsTr("LinkedIn shows no visitor of your profile")
             onRetry: page.load()
         }
 

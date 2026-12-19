@@ -1,0 +1,621 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE TS>
+<TS version="2.1" language="zh_Hant" sourcelanguage="en_GB">
+<context>
+    <name>ConversationPage</name>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>訊息未傳送：%1</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>重新整理</translation>
+    </message>
+    <message>
+        <source>Earlier messages</source>
+        <translation>較早的訊息</translation>
+    </message>
+    <message>
+        <source>Voice message</source>
+        <translation>語音訊息</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>影片</translation>
+    </message>
+    <message>
+        <source>Message deleted</source>
+        <translation>訊息已刪除</translation>
+    </message>
+    <message>
+        <source>edited</source>
+        <translation>已編輯</translation>
+    </message>
+    <message>
+        <source>No message</source>
+        <translation>沒有訊息</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>訊息</translation>
+    </message>
+    <message>
+        <source>It is not possible to reply to this conversation.</source>
+        <translation>無法回覆此對話。</translation>
+    </message>
+</context>
+<context>
+    <name>ConversationsView</name>
+    <message>
+        <source>Messaging</source>
+        <translation>訊息</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>離線</translation>
+    </message>
+    <message>
+        <source>Mark as unread</source>
+        <translation>標示為未讀</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>標示為已讀</translation>
+    </message>
+    <message>
+        <source>You: %1</source>
+        <translation>你：%1</translation>
+    </message>
+    <message>
+        <source>Attachment</source>
+        <translation>附件</translation>
+    </message>
+    <message>
+        <source>No conversation</source>
+        <translation>沒有對話</translation>
+    </message>
+</context>
+<context>
+    <name>CoverPage</name>
+    <message>
+        <source>new messages</source>
+        <translation>新訊息</translation>
+    </message>
+    <message>
+        <source>new message</source>
+        <translation>新訊息</translation>
+    </message>
+</context>
+<context>
+    <name>ErrorNote</name>
+    <message>
+        <source>Retry</source>
+        <translation>重試</translation>
+    </message>
+</context>
+<context>
+    <name>FeedView</name>
+    <message>
+        <source>News feed</source>
+        <translation>動態消息</translation>
+    </message>
+    <message>
+        <source>Nothing to show</source>
+        <translation>沒有可顯示的內容</translation>
+    </message>
+</context>
+<context>
+    <name>GamesView</name>
+    <message>
+        <source>Games</source>
+        <translation>遊戲</translation>
+    </message>
+    <message>
+        <source>LinkedIn's daily games</source>
+        <translation>LinkedIn 每日遊戲</translation>
+    </message>
+    <message>
+        <source>All of today's games are finished</source>
+        <translation>今天的遊戲已全部完成</translation>
+    </message>
+    <message>
+        <source>%1 games to play today</source>
+        <translation>今天有 %1 個遊戲可玩</translation>
+    </message>
+    <message>
+        <source>%1 game to play today</source>
+        <translation>今天有 %1 個遊戲可玩</translation>
+    </message>
+    <message>
+        <source>Games list not refreshed: %1</source>
+        <translation>遊戲清單未重新整理：%1</translation>
+    </message>
+    <message>
+        <source>LinkedIn's games page</source>
+        <translation>LinkedIn 遊戲頁面</translation>
+    </message>
+    <message>
+        <source>Finished · see the results</source>
+        <translation>已完成 · 查看結果</translation>
+    </message>
+    <message>
+        <source>To play</source>
+        <translation>尚未遊玩</translation>
+    </message>
+</context>
+<context>
+    <name>JobPage</name>
+    <message>
+        <source>Copy link</source>
+        <translation>複製連結</translation>
+    </message>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>在 LinkedIn 中開啟</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>應徵</translation>
+    </message>
+    <message>
+        <source>Job offer</source>
+        <translation>職缺</translation>
+    </message>
+    <message>
+        <source>Remote work possible</source>
+        <translation>可遠端工作</translation>
+    </message>
+    <message>
+        <source>Posted: %1</source>
+        <translation>發布時間：%1</translation>
+    </message>
+    <message>
+        <source>%1 applications</source>
+        <translation>%1 位應徵者</translation>
+    </message>
+    <message>
+        <source>This offer no longer accepts applications.</source>
+        <translation>此職缺已不再接受應徵。</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>職缺說明</translation>
+    </message>
+</context>
+<context>
+    <name>JobsView</name>
+    <message>
+        <source>Refresh</source>
+        <translation>重新整理</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>職缺</translation>
+    </message>
+    <message>
+        <source>Offers suggested for you</source>
+        <translation>為你推薦的職缺</translation>
+    </message>
+    <message>
+        <source>%1 offers</source>
+        <translation>%1 個職缺</translation>
+    </message>
+    <message>
+        <source>%1 offer</source>
+        <translation>%1 個職缺</translation>
+    </message>
+    <message>
+        <source>Job title, keyword or company</source>
+        <translation>職稱、關鍵字或公司</translation>
+    </message>
+    <message>
+        <source>No offer</source>
+        <translation>沒有職缺</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenu</name>
+    <message>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Profile views</source>
+        <translation>個人檔案瀏覽次數</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜尋</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>職缺</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>遊戲</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Messaging</source>
+        <translation>訊息</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>人脈</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>首頁</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>重新整理</translation>
+    </message>
+</context>
+<context>
+    <name>MainPage</name>
+    <message>
+        <source>Not logged in to LinkedIn</source>
+        <translation>尚未登入 LinkedIn</translation>
+    </message>
+    <message>
+        <source>Log in</source>
+        <translation>登入</translation>
+    </message>
+</context>
+<context>
+    <name>NetworkView</name>
+    <message>
+        <source>Invitations</source>
+        <translation>邀請</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>聯絡人</translation>
+    </message>
+    <message>
+        <source>Answer not sent: %1</source>
+        <translation>回覆未傳送：%1</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>人脈</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>接受</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>忽略</translation>
+    </message>
+    <message>
+        <source>No connections yet</source>
+        <translation>尚無聯絡人</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsView</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>No notification</source>
+        <translation>沒有通知</translation>
+    </message>
+</context>
+<context>
+    <name>PostItem</name>
+    <message>
+        <source>Sponsored</source>
+        <translation>贊助</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>…顯示更多</translation>
+    </message>
+    <message>
+        <source>Like</source>
+        <translation>讚</translation>
+    </message>
+    <message>
+        <source>%1 comments</source>
+        <translation>%1 則留言</translation>
+    </message>
+    <message>
+        <source>%1 comment</source>
+        <translation>%1 則留言</translation>
+    </message>
+    <message>
+        <source>Comment</source>
+        <translation>留言</translation>
+    </message>
+</context>
+<context>
+    <name>PostPage</name>
+    <message>
+        <source>Comment not published: %1</source>
+        <translation>留言未發布：%1</translation>
+    </message>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>在 LinkedIn 中開啟</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>複製連結</translation>
+    </message>
+    <message>
+        <source>Post</source>
+        <translation>貼文</translation>
+    </message>
+    <message>
+        <source>Comments</source>
+        <translation>留言</translation>
+    </message>
+    <message>
+        <source>No comment</source>
+        <translation>沒有留言</translation>
+    </message>
+    <message>
+        <source>Deleting the comment</source>
+        <translation>正在刪除留言</translation>
+    </message>
+    <message>
+        <source>Comment not deleted: %1</source>
+        <translation>留言未刪除：%1</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>刪除</translation>
+    </message>
+    <message>
+        <source>Add a comment</source>
+        <translation>新增留言</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>在 LinkedIn 中開啟</translation>
+    </message>
+    <message>
+        <source>Send a message</source>
+        <translation>傳送訊息</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>個人檔案</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>簡介</translation>
+    </message>
+    <message>
+        <source>Experience</source>
+        <translation>經歷</translation>
+    </message>
+    <message>
+        <source>Education</source>
+        <translation>學歷</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileViewsView</name>
+    <message>
+        <source>over the last %1 days</source>
+        <translation>過去 %1 天</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>重新整理</translation>
+    </message>
+    <message>
+        <source>Profile views</source>
+        <translation>個人檔案瀏覽次數</translation>
+    </message>
+    <message>
+        <source>views of your profile %1</source>
+        <translation>%1的個人檔案瀏覽次數</translation>
+    </message>
+    <message>
+        <source>view of your profile %1</source>
+        <translation>%1的個人檔案瀏覽次數</translation>
+    </message>
+    <message>
+        <source>%1 % compared with the previous period</source>
+        <translation>與前一期間相比 %1 %</translation>
+    </message>
+    <message>
+        <source>LinkedIn shows no visitor of your profile</source>
+        <translation>LinkedIn 未顯示任何個人檔案訪客</translation>
+    </message>
+</context>
+<context>
+    <name>SearchView</name>
+    <message>
+        <source>Search</source>
+        <translation>搜尋</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>人名</translation>
+    </message>
+    <message>
+        <source>No result</source>
+        <translation>沒有結果</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Account</source>
+        <translation>帳號</translation>
+    </message>
+    <message>
+        <source>Logged in as %1</source>
+        <translation>已登入為 %1</translation>
+    </message>
+    <message>
+        <source>Not logged in</source>
+        <translation>尚未登入</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>登出</translation>
+    </message>
+    <message>
+        <source>Logging out</source>
+        <translation>正在登出</translation>
+    </message>
+    <message>
+        <source>Bottom bar</source>
+        <translation>底部列</translation>
+    </message>
+    <message>
+        <source>The ticked pages appear in the bottom bar, in this order (%1 at most). The arrows change the order. All the pages stay in the pull-down menu.</source>
+        <translation>勾選的頁面會依此順序顯示在底部列（最多 %1 個）。使用箭頭可調整順序。所有頁面仍會保留在下拉選單中。</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>簡介</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Native LinkedIn client for Sailfish OS.</source>
+        <translation>適用於 Sailfish OS 的 LinkedIn 原生用戶端。</translation>
+    </message>
+    <message>
+        <source>Unofficial application, not affiliated with LinkedIn. It uses the private interface of LinkedIn's web site with your own session: this is against LinkedIn's terms of use, and LinkedIn may restrict an account that uses it.</source>
+        <translation>非官方應用程式，與 LinkedIn 無關。它以你自己的工作階段使用 LinkedIn 網站的非公開介面：這違反 LinkedIn 的使用條款，LinkedIn 可能會限制使用它的帳號。</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>致謝</translation>
+    </message>
+    <message>
+        <source>Author: %1.</source>
+        <translation>作者：%1。</translation>
+    </message>
+    <message>
+        <source>The messaging and realtime protocol follows the work of the mautrix-linkedin bridge (Sumner Evans and contributors).</source>
+        <translation>訊息與即時通訊協定參考了 mautrix-linkedin 橋接專案（Sumner Evans 與貢獻者）的成果。</translation>
+    </message>
+    <message>
+        <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
+        <translation>自由軟體，依 GNU Affero General Public License 第 3 版或更新版本授權。</translation>
+    </message>
+</context>
+<context>
+    <name>harbour-fishedin</name>
+    <message>
+        <source>Native client for LinkedIn</source>
+        <translation>LinkedIn 原生用戶端</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>首頁</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>人脈</translation>
+    </message>
+    <message>
+        <source>Messaging</source>
+        <translation>訊息</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>遊戲</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>職缺</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜尋</translation>
+    </message>
+    <message>
+        <source>Profile views</source>
+        <translation>個人檔案瀏覽次數</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>剛剛</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分鐘</translation>
+    </message>
+    <message>
+        <source>%1 h</source>
+        <translation>%1 小時</translation>
+    </message>
+    <message>
+        <source>%1 d</source>
+        <translation>%1 天</translation>
+    </message>
+    <message>
+        <source>Attachment</source>
+        <translation>附件</translation>
+    </message>
+    <message>
+        <source>present</source>
+        <translation>至今</translation>
+    </message>
+    <message>
+        <source>1st</source>
+        <translation>1 度</translation>
+    </message>
+    <message>
+        <source>2nd</source>
+        <translation>2 度</translation>
+    </message>
+    <message>
+        <source>3rd</source>
+        <translation>3 度</translation>
+    </message>
+    <message>
+        <source>%1 connection in common</source>
+        <translation>%1 位共同聯絡人</translation>
+    </message>
+    <message>
+        <source>%1 connections in common</source>
+        <translation>%1 位共同聯絡人</translation>
+    </message>
+    <message>
+        <source>Session expired</source>
+        <translation>工作階段已過期</translation>
+    </message>
+    <message>
+        <source>LinkedIn answered %1</source>
+        <translation>LinkedIn 回應 %1</translation>
+    </message>
+    <message>
+        <source>No connection</source>
+        <translation>沒有網路連線</translation>
+    </message>
+    <message>
+        <source>Internal error</source>
+        <translation>內部錯誤</translation>
+    </message>
+</context>
+</TS>

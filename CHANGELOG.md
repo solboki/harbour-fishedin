@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Translated into 46 languages; the application follows the language of the
+  phone (English when there is no translation), and asks LinkedIn for its
+  content in that language.
+- Games: up-to-date list of the day's games, LinkedIn's bars hidden in the
+  game pages, swipes left to the game.
+
 ## 0.2.0
 
 - Every section (feed, network, messaging, notifications, games, jobs,

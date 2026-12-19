@@ -69,12 +69,12 @@ Page {
                 visible: app.started
                 color: Theme.secondaryHighlightColor
                 font.pixelSize: Theme.fontSizeLarge
-                text: "Non connecté à LinkedIn"
+                text: qsTr("Not logged in to LinkedIn")
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: app.started
-                text: "Se connecter"
+                text: qsTr("Log in")
                 onClicked: app.showLogin(false)
             }
         }

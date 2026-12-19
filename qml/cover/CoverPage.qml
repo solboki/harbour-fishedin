@@ -17,8 +17,8 @@ CoverBackground {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             color: Theme.secondaryColor
-            text: app.unreadMessages > 1 ? "nouveaux messages"
-                : app.unreadMessages === 1 ? "nouveau message" : "FishedIn"
+            text: app.unreadMessages > 1 ? qsTr("new messages")
+                : app.unreadMessages === 1 ? qsTr("new message") : "FishedIn"
         }
     }
 }

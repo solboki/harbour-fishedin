@@ -33,7 +33,7 @@ SilicaListView {
     onShownChanged: if (shown && app.newNotifications) { if (cards.count === 0 || busy) seen(); else load() }
 
     model: ListModel { id: cards }
-    header: PageHeader { title: "Notifications" }
+    header: PageHeader { title: qsTr("Notifications") }
 
     MainMenu { busy: view.busy; onRefresh: view.load() }
 
@@ -86,7 +86,7 @@ SilicaListView {
 
     ErrorNote {
         busy: view.busy; error: view.error; empty: cards.count === 0
-        emptyText: "Aucune notification"
+        emptyText: qsTr("No notification")
         onRetry: view.load()
     }
     VerticalScrollDecorator {}
