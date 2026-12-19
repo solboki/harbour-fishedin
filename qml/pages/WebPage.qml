@@ -134,8 +134,14 @@ WebViewPage {
         visible: page.letters
         anchors.bottom: parent.bottom
         width: parent.width
-        height: keyRows.height + 2 * Theme.paddingMedium
-        color: Theme.rgba(Theme.overlayBackgroundColor, 0.95)
+        height: keyRows.height + 2 * Theme.paddingLarge
+        // The ambience's own colours, like the system keyboard.
+        color: Theme.rgba(Theme.highlightDimmerColor, 0.96)
+        Rectangle {
+            width: parent.width
+            height: Math.max(1, Math.round(Theme.pixelRatio * 2))
+            color: Theme.rgba(Theme.highlightColor, 0.4)
+        }
         readonly property var rows: {
             var language = Qt.locale().name.substring(0, 2)
             if (language === "fr") return ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN<"]
@@ -146,7 +152,7 @@ WebViewPage {
         MouseArea { anchors.fill: parent }   // nothing reaches the page through the gaps
         Column {
             id: keyRows
-            y: Theme.paddingMedium
+            y: Theme.paddingLarge
             width: parent.width
             Repeater {
                 model: letterKeys.rows
@@ -156,14 +162,14 @@ WebViewPage {
                         model: modelData.split("")
                         BackgroundItem {
                             width: modelData === "<" ? letterKeys.keyWidth * 1.5 : letterKeys.keyWidth
-                            height: Theme.itemSizeSmall
+                            height: Theme.itemSizeLarge
                             onClicked: web.sendAsyncMessage("fishedin:key",
                                                             { key: modelData === "<" ? "Backspace" : modelData.toLowerCase() })
                             Label {
                                 visible: modelData !== "<"
                                 anchors.centerIn: parent
                                 text: modelData
-                                font.pixelSize: Theme.fontSizeLarge
+                                font.pixelSize: Theme.fontSizeExtraLarge
                                 color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
                             }
                             Icon {

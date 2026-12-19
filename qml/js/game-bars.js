@@ -13,7 +13,10 @@ const FISHEDIN_RULES =
     "[role='toolbar'] button[aria-label='Retour'], " +
     "[role='toolbar'] button[aria-label='Back'], " +
     "[role='toolbar'] a[href='https://www.linkedin.com/'] " +
-    "{ display: none !important; }";
+    "{ display: none !important; } " +
+    // One-letter fields (see FISHEDIN_CELLS): no input method, hence no
+    // system keyboard rising when they take the focus.
+    "input[data-crossclimb-guess-input-idx] { ime-mode: disabled !important; }";
 const FISHEDIN_SHEET = "data:text/css;charset=utf-8," + encodeURIComponent(FISHEDIN_RULES);
 
 function fishedinStyle(win) {
