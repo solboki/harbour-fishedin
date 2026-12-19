@@ -42,12 +42,22 @@ WebViewPage {
         Component.onDestruction: if (gameWindow) gameWindow.flags &= ~Qt.WindowOverridesSystemGestures
     }
 
+    // LinkedIn's pages lead from one game to another: the header names the
+    // game the view is showing.
+    function gameName() {
+        var m = /\/games\/([a-z0-9\-]+)/.exec(String(web.url))
+        if (!m) return ""
+        for (var i = 0; i < app.games.length; i++)
+            if (app.games[i].path === m[1]) return app.games[i].name
+        return ""
+    }
+
     Component.onCompleted: WebEngineSettings.setPreference(
         "ui.systemUsesDarkTheme", Theme.colorScheme === Theme.LightOnDark ? 1 : 0)
 
     PageHeader {
         id: header
-        title: page.title || web.title
+        title: (page.game && page.gameName()) || page.title || web.title
         leftMargin: buttons.width + Theme.paddingLarge
     }
     Row {
@@ -80,8 +90,10 @@ WebViewPage {
         id: web
         // A fixed height: the page shrinks when the keyboard opens, and a
         // web view that followed it would lay the game out again at each
-        // key press. The engine is told about the keyboard by itself and
-        // scrolls the content instead.
+        // key press. In a game the engine is not told about the keyboard
+        // either: it would shorten the viewport, and games sized on the
+        // viewport height (Crossclimb) would squeeze and stretch.
+        onVirtualKeyboardMarginChanged: if (page.game && virtualKeyboardMargin !== 0) virtualKeyboardMargin = 0
         y: header.height
         width: parent.width
         height: Screen.height - header.height

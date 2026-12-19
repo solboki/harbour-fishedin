@@ -6,7 +6,7 @@
 // page's security policy does not forbid (it blocks injected scripts).
 
 const FISHEDIN_RULES =
-    "header:not([class*='modal']), #global-nav, .global-nav, #msg-overlay, " +
+    "[data-fishedin-bar], #global-nav, .global-nav, #msg-overlay, " +
     ".pr-game-results__toolbar, .pr-game-results-toolbar, " +
     ".pr-game-web__toolbar-linkedin-icon, " +
     "[role='toolbar'] button[aria-label='Retour'], " +
@@ -25,6 +25,34 @@ function fishedinStyle(win) {
     }
 }
 
+// LinkedIn's navigation bar has no stable name in the newer pages: it is the
+// header that holds the navigation (links to the feed, a <nav>). Only that
+// one is marked and hidden: a game may use header elements of its own, for
+// the words to find for instance.
+function fishedinMark(doc) {
+    try {
+        let headers = doc.querySelectorAll("header:not([data-fishedin-bar])");
+        for (let i = 0; i < headers.length; i++) {
+            let h = headers[i];
+            if (h.closest("[role='dialog'], [class*='modal']")) continue;
+            if (h.querySelector("nav, a[href*='/feed/'], a[href*='/mynetwork/'], a[href*='/notifications/']"))
+                h.setAttribute("data-fishedin-bar", "");
+        }
+    } catch (e) {
+    }
+}
+
+function fishedinWatch(win) {
+    try {
+        if (!win || win.top !== win) return;
+        let doc = win.document;
+        fishedinMark(doc);
+        let observer = new win.MutationObserver(function() { fishedinMark(doc); });
+        observer.observe(doc.documentElement, { childList: true, subtree: true });
+    } catch (e) {
+    }
+}
+
 // What the page looks like once styled: read by the application's tests.
 function fishedinReport() {
     try {
@@ -37,7 +65,7 @@ function fishedinReport() {
         };
         sendAsyncMessage("fishedin:bars", {
             path: content.location.pathname,
-            state: [shown("header"), shown("#global-nav"), shown(".pr-game-results__toolbar"),
+            state: [shown("header"), shown("[data-fishedin-bar]"), shown("#global-nav"), shown(".pr-game-results__toolbar"),
                     shown("[role='toolbar']"), shown("[role='toolbar'] button[aria-label='Retour']")].join("  "),
             text: doc.body ? doc.body.innerText.length : 0
         });
@@ -49,5 +77,9 @@ function fishedinReport() {
 addEventListener("DOMWindowCreated", function(event) {
     fishedinStyle(event.target.defaultView);
 }, true);
+addEventListener("DOMContentLoaded", function(event) {
+    fishedinWatch(event.target.defaultView);
+}, true);
 addMessageListener("fishedin:report", fishedinReport);
 fishedinStyle(content);
+fishedinWatch(content);
