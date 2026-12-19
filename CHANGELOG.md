@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New application icon: a tie in the shape of a fish.
+
 ## 0.3.1
 
 - Games: no empty band above the bar of the older game pages (Crossclimb).
