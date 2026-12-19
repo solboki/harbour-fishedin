@@ -94,11 +94,35 @@ def engine(pages_dir, profile_dirs):
         for path in profile_dirs:
             shutil.rmtree(path, ignore_errors=True)
         Client.forget()
+    _engine_prefs(profile_dirs[0], wanted)
     now = "new" if wanted else "standard"
     if state.get("profileEngine") != now:
         state["profileEngine"] = now
         _write_state(state)
     return {"available": available, "new": wanted}
+
+
+ENGINE_PREFS = (
+    # The newer engine blinks, and sometimes shows nothing until the next
+    # touch, when it composites through the system's surfaces: it is told
+    # to composite by itself, as WebNest does. Read when the engine starts,
+    # hence a file in the profile.
+    'user_pref("gfx.webrender.compositor", false);\n'
+    'user_pref("gfx.webrender.compositor.force-enabled", false);\n'
+    'user_pref("layers.acceleration.disabled", false);\n')
+
+
+def _engine_prefs(profile, new):
+    path = os.path.join(profile, "user.js")
+    try:
+        if new:
+            os.makedirs(profile, mode=0o700, exist_ok=True)
+            with open(path, "w") as f:
+                f.write(ENGINE_PREFS)
+        elif os.path.exists(path):
+            os.remove(path)
+    except OSError:
+        pass
 
 
 def engine_choice():

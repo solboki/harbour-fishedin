@@ -52,8 +52,17 @@ WebViewPage {
         return ""
     }
 
-    Component.onCompleted: WebEngineSettings.setPreference(
-        "ui.systemUsesDarkTheme", Theme.colorScheme === Theme.LightOnDark ? 1 : 0)
+    Component.onCompleted: {
+        WebEngineSettings.setPreference(
+            "ui.systemUsesDarkTheme", Theme.colorScheme === Theme.LightOnDark ? 1 : 0)
+        if (app.newEngine) {
+            // Against the blinking of the newer engine: see ENGINE_PREFS in
+            // python/backend.py.
+            WebEngineSettings.setPreference("gfx.webrender.compositor", false, WebEngineSettings.BoolPref)
+            WebEngineSettings.setPreference("gfx.webrender.compositor.force-enabled", false, WebEngineSettings.BoolPref)
+            WebEngineSettings.setPreference("layers.acceleration.disabled", false, WebEngineSettings.BoolPref)
+        }
+    }
 
     PageHeader {
         id: header
