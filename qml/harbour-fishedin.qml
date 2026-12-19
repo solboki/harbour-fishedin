@@ -86,15 +86,32 @@ ApplicationWindow {
     property double notificationsSeenAt: 0
     property double invitationsSeenAt: 0
     readonly property bool active: Qt.application.state === Qt.ApplicationActive
-    property var gamesPlayed: []       // paths of the games opened today
-    readonly property var games: [
-        { name: "Zip", hint: "Relier les points dans l'ordre", path: "zip" },
-        { name: "Tango", hint: "Équilibrer soleils et lunes", path: "tango" },
-        { name: "Queens", hint: "Une reine par ligne, colonne et région", path: "queens" },
-        { name: "Mini Sudoku", hint: "Un sudoku de six cases", path: "mini-sudoku" },
-        { name: "Pinpoint", hint: "Trouver la catégorie commune", path: "pinpoint" },
-        { name: "Crossclimb", hint: "Une échelle de mots", path: "crossclimb" }
+    // Today's games as LinkedIn lists them; until that list is known, the
+    // usual ones, without their state.
+    property var games: [
+        { name: "Zip", hint: "", path: "zip" }, { name: "Tango", hint: "", path: "tango" },
+        { name: "Queens", hint: "", path: "queens" }, { name: "Mini Sudoku", hint: "", path: "mini-sudoku" },
+        { name: "Crossclimb", hint: "", path: "crossclimb" }
     ]
+    property bool gamesKnown: false
+    property int gamesLeft: 0          // games not finished today
+    property bool gamesBusy: false
+    property string gamesError
+
+    function loadGames() {
+        if (!me || gamesBusy) return
+        gamesBusy = true
+        request("games", [], function(result) {
+            var left = 0
+            for (var i = 0; i < result.items.length; i++) if (!result.items[i].done) left++
+            gamesBusy = false
+            gamesError = ""
+            games = result.items
+            gamesLeft = left
+            gamesKnown = true
+        }, function(e) { gamesBusy = false; gamesError = e.message })
+    }
+
     property string openConversation: ""   // URN of the conversation on screen
 
     property var _callbacks: ({})
@@ -119,12 +136,11 @@ ApplicationWindow {
             // An answer computed before the user looked must not relight the dot.
             if (asked > notificationsSeenAt) newNotifications = b.notifications
             if (asked > invitationsSeenAt) newInvitations = b.invitations
-            gamesPlayed = b.gamesPlayed
             if (b.messages >= 0) unreadMessages = b.messages
         }, function(e) {})
     }
 
-    onMeChanged: if (me) refreshBadges(true)
+    onMeChanged: if (me) { refreshBadges(true); loadGames() }
 
     Timer {
         interval: 10 * 60 * 1000

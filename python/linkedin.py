@@ -16,7 +16,9 @@ the login, so the same one is sent here.
 """
 
 import http.client
+import html
 import json
+import re
 import os
 import random
 import shutil
@@ -1110,6 +1112,46 @@ class Client:
         os.makedirs(DATA_DIR, mode=0o700, exist_ok=True)
         with open(os.path.join(DATA_DIR, "state.json"), "w") as f:
             json.dump(state, f)
+
+    def games(self):
+        """Today's games, read from LinkedIn's games page: that page is sent
+        already laid out, there is no data API for it."""
+        headers = self.headers("text/html,application/xhtml+xml")
+        for name in ("csrf-token", "x-restli-protocol-version", "x-li-track",
+                     "x-li-page-instance", "x-li-lang"):
+            headers.pop(name, None)
+        req = urllib.request.Request(BASE + "/games/", headers=headers)
+        try:
+            with self._opener.open(req, timeout=30) as resp:
+                status, page = resp.status, resp.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            status, page = e.code, ""
+        if status != 200:
+            raise ApiError(status, "games page not served")
+        items = []
+        for href, slug, body in re.findall(
+                r'<a [^>]*href="(/games/([a-z0-9\-]+)/[^"]*)"[^>]*>(.*?)</a>', page, flags=re.S):
+            texts = []
+            for raw in re.findall(r"<(?:p|span)[^>]*>(.*?)</(?:p|span)>", body, flags=re.S):
+                text = html.unescape(re.sub(r"<[^>]+>", "", raw)).replace("\xa0", " ").strip()
+                if text and text not in texts:
+                    texts.append(text)
+            if not texts or any(i["path"] == slug for i in items):
+                continue
+            picture = re.search(r'<img[^>]*src="([^"]+)"', body)
+            played = [t for t in texts[1:] if re.match(r"\d", t)]
+            hints = [t for t in texts[1:-1] if t not in played]
+            items.append({
+                "path": slug, "name": texts[0], "hint": hints[0] if hints else "",
+                "played": played[0] if played else "",
+                "picture": html.unescape(picture.group(1)) if picture else "",
+                # LinkedIn links a finished game to its results.
+                "done": "/results/" in href,
+                "url": BASE + html.unescape(href),
+            })
+        if not items:
+            raise ApiError(502, "no game found in the games page")
+        return {"items": items}
 
     def settings(self):
         return {"bar": self._state().get("bar") or []}

@@ -17,7 +17,7 @@ Page {
         return key === "network" ? app.newInvitations
              : key === "messages" ? app.unreadMessages > 0
              : key === "notifications" ? app.newNotifications
-             : key === "games" ? app.gamesPlayed.length < app.games.length : false
+             : key === "games" ? app.gamesLeft > 0 : false
     }
 
     Connections {
