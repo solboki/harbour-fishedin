@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Teljes egészében megjeleníti a LinkedIn újabb játékait. A módosítás a FishedIn következő indításakor lép életbe; a szabványos motorra való visszatéréshez újra be kell jelentkezni.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Értesítések</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Értesítés, ha a FishedIn be van zárva</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Egy kis háttérszolgáltatás nyitva tartja a kapcsolatot a LinkedIn felé, és jelzi az új üzeneteket. A módosítás két percen belül lép életbe.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

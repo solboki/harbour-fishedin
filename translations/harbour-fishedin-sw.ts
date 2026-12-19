@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Huonyesha michezo mipya ya LinkedIn kikamilifu. Badiliko hutumika FishedIn inapoanzishwa tena; kurudi kwenye injini ya kawaida kunahitaji kuingia tena.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Arifa</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Arifu FishedIn ikiwa imefungwa</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Huduma ndogo ya usuli hudumisha muunganisho na LinkedIn na kutangaza ujumbe mpya. Mabadiliko huanza kutumika ndani ya dakika mbili.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

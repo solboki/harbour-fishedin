@@ -81,7 +81,25 @@ fn app_dir() -> PathBuf {
     )
 }
 
+/// Whether the user wants notifications while the application is closed:
+/// the switch of the application's settings, kept in its state file. On
+/// unless that file says otherwise.
+fn enabled() -> bool {
+    let path = home().join(".local/share/fr.solodki/harbour-fishedin/state.json");
+    fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+        .and_then(|state| state.get("background").and_then(Value::as_bool))
+        .unwrap_or(true)
+}
+
+/// The saved session, or nothing when there is none or when the user has
+/// switched the service off: both leave the service idle, and both end a
+/// connection in progress (see heartbeats).
 fn load_session() -> Option<Session> {
+    if !enabled() {
+        return None;
+    }
     let data: Value = serde_json::from_str(&fs::read_to_string(session_file()).ok()?).ok()?;
     let cookies: Vec<(String, String)> = data
         .get("cookies")?

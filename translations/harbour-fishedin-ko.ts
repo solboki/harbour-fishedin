@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>LinkedIn의 최신 게임을 온전히 표시합니다. 변경 사항은 FishedIn을 다음에 시작할 때 적용되며, 표준 엔진으로 되돌리면 다시 로그인해야 합니다.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>알림</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>FishedIn이 닫혀 있을 때도 알림</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>작은 백그라운드 서비스가 LinkedIn과의 연결을 유지하며 새 메시지를 알려 줍니다. 변경 사항은 2분 이내에 적용됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

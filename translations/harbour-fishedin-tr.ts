@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>LinkedIn'in yeni oyunlarını eksiksiz gösterir. Değişiklik, FishedIn bir sonraki açılışında uygulanır; standart motora dönmek yeniden oturum açmayı gerektirir.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Bildirimler</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>FishedIn kapalıyken bildir</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Küçük bir arka plan hizmeti LinkedIn bağlantısını açık tutar ve yeni mesajları bildirir. Değişiklik iki dakika içinde geçerli olur.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

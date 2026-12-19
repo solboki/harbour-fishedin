@@ -67,6 +67,18 @@ Page {
                 onClicked: Remorse.popupAction(pageStack.currentPage, qsTr("Logging out"), app.logout)
             }
 
+            SectionHeader { text: qsTr("Notifications") }
+            TextSwitch {
+                automaticCheck: false
+                text: qsTr("Notify when FishedIn is closed")
+                description: qsTr("A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.")
+                Component.onCompleted: checked = app.backgroundChoice()
+                onClicked: {
+                    checked = !checked
+                    app.setBackground(checked)
+                }
+            }
+
             SectionHeader { text: qsTr("Bottom bar") }
             Label {
                 x: Theme.horizontalPageMargin

@@ -125,6 +125,19 @@ def _engine_prefs(profile, new):
         pass
 
 
+def background_choice():
+    """Notifications while the application is closed: the background service
+    reads this from the state file (service/src/main.rs, enabled())."""
+    return _read_state().get("background", True) is not False
+
+
+def set_background(on):
+    state = _read_state()
+    state["background"] = bool(on)
+    _write_state(state)
+    return True
+
+
 def engine_choice():
     return _read_state().get("engine", "new") != "standard"
 

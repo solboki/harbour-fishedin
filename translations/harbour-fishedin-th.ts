@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>แสดงเกมใหม่ ๆ ของ LinkedIn ได้อย่างสมบูรณ์ การเปลี่ยนแปลงจะมีผลเมื่อเปิด FishedIn ครั้งถัดไป การกลับไปใช้เอนจินมาตรฐานต้องเข้าสู่ระบบใหม่อีกครั้ง</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>การแจ้งเตือน</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>แจ้งเตือนเมื่อปิด FishedIn อยู่</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>บริการเบื้องหลังขนาดเล็กจะคงการเชื่อมต่อกับ LinkedIn ไว้และแจ้งข้อความใหม่ การเปลี่ยนแปลงจะมีผลภายในสองนาที</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Kuvab LinkedIni uuemad mängud täielikult. Muudatus rakendub FishedIni järgmisel käivitamisel; tavamootori juurde naasmine nõuab uuesti sisselogimist.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Teavitused</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Teavita, kui FishedIn on suletud</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Väike taustateenus hoiab ühenduse LinkedIn-iga avatuna ja teatab uutest sõnumitest. Muudatus jõustub kahe minuti jooksul.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Εμφανίζει πλήρως τα πρόσφατα παιχνίδια του LinkedIn. Η αλλαγή εφαρμόζεται στην επόμενη εκκίνηση του FishedIn· η επιστροφή στην τυπική μηχανή απαιτεί νέα σύνδεση.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Ειδοποίηση όταν το FishedIn είναι κλειστό</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Μια μικρή υπηρεσία παρασκηνίου διατηρεί ανοιχτή μια σύνδεση με το LinkedIn και ανακοινώνει τα νέα μηνύματα. Η αλλαγή εφαρμόζεται μέσα σε δύο λεπτά.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

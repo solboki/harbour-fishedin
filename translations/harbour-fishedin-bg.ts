@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Показва изцяло новите игри на LinkedIn. Промяната влиза в сила при следващото стартиране на FishedIn; връщането към стандартния модул изисква повторно влизане.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Известия</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Известяване, когато FishedIn е затворено</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Малка фонова услуга поддържа връзка с LinkedIn и съобщава за нови съобщения. Промяната влиза в сила до две минути.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

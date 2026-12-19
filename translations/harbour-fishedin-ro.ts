@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Afișează complet jocurile recente de pe LinkedIn. Modificarea se aplică la următoarea pornire a FishedIn; revenirea la motorul standard necesită o nouă autentificare.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificări</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Notifică atunci când FishedIn este închis</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Un mic serviciu în fundal menține deschisă o conexiune la LinkedIn și anunță mesajele noi. Modificarea se aplică în cel mult două minute.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

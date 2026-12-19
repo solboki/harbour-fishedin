@@ -4,6 +4,7 @@
 
 - One package: the background service is now part of `harbour-fishedin`
   (aarch64 and armv7hl), which replaces `fishedin-service`.
+- Settings: a switch turns the notifications of the background service off.
 
 ## 0.3.2
 

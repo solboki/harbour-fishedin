@@ -534,6 +534,18 @@
         <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Wyświetla w pełni nowe gry LinkedIn. Zmiana zostanie zastosowana przy następnym uruchomieniu FishedIn; powrót do standardowego silnika wymaga ponownego zalogowania.</translation>
     </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Powiadomienia</translation>
+    </message>
+    <message>
+        <source>Notify when FishedIn is closed</source>
+        <translation>Powiadamiaj, gdy FishedIn jest zamknięty</translation>
+    </message>
+    <message>
+        <source>A small background service keeps a connection to LinkedIn open and announces new messages. A change takes effect within two minutes.</source>
+        <translation>Mała usługa w tle utrzymuje połączenie z LinkedIn i powiadamia o nowych wiadomościach. Zmiana zaczyna działać w ciągu dwóch minut.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

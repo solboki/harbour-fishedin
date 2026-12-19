@@ -31,6 +31,8 @@ ApplicationWindow {
     // Decided once, when the Python side is up and before any web page
     // exists: the user may prefer the standard engine (Settings).
     property bool newEngine: false
+    function backgroundChoice() { return !!py.call_sync("backend.background_choice", []) }
+    function setBackground(on) { py.call_sync("backend.set_background", [on]) }
     function engineChoice() { return !!py.call_sync("backend.engine_choice", []) }
     function setEngine(recent) { py.call_sync("backend.set_engine", [recent]) }
     function webPageUrl(name) {
