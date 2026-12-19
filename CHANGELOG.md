@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - Games: no empty band above the bar of the older game pages (Crossclimb).
 
