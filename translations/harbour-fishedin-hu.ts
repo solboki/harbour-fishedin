@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Szabad szoftver a GNU Affero General Public License 3-as vagy újabb verziója alatt.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Weboldalak</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Újabb webmotor</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>A LinkedIn újabb játékainak szükségük van rá a teljes megjelenítéshez, de a kijelző villódzhat. A változás a FishedIn következő indításakor lép érvénybe; a szabványos motorra való visszatéréshez újra be kell jelentkezni.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

@@ -7,6 +7,7 @@
   content in that language.
 - Games: where the newer web engine (the "next153" packages) is installed,
   the web pages use it; Wend and other recent games need it to show fully.
+  A switch in the settings goes back to the standard engine.
 - Games: up-to-date list of the day's games, LinkedIn's bars hidden in the
   game pages, swipes left to the game.
 

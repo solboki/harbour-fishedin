@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Phần mềm tự do theo GNU Affero General Public License, phiên bản 3 trở lên.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Trang web</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Công cụ web mới</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Các trò chơi mới của LinkedIn cần công cụ này để hiển thị đầy đủ, nhưng màn hình có thể nhấp nháy. Thay đổi sẽ có hiệu lực vào lần khởi động FishedIn tiếp theo; quay lại công cụ tiêu chuẩn sẽ phải đăng nhập lại.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

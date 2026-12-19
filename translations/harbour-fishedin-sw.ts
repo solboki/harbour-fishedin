@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Programu huria chini ya GNU Affero General Public License, toleo la 3 au la baadaye.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Kurasa za wavuti</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Injini mpya ya wavuti</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Michezo mipya ya LinkedIn inaihitaji ili ionekane kikamilifu, lakini skrini inaweza kumetameta. Mabadiliko yatatumika FishedIn itakapoanzishwa tena; kurudi kwenye injini ya kawaida kunahitaji kuingia tena.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Prosto programje pod licenco GNU Affero General Public License, različica 3 ali novejša.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Spletne strani</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Novejši spletni pogon</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Novejše igre LinkedIn ga potrebujejo za celoten prikaz, vendar lahko zaslon utripa. Sprememba začne veljati ob naslednjem zagonu aplikacije FishedIn; vrnitev na standardni pogon zahteva ponovno prijavo.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

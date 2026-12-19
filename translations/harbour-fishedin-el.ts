@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Ελεύθερο λογισμικό υπό την GNU Affero General Public License, έκδοση 3 ή μεταγενέστερη.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Ιστοσελίδες</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Νεότερη μηχανή ιστού</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Τα πρόσφατα παιχνίδια του LinkedIn τη χρειάζονται για να εμφανίζονται πλήρως, αλλά η οθόνη μπορεί να τρεμοπαίζει. Η αλλαγή εφαρμόζεται την επόμενη φορά που θα ξεκινήσει το FishedIn· η επιστροφή στην τυπική μηχανή απαιτεί νέα σύνδεση.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

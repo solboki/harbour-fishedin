@@ -27,16 +27,12 @@ ApplicationWindow {
     // (the "next153" packages of the browser preview), the web pages use
     // it: the package holds a second copy of them, made at build time, that
     // imports it. One engine per run: the two cannot share a process.
-    readonly property bool newEngine: {
-        if (Qt.resolvedUrl("pages/WebPage153.qml").toString().indexOf("file:") !== 0) return false
-        try {
-            Qt.createQmlObject("import QtQuick 2.6; import SailfishNext153.WebView 1.0; QtObject {}", app).destroy()
-            var c = Qt.createComponent(Qt.resolvedUrl("pages/WebPage153.qml"))
-            return c.status === Component.Ready
-        } catch (e) {
-            return false
-        }
-    }
+    property bool engineAvailable: false
+    // Decided once, when the Python side is up and before any web page
+    // exists: the user may prefer the standard engine (Settings).
+    property bool newEngine: false
+    function engineChoice() { return !!py.call_sync("backend.engine_choice", []) }
+    function setEngine(recent) { py.call_sync("backend.set_engine", [recent]) }
     function webPageUrl(name) {
         return Qt.resolvedUrl("pages/" + name + (newEngine ? "153" : "") + ".qml")
     }
@@ -323,6 +319,11 @@ ApplicationWindow {
                 }
             })
             importModule("backend", function() {
+                var engine = py.call_sync("backend.engine", [
+                    Qt.resolvedUrl("pages").toString().replace(/^file:\/\//, ""),
+                    [StandardPaths.cache + "/.mozilla", StandardPaths.data + "/.mozilla"]])
+                app.engineAvailable = engine.available
+                app.newEngine = engine["new"]
                 // The Python side answers in the phone's language too.
                 py.call("backend.configure", [Qt.locale().name, {
                     present: qsTr("present"),

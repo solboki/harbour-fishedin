@@ -119,6 +119,20 @@ Page {
                 }
             }
 
+            SectionHeader { text: qsTr("Web pages"); visible: app.engineAvailable }
+            TextSwitch {
+                id: engineSwitch
+                visible: app.engineAvailable
+                automaticCheck: false
+                text: qsTr("Recent web engine")
+                description: qsTr("LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.")
+                Component.onCompleted: checked = app.engineChoice()
+                onClicked: {
+                    checked = !checked
+                    app.setEngine(checked)
+                }
+            }
+
             SectionHeader { text: qsTr("About") }
             Image {
                 anchors.horizontalCenter: parent.horizontalCenter

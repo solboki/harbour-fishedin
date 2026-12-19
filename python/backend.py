@@ -7,6 +7,9 @@ answers with a 'result' event, so that a slow call never holds up the
 others. The realtime stream runs in a thread of its own and sends 'event'.
 """
 
+import json
+import os
+import shutil
 import threading
 import traceback
 
@@ -55,6 +58,58 @@ def configure(language, texts):
     if language and language != "C":
         linkedin.LANGUAGE = language
     linkedin.TEXTS.update({k: v for k, v in (texts or {}).items() if v})
+
+
+def _read_state():
+    try:
+        with open(os.path.join(linkedin.DATA_DIR, "state.json")) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_state(state):
+    os.makedirs(linkedin.DATA_DIR, mode=0o700, exist_ok=True)
+    with open(os.path.join(linkedin.DATA_DIR, "state.json"), "w") as f:
+        json.dump(state, f)
+
+
+def engine(pages_dir, profile_dirs):
+    """Which web engine this run uses. Called once, before any web page
+    exists. Returns {"available": the newer one is installed, "new": it is
+    the one to use}.
+
+    Looked up on disk: importing the newer engine's QML module to see if it
+    is there would load it, and the two engines cannot share a process.
+
+    The newer engine upgrades the web profile and the standard one cannot
+    read it afterwards: going back starts from an empty profile, and from
+    the login page, since the session lives in that profile."""
+    state = _read_state()
+    available = os.path.exists(os.path.join(pages_dir, "WebPage153.qml")) and any(
+        os.path.exists(os.path.join(lib, "qt5/qml/SailfishNext153/WebView/qmldir"))
+        for lib in ("/usr/lib64", "/usr/lib"))
+    wanted = available and state.get("engine", "new") != "standard"
+    if not wanted and state.get("profileEngine") == "new":
+        for path in profile_dirs:
+            shutil.rmtree(path, ignore_errors=True)
+        Client.forget()
+    now = "new" if wanted else "standard"
+    if state.get("profileEngine") != now:
+        state["profileEngine"] = now
+        _write_state(state)
+    return {"available": available, "new": wanted}
+
+
+def engine_choice():
+    return _read_state().get("engine", "new") != "standard"
+
+
+def set_engine(new):
+    state = _read_state()
+    state["engine"] = "new" if new else "standard"
+    _write_state(state)
+    return True
 
 
 def request(request_id, method, args):

@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Vaba tarkvara, litsents GNU Affero General Public License, versioon 3 või uuem.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Veebilehed</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Uuem veebimootor</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>LinkedIni uuemad mängud vajavad seda täielikuks kuvamiseks, kuid ekraan võib vilkuda. Muudatus rakendub FishedIni järgmisel käivitamisel; tavamootorile naasmisel tuleb uuesti sisse logida.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

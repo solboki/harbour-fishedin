@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>Brīva programmatūra ar licenci GNU Affero General Public License, 3. vai jaunāka versija.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>Tīmekļa lapas</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>Jaunāks tīmekļa dzinējs</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>LinkedIn jaunākajām spēlēm tas ir vajadzīgs, lai tās tiktu rādītas pilnībā, taču ekrāns var mirgot. Izmaiņas stājas spēkā nākamajā FishedIn palaišanas reizē; atgriežoties pie standarta dzinēja, būs jāpiesakās vēlreiz.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

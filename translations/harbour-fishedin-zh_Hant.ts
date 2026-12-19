@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>自由軟體，依 GNU Affero General Public License 第 3 版或更新版本授權。</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>網頁</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>新版網頁引擎</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>LinkedIn 的新遊戲需要它才能完整顯示，但畫面可能會閃爍。變更會在下次啟動 FishedIn 時生效；切換回標準引擎需要重新登入。</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

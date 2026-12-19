@@ -518,6 +518,18 @@
         <source>Free software under the GNU Affero General Public License, version 3 or later.</source>
         <translation>תוכנה חופשית תחת GNU Affero General Public License, גרסה 3 ואילך.</translation>
     </message>
+    <message>
+        <source>Web pages</source>
+        <translation>דפי אינטרנט</translation>
+    </message>
+    <message>
+        <source>Recent web engine</source>
+        <translation>מנוע אינטרנט חדש</translation>
+    </message>
+    <message>
+        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>המשחקים החדשים של LinkedIn זקוקים לו כדי להופיע במלואם, אך התצוגה עלולה להבהב. השינוי ייכנס לתוקף בהפעלה הבאה של FishedIn; חזרה למנוע הרגיל מחייבת התחברות מחדש.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>
