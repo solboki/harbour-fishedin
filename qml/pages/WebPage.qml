@@ -20,6 +20,11 @@ WebViewPage {
     // the game, and the header only has a cross that closes the page.
     property bool game
 
+    // Portrait only, and no swipe back to the previous page: a drag in a
+    // game must reach the game. The header's buttons close the page.
+    allowedOrientations: Orientation.Portrait
+    backNavigation: false
+
     // In a game, the swipes from the edges of the screen belong to the game:
     // the system no longer takes them to switch application or close this
     // one. The window flag is the one Silica's own gesture override sets.
