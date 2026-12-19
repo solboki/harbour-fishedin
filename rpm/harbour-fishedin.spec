@@ -1,6 +1,6 @@
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.3.1
+Version:    0.3.2
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 BuildArch:  noarch
@@ -68,6 +68,9 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.2-1
+- New application icon.
+
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.1-1
 - No empty band above the bar of the older game pages.
 
