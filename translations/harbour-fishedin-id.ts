@@ -530,6 +530,10 @@
         <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
         <translation>Game terbaru LinkedIn memerlukannya agar tampil sepenuhnya, tetapi layar mungkin berkedip. Perubahan berlaku saat FishedIn dijalankan berikutnya; kembali ke mesin standar mengharuskan login ulang.</translation>
     </message>
+    <message>
+        <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
+        <translation>Game terbaru LinkedIn memerlukan mesin web yang lebih baru daripada milik Sailfish OS agar tampil sepenuhnya. FishedIn menggunakan mesin “next153” jika paketnya terpasang: README FishedIn menjelaskan cara mendapatkannya.</translation>
+    </message>
 </context>
 <context>
     <name>harbour-fishedin</name>

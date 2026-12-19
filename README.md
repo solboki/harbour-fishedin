@@ -36,6 +36,29 @@ and install them:
 devel-su pkcon install-local harbour-fishedin-*.noarch.rpm
 ```
 
+## Recent games and the web engine
+
+The games and a few other pages are LinkedIn's own, shown in a web view.
+LinkedIn styles its recent games (Wend, for instance) with features that the
+web engine of Sailfish OS (Gecko 115) does not know: they work, but show
+without their word boxes and button outlines.
+
+Where the newer "next153" engine (Gecko 153) is installed, FishedIn uses it
+for its web pages, and these games show fully. The engine is not part of
+FishedIn: it is about 245 MB, aarch64 only, and published on OpenRepos by
+aviarus with the preview of the next Sailfish browser. FishedIn needs these
+packages (the browser itself is not needed):
+
+- `xulrunner-qt5-next153`
+- `qtmozembed-qt5-next153`
+- `embedlite-components-qt5-next153`
+- `sailfish-components-webview-qt5-next153`, with its `-pickers` and
+  `-popups` packages
+
+Restart FishedIn once they are installed. A switch in Settings, "Recent web
+engine", goes back to the standard engine; that empties the web profile, so
+it asks to log in again.
+
 ## Languages
 
 FishedIn follows the language of the phone. British English is the source

@@ -119,7 +119,16 @@ Page {
                 }
             }
 
-            SectionHeader { text: qsTr("Web pages"); visible: app.engineAvailable }
+            SectionHeader { text: qsTr("Web pages") }
+            Label {
+                visible: !app.engineAvailable
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeSmall
+                text: qsTr("LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.")
+            }
             TextSwitch {
                 id: engineSwitch
                 visible: app.engineAvailable
