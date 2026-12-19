@@ -20,6 +20,23 @@ WebViewPage {
     // the game, and the header only has a cross that closes the page.
     property bool game
 
+    // In a game, the swipes from the edges of the screen belong to the game:
+    // the system no longer takes them to switch application or close this
+    // one. The window flag is the one Silica's own gesture override sets.
+    Item {
+        id: gestures
+        readonly property bool wanted: page.game && page.status === PageStatus.Active
+        property var gameWindow: null
+        function update() {
+            if (!gameWindow) return
+            if (wanted) gameWindow.flags |= Qt.WindowOverridesSystemGestures
+            else gameWindow.flags &= ~Qt.WindowOverridesSystemGestures
+        }
+        onWantedChanged: update()
+        onWindowChanged: if (window) { gameWindow = window; update() }
+        Component.onDestruction: if (gameWindow) gameWindow.flags &= ~Qt.WindowOverridesSystemGestures
+    }
+
     Component.onCompleted: WebEngineSettings.setPreference(
         "ui.systemUsesDarkTheme", Theme.colorScheme === Theme.LightOnDark ? 1 : 0)
 
