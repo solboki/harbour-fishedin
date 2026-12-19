@@ -527,12 +527,12 @@
         <translation>محرك ويب حديث</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>تحتاج ألعاب LinkedIn الحديثة إليه لتظهر كاملة، لكن الشاشة قد تومض. يُطبَّق التغيير عند التشغيل التالي لتطبيق FishedIn؛ والعودة إلى المحرك القياسي تتطلب تسجيل الدخول من جديد.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>تحتاج ألعاب LinkedIn الحديثة إلى محرك ويب أحدث من محرك Sailfish OS لتُعرض كاملةً. يستخدم FishedIn المحرك «next153» عند تثبيت حزمه: يشرح ملف README الخاص بـ FishedIn طريقة الحصول عليها.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>يعرض ألعاب LinkedIn الحديثة كاملةً. يُطبَّق التغيير عند التشغيل التالي لـ FishedIn؛ والعودة إلى المحرك القياسي تتطلب تسجيل الدخول من جديد.</translation>
     </message>
 </context>
 <context>

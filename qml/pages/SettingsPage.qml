@@ -134,7 +134,7 @@ Page {
                 visible: app.engineAvailable
                 automaticCheck: false
                 text: qsTr("Recent web engine")
-                description: qsTr("LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.")
+                description: qsTr("Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.")
                 Component.onCompleted: checked = app.engineChoice()
                 onClicked: {
                     checked = !checked

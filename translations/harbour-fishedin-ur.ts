@@ -527,12 +527,12 @@
         <translation>نیا ویب انجن</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>LinkedIn کے نئے گیمز کو مکمل دکھانے کے لیے اس کی ضرورت ہے، لیکن اسکرین جھلملا سکتی ہے۔ تبدیلی اگلی بار FishedIn شروع ہونے پر لاگو ہوگی؛ معیاری انجن پر واپس جانے کے لیے دوبارہ لاگ ان کرنا ہوگا۔</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>LinkedIn کے نئے گیمز کو مکمل طور پر دکھانے کے لیے Sailfish OS کے ویب انجن سے زیادہ نیا انجن درکار ہے۔ جب “next153” انجن کے پیکجز انسٹال ہوں تو FishedIn اسے استعمال کرتا ہے: FishedIn کی README میں بتایا گیا ہے کہ انہیں کیسے حاصل کیا جائے۔</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>LinkedIn کے نئے گیمز مکمل طور پر دکھاتا ہے۔ تبدیلی FishedIn کے اگلی بار شروع ہونے پر لاگو ہوتی ہے؛ معیاری انجن پر واپس جانے کے لیے دوبارہ لاگ اِن کرنا ہوگا۔</translation>
     </message>
 </context>
 <context>

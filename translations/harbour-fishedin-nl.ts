@@ -527,12 +527,12 @@
         <translation>Recente webengine</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>De recente spellen van LinkedIn hebben deze nodig om volledig te worden weergegeven, maar het scherm kan flikkeren. Een wijziging gaat in bij de volgende start van FishedIn; teruggaan naar de standaardengine vereist opnieuw inloggen.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>De recente spellen van LinkedIn hebben een nieuwere webengine nodig dan die van Sailfish OS om volledig te worden weergegeven. FishedIn gebruikt de engine “next153” wanneer de pakketten ervan zijn geïnstalleerd: in de README van FishedIn staat hoe je ze kunt verkrijgen.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Geeft de recente spellen van LinkedIn volledig weer. Een wijziging wordt toegepast bij de volgende start van FishedIn; teruggaan naar de standaardengine vereist opnieuw inloggen.</translation>
     </message>
 </context>
 <context>

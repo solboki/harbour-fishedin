@@ -527,12 +527,12 @@
         <translation>Nowszy silnik przeglądarki</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>Nowsze gry LinkedIn potrzebują go, aby wyświetlać się w całości, ale ekran może migotać. Zmiana zacznie obowiązywać przy następnym uruchomieniu FishedIn; powrót do standardowego silnika wymaga ponownego zalogowania.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>Nowsze gry LinkedIn wymagają do pełnego wyświetlania nowszego silnika przeglądarki niż ten z Sailfish OS. FishedIn używa silnika „next153”, gdy jego pakiety są zainstalowane: plik README aplikacji FishedIn wyjaśnia, jak je uzyskać.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Wyświetla w pełni nowe gry LinkedIn. Zmiana zostanie zastosowana przy następnym uruchomieniu FishedIn; powrót do standardowego silnika wymaga ponownego zalogowania.</translation>
     </message>
 </context>
 <context>

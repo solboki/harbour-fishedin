@@ -527,12 +527,12 @@
         <translation>新しいウェブエンジン</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>LinkedInの最近のゲームを完全に表示するために必要ですが、画面がちらつくことがあります。変更は次回のFishedIn起動時に適用されます。標準エンジンに戻すと再ログインが必要です。</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>LinkedIn の最近のゲームを完全に表示するには、Sailfish OS のものより新しいウェブエンジンが必要です。FishedIn は、「next153」エンジンのパッケージがインストールされている場合にそれを使用します。入手方法は FishedIn の README に記載されています。</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>LinkedIn の最近のゲームを完全に表示します。変更は FishedIn の次回起動時に適用されます。標準エンジンに戻すと、再度ログインが必要です。</translation>
     </message>
 </context>
 <context>

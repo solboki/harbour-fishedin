@@ -527,12 +527,12 @@
         <translation>מנוע אינטרנט חדש</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>המשחקים החדשים של LinkedIn זקוקים לו כדי להופיע במלואם, אך התצוגה עלולה להבהב. השינוי ייכנס לתוקף בהפעלה הבאה של FishedIn; חזרה למנוע הרגיל מחייבת התחברות מחדש.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>המשחקים החדשים של LinkedIn דורשים מנוע דפדפן חדש יותר מזה של Sailfish OS כדי להיות מוצגים במלואם. FishedIn משתמש במנוע “next153” כשהחבילות שלו מותקנות: קובץ ה-README של FishedIn מסביר איך להשיג אותן.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>מציג במלואם את המשחקים החדשים של LinkedIn. השינוי יחול בהפעלה הבאה של FishedIn; חזרה למנוע הרגיל מחייבת התחברות מחדש.</translation>
     </message>
 </context>
 <context>

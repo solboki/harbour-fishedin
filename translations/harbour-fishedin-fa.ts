@@ -527,12 +527,12 @@
         <translation>موتور وب جدید</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>بازی‌های جدید LinkedIn برای نمایش کامل به آن نیاز دارند، اما ممکن است صفحه چشمک بزند. تغییر در اجرای بعدی FishedIn اعمال می‌شود؛ بازگشت به موتور استاندارد نیازمند ورود دوباره است.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>بازی‌های جدید LinkedIn برای نمایش کامل به موتور وبی جدیدتر از موتور Sailfish OS نیاز دارند. FishedIn در صورت نصب بودن بسته‌های موتور «next153» از آن استفاده می‌کند: فایل README برنامهٔ FishedIn توضیح می‌دهد چگونه آن‌ها را دریافت کنید.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>بازی‌های جدید LinkedIn را به‌طور کامل نمایش می‌دهد. تغییر در اجرای بعدی FishedIn اعمال می‌شود؛ بازگشت به موتور استاندارد نیازمند ورود دوباره است.</translation>
     </message>
 </context>
 <context>

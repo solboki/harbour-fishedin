@@ -527,12 +527,12 @@
         <translation>Naujesnis žiniatinklio variklis</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>Naujesniems „LinkedIn“ žaidimams jo reikia, kad būtų rodomi visiškai, tačiau ekranas gali mirgėti. Pakeitimas įsigalioja kitą kartą paleidus „FishedIn“; grįžus prie standartinio variklio reikės prisijungti iš naujo.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>Naujausiems LinkedIn žaidimams visiškai parodyti reikia naujesnio žiniatinklio variklio nei esantis Sailfish OS. FishedIn naudoja variklį „next153“, kai įdiegti jo paketai: FishedIn README faile paaiškinta, kaip juos gauti.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Visiškai rodo naujausius LinkedIn žaidimus. Pakeitimas įsigalioja kitą kartą paleidus FishedIn; grįžus prie standartinio variklio reikia prisijungti iš naujo.</translation>
     </message>
 </context>
 <context>

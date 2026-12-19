@@ -527,12 +527,12 @@
         <translation>Motor web recent</translation>
     </message>
     <message>
-        <source>LinkedIn's recent games need it to show fully, but the display may flicker. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
-        <translation>Els jocs recents de LinkedIn el necessiten per mostrar-se del tot, però la pantalla pot parpellejar. El canvi s'aplica la pròxima vegada que s'iniciï FishedIn; tornar al motor estàndard obliga a iniciar la sessió de nou.</translation>
-    </message>
-    <message>
         <source>LinkedIn's recent games need a more recent web engine than the one of Sailfish OS to show fully. FishedIn uses the “next153” engine when its packages are installed: the README of FishedIn explains how to get them.</source>
         <translation>Els jocs recents de LinkedIn necessiten un motor web més recent que el de Sailfish OS per mostrar-se del tot. FishedIn fa servir el motor «next153» quan els seus paquets estan instal·lats: el README de FishedIn explica com obtenir-los.</translation>
+    </message>
+    <message>
+        <source>Shows LinkedIn's recent games fully. A change applies the next time FishedIn starts; going back to the standard engine requires logging in again.</source>
+        <translation>Mostra completament els jocs recents de LinkedIn. El canvi s'aplica la pròxima vegada que s'inicia FishedIn; per tornar al motor estàndard cal iniciar la sessió de nou.</translation>
     </message>
 </context>
 <context>
