@@ -1,7 +1,7 @@
 %{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       fishedin-service
 Summary:    Background notifications for FishedIn
-Version:    0.1.0
+Version:    0.1.1
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 URL:        https://github.com/solboki/harbour-fishedin

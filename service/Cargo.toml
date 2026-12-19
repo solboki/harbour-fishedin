@@ -1,6 +1,6 @@
 [package]
 name = "fishedin-service"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 description = "Background service of FishedIn: LinkedIn message notifications while the application is closed"

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Translated into 46 languages; the application follows the language of the
   phone (English when there is no translation), and asks LinkedIn for its
@@ -12,6 +12,7 @@
   keyboard, which kept closing and reshaping the page.
 - Games: up-to-date list of the day's games, LinkedIn's bars hidden in the
   game pages, swipes left to the game.
+- Background service 0.1.1: names a bare attachment in the phone's language.
 
 ## 0.2.0
 

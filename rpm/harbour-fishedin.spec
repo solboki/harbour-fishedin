@@ -1,7 +1,7 @@
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.2.0
-Release:    %{?release_override}%{!?release_override:2}
+Version:    0.3.0
+Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 BuildArch:  noarch
 URL:        https://github.com/solboki/harbour-fishedin
@@ -68,6 +68,9 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.0-1
+- 46 languages, newer web engine where installed, games fixes.
+
 * Fri Dec 18 2026 Boris Solodki <solboki@solodki.fr> - 0.2.0-1
 - All sections in the pull-down menu, configurable bottom bar.
 
