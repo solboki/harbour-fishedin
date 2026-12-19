@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Games: no empty band above the bar of the older game pages (Crossclimb).
+
 ## 0.3.0
 
 - Translated into 46 languages; the application follows the language of the

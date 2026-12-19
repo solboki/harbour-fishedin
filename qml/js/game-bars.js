@@ -14,6 +14,8 @@ const FISHEDIN_RULES =
     "[role='toolbar'] button[aria-label='Back'], " +
     "[role='toolbar'] a[href='https://www.linkedin.com/'] " +
     "{ display: none !important; } " +
+    // The room the page keeps at the top for the navigation bar hidden above.
+    ".authentication-outlet { padding-top: 0 !important; } " +
     // One-letter fields (see FISHEDIN_CELLS): no input method, hence no
     // system keyboard rising when they take the focus.
     "input[data-crossclimb-guess-input-idx] { ime-mode: disabled !important; }";
