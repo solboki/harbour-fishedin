@@ -17,7 +17,29 @@ ApplicationWindow {
     readonly property string version: "0.2.0"    // keep equal to rpm/harbour-fishedin.spec
     // Identity sent by the embedded LinkedIn pages (the one Sailfish Browser
     // uses for linkedin.com): LinkedIn then serves its mobile layout.
-    readonly property string mobileUserAgent: "Mozilla/5.0 (Android 8.1.0; U; Mobile; rv:115.0) Gecko/115.0 Firefox/115.0"
+    readonly property string mobileUserAgent: newEngine
+        ? "Mozilla/5.0 (Android 14; Mobile; rv:153.0) Gecko/153.0 Firefox/153.0"
+        : "Mozilla/5.0 (Android 8.1.0; U; Mobile; rv:115.0) Gecko/115.0 Firefox/115.0"
+
+    // LinkedIn's newer games (Wend) are styled with features the web engine
+    // of Sailfish OS (Gecko 115) does not know: they show without their
+    // word boxes and button outlines. Where the newer engine is installed
+    // (the "next153" packages of the browser preview), the web pages use
+    // it: the package holds a second copy of them, made at build time, that
+    // imports it. One engine per run: the two cannot share a process.
+    readonly property bool newEngine: {
+        if (Qt.resolvedUrl("pages/WebPage153.qml").toString().indexOf("file:") !== 0) return false
+        try {
+            Qt.createQmlObject("import QtQuick 2.6; import SailfishNext153.WebView 1.0; QtObject {}", app).destroy()
+            var c = Qt.createComponent(Qt.resolvedUrl("pages/WebPage153.qml"))
+            return c.status === Component.Ready
+        } catch (e) {
+            return false
+        }
+    }
+    function webPageUrl(name) {
+        return Qt.resolvedUrl("pages/" + name + (newEngine ? "153" : "") + ".qml")
+    }
 
     signal tabRequested(int index)
 
@@ -156,7 +178,7 @@ ApplicationWindow {
     Timer { id: badgeTimer; interval: 5000; onTriggered: app.refreshBadges(false) }
 
     function showLogin(logout) {
-        pageStack.push(Qt.resolvedUrl("pages/LoginPage.qml"), { logout: !!logout })
+        pageStack.push(webPageUrl("LoginPage"), { logout: !!logout })
     }
 
     function logout() {
@@ -175,7 +197,7 @@ ApplicationWindow {
     }
 
     function openWeb(url, title) {
-        pageStack.push(Qt.resolvedUrl("pages/WebPage.qml"), { address: absolute(url), title: title || "" })
+        pageStack.push(webPageUrl("WebPage"), { address: absolute(url), title: title || "" })
     }
 
     function parameter(path, name) {

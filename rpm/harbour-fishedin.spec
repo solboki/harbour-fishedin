@@ -45,6 +45,14 @@ install -m 644 qml/icons/*.svg qml/icons/*.png %{buildroot}%{_datadir}/%{name}/q
 install -d %{buildroot}%{_datadir}/%{name}/python
 install -m 644 qml/harbour-fishedin.qml %{buildroot}%{_datadir}/%{name}/qml/
 install -m 644 qml/pages/*.qml %{buildroot}%{_datadir}/%{name}/qml/pages/
+# The web pages once more, for the newer web engine where it is installed
+# (see newEngine in qml/harbour-fishedin.qml).
+for page in WebPage LoginPage; do
+    sed -e 's/^import Sailfish\.WebView /import SailfishNext153.WebView /' \
+        -e 's/^import Sailfish\.WebEngine /import SailfishNext153.WebEngine /' \
+        qml/pages/$page.qml > %{buildroot}%{_datadir}/%{name}/qml/pages/${page}153.qml
+    chmod 644 %{buildroot}%{_datadir}/%{name}/qml/pages/${page}153.qml
+done
 install -m 644 qml/components/*.qml %{buildroot}%{_datadir}/%{name}/qml/components/
 install -m 644 qml/cover/*.qml %{buildroot}%{_datadir}/%{name}/qml/cover/
 install -m 644 python/*.py python/*.json %{buildroot}%{_datadir}/%{name}/python/
