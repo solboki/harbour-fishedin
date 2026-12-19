@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Notifications carry the icon of FishedIn instead of a generic one.
 - The background service was left stopped, until the next restart of the
   phone, by the update from the two former packages: it now starts again.
 

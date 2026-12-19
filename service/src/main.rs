@@ -30,6 +30,9 @@ const BASE: &str = "https://www.linkedin.com";
 const SERVICE_VERSION: &str = "1.13.40953";
 /// Bus name owned by the application while it runs.
 const APP_BUS_NAME: &str = "fr.solodki.harbour-fishedin";
+/// Shown in the banner and in the list of notifications, in place of the
+/// generic icon of the message category.
+const APP_ICON: &str = "/usr/share/icons/hicolor/172x172/apps/harbour-fishedin.png";
 const APP_INTERFACE: &str = "fr.solodki.fishedin";
 const NORMALIZED: &str = "application/vnd.linkedin.normalized+json+2.1";
 
@@ -351,7 +354,7 @@ fn notify(bus: &Connection, sender: &str, text: &str) {
         "/org/freedesktop/Notifications",
         Some("org.freedesktop.Notifications"),
         "Notify",
-        &("FishedIn", 0u32, "icon-lock-chat", sender, text, actions, hints, -1i32),
+        &("FishedIn", 0u32, APP_ICON, sender, text, actions, hints, -1i32),
     );
     if let Err(error) = result {
         eprintln!("notification not shown: {}", error);

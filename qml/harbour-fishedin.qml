@@ -269,7 +269,7 @@ ApplicationWindow {
     Notification {
         id: banner
         appName: "FishedIn"
-        appIcon: "icon-lock-chat"
+        appIcon: "/usr/share/icons/hicolor/172x172/apps/harbour-fishedin.png"
         category: "x-nemo.messaging.im"
         remoteActions: [{
             name: "default", service: "fr.solodki.harbour-fishedin", path: "/",
