@@ -107,6 +107,7 @@ exit 0
 %changelog
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.4-1
 - The background service starts again after the update from two packages.
+- Notifications carry the icon of FishedIn.
 
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.3-1
 - One package: the background service is part of harbour-fishedin.

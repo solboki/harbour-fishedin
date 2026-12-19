@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.4
 
 - Notifications carry the icon of FishedIn instead of a generic one.
 - The background service was left stopped, until the next restart of the
