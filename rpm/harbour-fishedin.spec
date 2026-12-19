@@ -1,7 +1,7 @@
 %{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.3.2
+Version:    0.3.3
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 URL:        https://github.com/solboki/harbour-fishedin
@@ -102,6 +102,10 @@ exit 0
 %{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
 %changelog
+* Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.3-1
+- One package: the background service is part of harbour-fishedin.
+- Settings: switch for the notifications while the application is closed.
+
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.2-1
 - New application icon.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.3
 
 - One package: the background service is now part of `harbour-fishedin`
   (aarch64 and armv7hl), which replaces `fishedin-service`.
