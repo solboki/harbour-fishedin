@@ -11,6 +11,7 @@ Column {
     property string reacted: post.reacted || ""
     property int likes: post.likes
     property bool picking          // the row of reactions is shown
+    property string refusal        // why the last reaction was not taken
     // LinkedIn's six reactions, in its order: like, celebrate, support,
     // love, insightful, funny.
     readonly property var reactions: [
@@ -32,7 +33,11 @@ Column {
         reacted = type
         likes = count + (type !== "" ? 1 : 0) - (before !== "" ? 1 : 0)
         app.request("react", [post.threadUrn, type || before, type !== "", type !== "" ? before : ""],
-                    null, function(e) { reacted = before; likes = count })
+                    null, function(e) {
+                        reacted = before
+                        likes = count
+                        refusal = e.message + (e.detail ? " (" + e.detail + ")" : "")
+                    })
     }
     signal opened()
 
@@ -226,6 +231,17 @@ Column {
         }
     }
     Timer { interval: 6000; running: root.picking; onTriggered: root.picking = false }
+
+    Label {
+        visible: root.refusal !== ""
+        x: Theme.horizontalPageMargin
+        width: parent.width - 2 * x
+        wrapMode: Text.Wrap
+        font.pixelSize: Theme.fontSizeExtraSmall
+        color: Theme.secondaryHighlightColor
+        text: root.refusal
+    }
+    Timer { interval: 15000; running: root.refusal !== ""; onTriggered: root.refusal = "" }
 
     Row {
         visible: !root.picking

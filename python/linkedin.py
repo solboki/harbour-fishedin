@@ -772,8 +772,12 @@ class Client:
         if on and previous:
             self.react(thread_urn, previous, False)
         if on:
-            self.post("/voyagerSocialDashReactions", {"reactionType": reaction},
-                      "threadUrn=" + quote(thread_urn, safe=""), accept=ACCEPT_JSON, name="react")
+            try:
+                self.post("/voyagerSocialDashReactions", {"reactionType": reaction},
+                          "threadUrn=" + quote(thread_urn, safe=""), accept=ACCEPT_JSON, name="react")
+            except ApiError as e:
+                self._note_reaction("react %s on %s: %s" % (reaction, thread_urn, e))
+                raise
             return True
         # The reaction is a resource with a compound key: its brackets stay
         # as they are and each part is encoded. The other spellings are
@@ -793,16 +797,19 @@ class Client:
                 raise
             except ApiError as e:
                 error = e
-                try:
-                    os.makedirs(CACHE_DIR, mode=0o700, exist_ok=True)
-                    with open(os.path.join(CACHE_DIR, "reactions.log"), "a") as f:
-                        f.write("%s unreact form %d on %s: %s\n" % (
-                            time.strftime("%Y-%m-%d %H:%M:%S"), number, thread_urn, e))
-                except OSError:
-                    pass
+                self._note_reaction("unreact form %d on %s: %s" % (number, thread_urn, e))
                 if e.status not in (400, 404):
                     break
         raise error
+
+    @staticmethod
+    def _note_reaction(text):
+        try:
+            os.makedirs(CACHE_DIR, mode=0o700, exist_ok=True)
+            with open(os.path.join(CACHE_DIR, "reactions.log"), "a") as f:
+                f.write("%s %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), text))
+        except OSError:
+            pass
 
     def comments(self, post_urn, start=0, count=20):
         update_id = post_urn.split("urn:li:")[-1] if "urn:li:" in post_urn else post_urn
