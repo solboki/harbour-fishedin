@@ -773,12 +773,36 @@ class Client:
             self.react(thread_urn, previous, False)
         if on:
             self.post("/voyagerSocialDashReactions", {"reactionType": reaction},
-                      "threadUrn=" + quote(thread_urn), accept=ACCEPT_JSON, name="react")
-        else:
-            self.request("DELETE", API + "/voyagerSocialDashReactions/" + quote(
-                "urn:li:fsd_reaction:(%s,%s,0)" % (self.profile_urn, thread_urn)),
-                accept=ACCEPT_JSON, name="unreact")
-        return True
+                      "threadUrn=" + quote(thread_urn, safe=""), accept=ACCEPT_JSON, name="react")
+            return True
+        # The reaction is a resource with a compound key: its brackets stay
+        # as they are and each part is encoded. The other spellings are
+        # tried after a refusal, and every refusal is noted in the cache
+        # folder (reactions.log), LinkedIn giving no reason in its answers.
+        parts = [quote(part, safe="") for part in (self.profile_urn, thread_urn, "0")]
+        head = "/voyagerSocialDashReactions/urn%3Ali%3Afsd_reaction%3A"
+        keys = [head + "(" + ",".join(parts) + ")",
+                head + "(" + "%2C".join(parts) + ")",
+                head + "%28" + "%2C".join(parts) + "%29"]
+        error = None
+        for number, key in enumerate(keys):
+            try:
+                self.request("DELETE", API + key, accept=ACCEPT_JSON, name="unreact")
+                return True
+            except AuthError:
+                raise
+            except ApiError as e:
+                error = e
+                try:
+                    os.makedirs(CACHE_DIR, mode=0o700, exist_ok=True)
+                    with open(os.path.join(CACHE_DIR, "reactions.log"), "a") as f:
+                        f.write("%s unreact form %d on %s: %s\n" % (
+                            time.strftime("%Y-%m-%d %H:%M:%S"), number, thread_urn, e))
+                except OSError:
+                    pass
+                if e.status not in (400, 404):
+                    break
+        raise error
 
     def comments(self, post_urn, start=0, count=20):
         update_id = post_urn.split("urn:li:")[-1] if "urn:li:" in post_urn else post_urn
