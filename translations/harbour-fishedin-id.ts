@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Komentari</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Memposting ulang</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Diposting ulang</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

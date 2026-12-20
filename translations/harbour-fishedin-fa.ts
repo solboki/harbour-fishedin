@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>نظر دادن</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>در حال بازنشر</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>بازنشر شد</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

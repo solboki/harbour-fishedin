@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Comentar</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Republicación</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Republicado</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

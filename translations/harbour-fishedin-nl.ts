@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Reageren</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Opnieuw plaatsen</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Opnieuw geplaatst</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

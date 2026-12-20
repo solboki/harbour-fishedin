@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Komentuoti</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Skelbiama iš naujo</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Paskelbta iš naujo</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

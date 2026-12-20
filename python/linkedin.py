@@ -882,24 +882,13 @@ class Client:
             raise
         return True
 
-    def _unreact(self, thread_urn, post_urn, reaction):
-        """Removes a reaction. The Voyager API refuses every DELETE on a
-        reaction: this is the request of LinkedIn's current web pages (their
-        "server-driven UI"), which names the publication by its activity
-        number and answers with a stream, not with JSON."""
-        found = re.search(r"urn:li:activity:(\d+)", post_urn or "") or \
-            re.search(r"urn:li:activity:(\d+)", thread_urn or "")
-        if not found:
-            raise ApiError(400, "no activity number in %s" % (post_urn or thread_urn))
-        name = "com.linkedin.sdui.reactions.delete"
+    def _server_request(self, name, payload):
+        """A request of LinkedIn's current web pages (their "server-driven
+        UI"), for what the Voyager API no longer does. The answer is a
+        stream, not JSON: it carries the list of errors."""
         arguments = {
             "$type": "proto.sdui.actions.requests.RequestedArguments",
-            "requestedStateKeys": [],
-            "payload": {
-                "threadUrn": {"threadUrnActivityThreadUrn": {
-                    "activityUrn": {"activityId": found.group(1)}}},
-                "reactionType": "ReactionType_" + reaction,
-                "reactionSource": "Update"},
+            "requestedStateKeys": [], "payload": payload,
             "requestMetadata": {"$type": "proto.sdui.common.RequestMetadata"}}
         body = {
             "requestId": name,
@@ -911,9 +900,34 @@ class Client:
                 screenId="com.linkedin.sdui.flagshipnav.feed.UpdateDetail")}
         answer = self.request(
             "POST", BASE + "/flagship-web/rsc-action/actions/server-request?sduiid=" + name,
-            body=body, accept="*/*", extra={"x-li-rsc-stream": "true"}, name="unreact", as_bytes=True)
+            body=body, accept="*/*", extra={"x-li-rsc-stream": "true"},
+            name=name.rsplit(".", 1)[-1], as_bytes=True)
         if b'"errors":[]' not in answer:
             raise ApiError(400, answer[:200].decode("utf-8", "replace"))
+        return answer
+
+    @staticmethod
+    def _activity_thread(*urns):
+        """The way these requests name a publication: its activity number."""
+        for urn in urns:
+            found = re.search(r"urn:li:activity:(\d+)", urn or "")
+            if found:
+                return {"threadUrnActivityThreadUrn": {"activityUrn": {"activityId": found.group(1)}}}
+        raise ApiError(400, "no activity number in %s" % (urns[0] if urns else ""))
+
+    def _unreact(self, thread_urn, post_urn, reaction):
+        """Removes a reaction. The Voyager API refuses every DELETE on a
+        reaction."""
+        self._server_request("com.linkedin.sdui.reactions.delete", {
+            "threadUrn": self._activity_thread(post_urn, thread_urn),
+            "reactionType": "ReactionType_" + reaction, "reactionSource": "Update"})
+
+    def repost(self, post_urn, thread_urn=""):
+        """Reposts a publication as it is, to the user's network:
+        LinkedIn's "repost instantly"."""
+        self._server_request("com.linkedin.sdui.feed.requests.createInstantRepost", {
+            "threadUrn": self._activity_thread(post_urn, thread_urn)})
+        return True
 
     @staticmethod
     def _note_reaction(text):

@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>कमेंट करें</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>रीपोस्ट किया जा रहा है</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>रीपोस्ट किया गया</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

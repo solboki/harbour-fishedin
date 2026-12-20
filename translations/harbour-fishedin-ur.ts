@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>تبصرہ کریں</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>دوبارہ پوسٹ ہو رہی ہے</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>دوبارہ پوسٹ ہو گئی</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>תגובה</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>מפרסם מחדש</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>פורסם מחדש</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

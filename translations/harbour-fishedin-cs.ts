@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Okomentovat</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Opětovné sdílení</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Znovu sdíleno</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

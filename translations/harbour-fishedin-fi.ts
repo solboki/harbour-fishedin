@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Kommentoi</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Julkaistaan uudelleen</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Julkaistu uudelleen</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

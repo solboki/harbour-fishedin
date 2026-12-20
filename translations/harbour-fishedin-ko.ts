@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>댓글 달기</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>퍼가는 중</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>퍼갔습니다</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

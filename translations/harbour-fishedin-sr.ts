@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Коментариши</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Поновно објављивање</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Поново објављено</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

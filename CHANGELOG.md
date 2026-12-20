@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Posts: a button reposts the post as it is, after a few seconds left to
+  cancel.
 - FishedIn is in the sharing menu of Sailfish OS: a link, a picture or a
   document shared from another application goes to contacts in a private
   message.

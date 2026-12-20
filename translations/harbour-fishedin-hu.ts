@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Hozzászólás</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Újraközzététel</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Újraközzétéve</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

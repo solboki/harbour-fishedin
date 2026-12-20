@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Iruzkindu</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Birargitaratzen</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Birargitaratuta</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

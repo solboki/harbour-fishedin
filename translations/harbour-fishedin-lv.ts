@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Komentēt</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Publicē atkārtoti</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Publicēts atkārtoti</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

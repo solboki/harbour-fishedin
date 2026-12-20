@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>แสดงความคิดเห็น</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>กำลังโพสต์ซ้ำ</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>โพสต์ซ้ำแล้ว</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

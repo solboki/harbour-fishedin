@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Σχολιασμός</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Αναδημοσίευση</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Αναδημοσιεύτηκε</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Comentează</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Se redistribuie</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Redistribuit</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

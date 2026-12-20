@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Toa maoni</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Inachapisha tena</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Imechapishwa tena</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

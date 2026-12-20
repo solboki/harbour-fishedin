@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>再投稿します</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>再投稿しました</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

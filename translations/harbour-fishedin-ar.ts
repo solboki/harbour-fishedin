@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>تعليق</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>جارٍ إعادة النشر</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>تمت إعادة النشر</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

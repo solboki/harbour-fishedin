@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Yorum yap</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Yeniden yayınlanıyor</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Yeniden yayınlandı</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

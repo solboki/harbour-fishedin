@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Comenta</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Republicació</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Republicat</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

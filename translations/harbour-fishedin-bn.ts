@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>কমেন্ট করুন</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>রিপোস্ট করা হচ্ছে</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>রিপোস্ট করা হয়েছে</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

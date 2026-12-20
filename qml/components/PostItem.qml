@@ -255,7 +255,7 @@ Column {
         // A tap likes (or removes the reaction); a long press offers the
         // other reactions.
         BackgroundItem {
-            width: parent.width * 0.35
+            width: parent.width * 0.3
             height: parent.height
             onClicked: root.react(root.reacted === "" ? "LIKE" : "")
             onPressAndHold: root.picking = true
@@ -293,7 +293,7 @@ Column {
             }
         }
         BackgroundItem {
-            width: parent.width * 0.45
+            width: parent.width * 0.4
             height: parent.height
             onClicked: root.opened()
             Row {
@@ -312,9 +312,26 @@ Column {
                 }
             }
         }
+        // Reposts the publication as it is. It shows to the whole network:
+        // a few seconds are left to cancel.
+        BackgroundItem {
+            width: parent.width * 0.15
+            height: parent.height
+            onClicked: Remorse.popupAction(pageStack.currentPage, qsTr("Reposting"), function() {
+                app.request("repost", [root.post.urn, root.post.threadUrn],
+                            function() { app.toast(qsTr("Reposted")) },
+                            function(e) { app.toast(e.message + (e.detail ? " (" + e.detail + ")" : "")) })
+            })
+            Icon {
+                anchors.centerIn: parent
+                width: Theme.iconSizeSmallPlus; height: width
+                sourceSize.width: width; sourceSize.height: height
+                source: "image://theme/icon-m-repeat"
+            }
+        }
         // Sends the publication to contacts, in a private message.
         BackgroundItem {
-            width: parent.width * 0.2
+            width: parent.width * 0.15
             height: parent.height
             onClicked: pageStack.push(Qt.resolvedUrl("../pages/SendPostPage.qml"), { post: root.post })
             Icon {

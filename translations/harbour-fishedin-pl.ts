@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Skomentuj</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Udostępnianie dalej</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Udostępniono dalej</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

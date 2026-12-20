@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>留言</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>正在轉發</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>已轉發</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

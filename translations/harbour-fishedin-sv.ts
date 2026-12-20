@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Kommentera</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Delar på nytt</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Delat på nytt</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

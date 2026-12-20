@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Komen</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Menyiarkan semula</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Disiarkan semula</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>

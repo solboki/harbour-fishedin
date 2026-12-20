@@ -339,6 +339,14 @@
         <source>Comment</source>
         <translation>Bình luận</translation>
     </message>
+    <message>
+        <source>Reposting</source>
+        <translation>Đang đăng lại</translation>
+    </message>
+    <message>
+        <source>Reposted</source>
+        <translation>Đã đăng lại</translation>
+    </message>
 </context>
 <context>
     <name>PostPage</name>
