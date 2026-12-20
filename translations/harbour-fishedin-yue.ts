@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>學歷</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>動態</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>睇多啲</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

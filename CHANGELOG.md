@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Profiles: the logo of the company or the school beside each position and
+  diploma, and an Activity section with what the member published,
+  reposted or reacted to.
 - Posts: a long press on the like button offers LinkedIn's other reactions
   (celebrate, support, love, insightful, funny); the one chosen shows on the
   button.

@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Hezkuntza</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Jarduera</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Erakutsi gehiago</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

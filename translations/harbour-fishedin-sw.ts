@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Elimu</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Shughuli</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Onyesha zaidi</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

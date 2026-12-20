@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Izglītība</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Aktivitāte</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Rādīt vairāk</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

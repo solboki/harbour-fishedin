@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Išsilavinimas</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Veikla</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Rodyti daugiau</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Tanulmányok</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Tevékenység</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Több megjelenítése</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

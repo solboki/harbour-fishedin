@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>학력</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>활동</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>더 보기</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Haridus</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Tegevus</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Kuva rohkem</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

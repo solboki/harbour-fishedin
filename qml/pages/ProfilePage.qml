@@ -17,6 +17,31 @@ Page {
     property var experience: []
     property var education: []
     property bool busy
+    // The member's activity: what they published, reposted or reacted to.
+    property bool activityBusy
+    property bool activityEnd
+    property int activityNext
+    property string activityToken
+
+    function loadActivity() {
+        if (activityBusy || activityEnd || profileId === "") return
+        activityBusy = true
+        app.request("profile_activity", [profileId, activityNext, 5, activityToken], function(r) {
+            activityBusy = false
+            var known = {}
+            for (var i = 0; i < activity.count; i++) known[activity.get(i).urn] = true
+            for (i = 0; i < r.items.length; i++) {
+                var p = r.items[i]
+                if (known[p.urn] || p.sponsored) continue
+                activity.append({ urn: p.urn, json: JSON.stringify(p) })
+            }
+            activityNext = r.next
+            activityToken = r.token
+            activityEnd = r.items.length === 0
+        }, function(e) { activityBusy = false; activityEnd = true })
+    }
+
+    ListModel { id: activity }
 
     Component.onCompleted: {
         busy = true
@@ -31,6 +56,7 @@ Page {
             summary = p.summary || ""
             experience = p.experience || []
             education = p.education || []
+            loadActivity()
         }, function(e) { busy = false })
     }
 
@@ -107,12 +133,44 @@ Page {
             SectionHeader { text: qsTr("Experience"); visible: page.experience.length > 0 }
             Repeater {
                 model: page.experience
-                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption }
+                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption; logo: modelData.logo || "" }
             }
             SectionHeader { text: qsTr("Education"); visible: page.education.length > 0 }
             Repeater {
                 model: page.education
-                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption }
+                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption; logo: modelData.logo || "" }
+            }
+
+            SectionHeader { text: qsTr("Activity"); visible: activity.count > 0 }
+            Repeater {
+                model: activity
+                Column {
+                    width: column.width
+                    spacing: Theme.paddingLarge
+                    PostItem {
+                        id: item
+                        post: JSON.parse(model.json)
+                        onOpened: pageStack.push(Qt.resolvedUrl("PostPage.qml"),
+                                                 { post: post, reacted: item.reacted, likes: item.likes })
+                    }
+                    Separator {
+                        width: parent.width
+                        color: Theme.primaryColor
+                        horizontalAlignment: Qt.AlignHCenter
+                    }
+                }
+            }
+            BusyIndicator {
+                anchors.horizontalCenter: parent.horizontalCenter
+                size: BusyIndicatorSize.Medium
+                running: page.activityBusy
+                visible: running
+            }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: activity.count > 0 && !page.activityEnd && !page.activityBusy
+                text: qsTr("Show more")
+                onClicked: page.loadActivity()
             }
         }
         VerticalScrollDecorator {}

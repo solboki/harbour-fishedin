@@ -941,6 +941,14 @@ class Client:
             d = (item.get("dateRange") or {}).get("start") or {}
             return (d.get("year") or 0, d.get("month") or 0)
 
+        def logo(item, *fields):
+            """Logo of the company or school of a position or a diploma."""
+            for field in fields:
+                picture = inc.find_image((inc.get(item, field) or {}).get("logo"), 100)
+                if picture:
+                    return picture
+            return ""
+
         positions = [i for i in inc.items if i.get("$type", "").endswith(".Position")]
         schools = [i for i in inc.items if i.get("$type", "").endswith(".Education")]
         geo = inc.get(p.get("geoLocation") or {}, "geo") or {}
@@ -957,13 +965,30 @@ class Client:
                 "title": i.get("title") or "",
                 "subtitle": i.get("companyName") or "",
                 "caption": " · ".join(x for x in (period(i), i.get("locationName") or "") if x),
+                "logo": logo(i, "company"),
             } for i in sorted(positions, key=started, reverse=True)],
             "education": [{
                 "title": i.get("schoolName") or "",
                 "subtitle": ", ".join(x for x in (i.get("degreeName"), i.get("fieldOfStudy")) if x),
                 "caption": period(i),
+                "logo": logo(i, "school", "company"),
             } for i in sorted(schools, key=started, reverse=True)],
         }
+
+    def profile_activity(self, profile_id, start=0, count=5, token=""):
+        """What a member published, reposted or reacted to, most recent
+        first: the "Activity" of LinkedIn's profile pages."""
+        query = {"q": "memberShareFeed", "moduleKey": "member-shares:phone",
+                 "profileUrn": "urn:li:fsd_profile:" + profile_id,
+                 "includeLongTermHistory": "true", "count": str(count), "start": str(start)}
+        if token:
+            query["paginationToken"] = token
+        data = self.request("GET", API + "/identity/profileUpdatesV2?" + "&".join(
+            "%s=%s" % (key, quote(value)) for key, value in query.items()), name="activity")
+        posts, root = self._updates(data)
+        meta = _find_key(root, "metadata") or {}
+        return {"items": posts, "token": meta.get("paginationToken") or "",
+                "next": start + count}
 
     def notifications(self, start=0):
         data = self.get("/voyagerIdentityDashNotificationCards", "decorationId=com.linkedin.voyager."

@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>学歴</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>アクティビティ</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>もっと見る</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

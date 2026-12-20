@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>تعلیم</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>سرگرمی</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>مزید دکھائیں</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

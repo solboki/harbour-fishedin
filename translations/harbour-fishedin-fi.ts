@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Koulutus</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Toiminta</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Näytä lisää</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Образование</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Дейност</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Показване на още</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

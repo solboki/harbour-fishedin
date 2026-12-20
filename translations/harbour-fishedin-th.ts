@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>การศึกษา</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>กิจกรรม</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>แสดงเพิ่มเติม</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

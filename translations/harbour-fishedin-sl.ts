@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Izobrazba</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Dejavnost</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Prikaži več</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Educație</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Activitate</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Afișează mai mult</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

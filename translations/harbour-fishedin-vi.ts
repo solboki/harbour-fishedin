@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>Học vấn</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>Hoạt động</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Hiển thị thêm</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>

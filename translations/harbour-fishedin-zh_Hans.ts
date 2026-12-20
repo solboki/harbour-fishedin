@@ -405,6 +405,14 @@
         <source>Education</source>
         <translation>教育经历</translation>
     </message>
+    <message>
+        <source>Activity</source>
+        <translation>动态</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>显示更多</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
