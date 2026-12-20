@@ -7,8 +7,33 @@ Column {
 
     property var post
     property bool full
-    property bool liked: post.liked
+    // The user's reaction, as LinkedIn names it; "" when none.
+    property string reacted: post.reacted || ""
     property int likes: post.likes
+    property bool picking          // the row of reactions is shown
+    // LinkedIn's six reactions, in its order: like, celebrate, support,
+    // love, insightful, funny.
+    readonly property var reactions: [
+        { type: "LIKE", emoji: "\ud83d\udc4d" }, { type: "PRAISE", emoji: "\ud83d\udc4f" },
+        { type: "APPRECIATION", emoji: "\ud83d\udc9c" }, { type: "EMPATHY", emoji: "\u2764\ufe0f" },
+        { type: "INTEREST", emoji: "\ud83d\udca1" }, { type: "ENTERTAINMENT", emoji: "\ud83d\ude04" }
+    ]
+
+    function emojiOf(type) {
+        for (var i = 0; i < reactions.length; i++)
+            if (reactions[i].type === type) return reactions[i].emoji
+        return ""
+    }
+
+    // Sets the reaction, changes it, or removes it (type "").
+    function react(type) {
+        var before = reacted, count = likes
+        if (type === before) return
+        reacted = type
+        likes = count + (type !== "" ? 1 : 0) - (before !== "" ? 1 : 0)
+        app.request("react", [post.threadUrn, type || before, type !== "", type !== "" ? before : ""],
+                    null, function(e) { reacted = before; likes = count })
+    }
     signal opened()
 
     // The text is shortened here rather than with maximumLineCount and
@@ -165,34 +190,67 @@ Column {
         onClicked: root.opened()
     }
 
+    // The six reactions, in place of the two buttons, after a long press
+    // on the first one.
     Row {
+        visible: root.picking
+        x: Theme.horizontalPageMargin
+        width: parent.width - 2 * x
+        height: Theme.itemSizeSmall
+
+        Repeater {
+            model: root.reactions
+            BackgroundItem {
+                width: parent.width / root.reactions.length
+                height: parent.height
+                highlighted: down || root.reacted === modelData.type
+                onClicked: {
+                    root.picking = false
+                    root.react(root.reacted === modelData.type ? "" : modelData.type)
+                }
+                Label {
+                    anchors.centerIn: parent
+                    font.pixelSize: Theme.fontSizeExtraLarge
+                    text: modelData.emoji
+                }
+            }
+        }
+    }
+    Timer { interval: 6000; running: root.picking; onTriggered: root.picking = false }
+
+    Row {
+        visible: !root.picking
         x: Theme.horizontalPageMargin
         width: parent.width - 2 * x
         height: Theme.itemSizeExtraSmall
 
+        // A tap likes (or removes the reaction); a long press offers the
+        // other reactions.
         BackgroundItem {
             width: parent.width / 2
             height: parent.height
-            onClicked: {
-                var on = !root.liked
-                root.liked = on
-                root.likes += on ? 1 : -1
-                app.request("react", [root.post.threadUrn, "LIKE", on], null, function(e) {
-                    root.liked = !on
-                    root.likes += on ? -1 : 1
-                })
-            }
+            onClicked: root.react(root.reacted === "" ? "LIKE" : "")
+            onPressAndHold: root.picking = true
             Row {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.paddingMedium
                 Icon {
+                    visible: root.reacted === "" || root.reacted === "LIKE"
+                    anchors.verticalCenter: parent.verticalCenter
                     width: Theme.iconSizeSmallPlus; height: width
-                    source: root.liked ? "image://theme/icon-m-like" : "image://theme/icon-m-outline-like"
-                    highlighted: root.liked
+                    source: root.reacted !== "" ? "image://theme/icon-m-like" : "image://theme/icon-m-outline-like"
+                    highlighted: root.reacted !== ""
                 }
                 Label {
+                    visible: !(root.reacted === "" || root.reacted === "LIKE")
+                    anchors.verticalCenter: parent.verticalCenter
+                    font.pixelSize: Theme.fontSizeMedium
+                    text: root.emojiOf(root.reacted)
+                }
+                Label {
+                    anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: Theme.fontSizeSmall
-                    color: root.liked ? Theme.highlightColor : Theme.secondaryColor
+                    color: root.reacted !== "" ? Theme.highlightColor : Theme.secondaryColor
                     text: root.likes > 0 ? root.likes : qsTr("Like")
                 }
             }

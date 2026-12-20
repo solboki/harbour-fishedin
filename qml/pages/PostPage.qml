@@ -9,7 +9,7 @@ Page {
     property var post: null
     property string urn            // set instead of post: the page fetches it
     property string address        // LinkedIn's page for it, when post is not known yet
-    property bool liked
+    property string reacted
     property int likes
     property bool busy
     property string error
@@ -33,7 +33,7 @@ Page {
         error = ""
         if (!post) {
             app.request("update", [urn], function(p) {
-                liked = p.liked
+                reacted = p.reacted
                 likes = p.likes
                 post = p
                 load()
@@ -75,7 +75,7 @@ Page {
                 sourceComponent: PostItem {
                     post: page.post
                     full: true
-                    Component.onCompleted: { liked = page.liked; likes = page.likes }
+                    Component.onCompleted: { reacted = page.reacted; likes = page.likes }
                 }
             }
             SectionHeader { text: qsTr("Comments") }

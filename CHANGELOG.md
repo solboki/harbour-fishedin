@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Posts: a long press on the like button offers LinkedIn's other reactions
+  (celebrate, support, love, insightful, funny); the one chosen shows on the
+  button.
+
 ## 0.3.4
 
 - Notifications carry the icon of FishedIn instead of a generic one.

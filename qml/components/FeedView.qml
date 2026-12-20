@@ -50,7 +50,7 @@ SilicaListView {
             id: item
             post: JSON.parse(model.json)
             onOpened: pageStack.push(Qt.resolvedUrl("../pages/PostPage.qml"),
-                                     { post: post, liked: item.liked, likes: item.likes })
+                                     { post: post, reacted: item.reacted, likes: item.likes })
         }
         Separator {
             width: parent.width

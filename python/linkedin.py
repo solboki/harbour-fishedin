@@ -688,6 +688,8 @@ class Client:
             "comments": counts.get("numComments") or 0,
             "shares": counts.get("numShares") or 0,
             "liked": bool(counts.get("liked")),
+            # Which reaction, among REACTIONS; "" when none.
+            "reacted": counts.get("reacted") or ("LIKE" if counts.get("liked") else ""),
             "url": BASE + "/feed/update/" + urn + "/" if urn else "",
             "reshared": None,
         }
@@ -764,7 +766,11 @@ class Client:
             return posts[0]
         raise ApiError(404, "post not found")
 
-    def react(self, thread_urn, reaction="LIKE", on=True):
+    def react(self, thread_urn, reaction="LIKE", on=True, previous=""):
+        """Sets, changes (previous: the reaction to replace) or removes the
+        user's reaction to a publication."""
+        if on and previous:
+            self.react(thread_urn, previous, False)
         if on:
             self.post("/voyagerSocialDashReactions", {"reactionType": reaction},
                       "threadUrn=" + quote(thread_urn), accept=ACCEPT_JSON, name="react")
