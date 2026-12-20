@@ -8,6 +8,8 @@ Page {
 
     property string urn            // empty for a new conversation
     property string profileId      // recipient of a new conversation
+    // Publications sent in the messages, by urn: fetched once each.
+    property var previews: ({})
     property string title
     property string picture
     property bool unread
@@ -175,8 +177,31 @@ Page {
                                 asynchronous: true
                                 source: visible ? modelData.url : ""
                             }
+                            // A publication sent in the message: its author,
+                            // the start of its text and its first picture,
+                            // fetched once the message shows.
+                            Loader {
+                                id: preview
+                                property var shared: null
+                                width: parent.width
+                                active: shared !== null
+                                sourceComponent: SharedPost {
+                                    width: preview.width
+                                    post: preview.shared
+                                    onClicked: pageStack.push(Qt.resolvedUrl("PostPage.qml"), { urn: modelData.url })
+                                }
+                                Component.onCompleted: {
+                                    if (modelData.type !== "post") return
+                                    if (page.previews[modelData.url]) { shared = page.previews[modelData.url]; return }
+                                    var urn = modelData.url
+                                    app.request("update", [urn], function(p) {
+                                        page.previews[urn] = p
+                                        preview.shared = p
+                                    }, function(e) {})
+                                }
+                            }
                             Label {
-                                visible: text !== ""
+                                visible: text !== "" && !preview.active
                                 width: parent.width
                                 wrapMode: Text.Wrap
                                 font.pixelSize: Theme.fontSizeExtraSmall

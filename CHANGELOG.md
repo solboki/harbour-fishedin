@@ -3,8 +3,9 @@
 ## Unreleased
 
 - Posts: a third button sends the post to contacts in a private message,
-  with an optional word. A post received this way opens from the
-  conversation.
+  with an optional word. In a conversation, a post sent this way shows
+  as a preview (author, start of the text, first picture) and opens on a
+  tap.
 
 ## 0.4.0
 
