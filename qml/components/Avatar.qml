@@ -7,6 +7,12 @@ Item {
     id: root
     property string source
     property string fallback: "image://theme/icon-m-person"
+    // Whose picture it is, when known: a tap then opens that profile.
+    // identity: a member's public identifier or profile id; link: the
+    // address LinkedIn gives for the picture (a member or a company).
+    property string identity
+    property string link
+    opacity: tap.pressed ? Theme.opacityHigh : 1.0
     width: Theme.iconSizeLarge
     height: width
 
@@ -38,5 +44,16 @@ Item {
         source: picture
         maskSource: mask
         visible: picture.status === Image.Ready
+    }
+    MouseArea {
+        id: tap
+        anchors.fill: parent
+        enabled: root.identity !== "" || root.link !== ""
+        onClicked: {
+            if (root.identity !== "")
+                pageStack.push(Qt.resolvedUrl("../pages/ProfilePage.qml"), { identity: root.identity })
+            else
+                app.openLink(root.link)
+        }
     }
 }

@@ -122,6 +122,7 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: Theme.iconSizeMedium
                 source: model.picture
+                identity: model.profileId || ""
             }
             Column {
                 id: column

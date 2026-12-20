@@ -17,6 +17,16 @@ Page {
     property var experience: []
     property var education: []
     property bool busy
+    // The "About" text shows its first lines; a tap opens or closes it.
+    // Shortened here rather than with maximumLineCount and elide: see
+    // PostItem.
+    property bool summaryOpen
+    readonly property string summaryStart: {
+        var t = summary.split("\n").slice(0, 4).join("\n")
+        if (t.length > 260) t = t.substring(0, 260).replace(/\s+\S*$/, "")
+        return t
+    }
+    readonly property bool summaryCut: summaryStart.length < summary.length
     // The member's activity: what they published, reposted or reacted to.
     property bool activityBusy
     property bool activityEnd
@@ -127,7 +137,19 @@ Page {
                 wrapMode: Text.Wrap
                 visible: page.summary !== ""
                 font.pixelSize: Theme.fontSizeSmall
-                text: page.summary
+                text: page.summaryOpen || !page.summaryCut ? page.summary : page.summaryStart
+                MouseArea {
+                    anchors.fill: parent
+                    enabled: page.summaryCut
+                    onClicked: page.summaryOpen = !page.summaryOpen
+                }
+            }
+            Label {
+                visible: page.summaryCut && !page.summaryOpen
+                x: Theme.horizontalPageMargin
+                color: Theme.highlightColor
+                text: qsTr("… see more")
+                MouseArea { anchors.fill: parent; onClicked: page.summaryOpen = true }
             }
 
             SectionHeader { text: qsTr("Experience"); visible: page.experience.length > 0 }

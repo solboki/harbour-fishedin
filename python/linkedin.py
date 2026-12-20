@@ -1004,6 +1004,8 @@ class Client:
                 "text": text_of(card.get("headline")),
                 "detail": text_of(card.get("subHeadline")) or text_of(card.get("contentPrimaryText")),
                 "picture": inc.find_image(card.get("headerImage"), 200),
+                # Whose picture it is: the member's (or company's) page.
+                "pictureUrl": (card.get("headerImage") or {}).get("actionTarget") or "",
                 "url": (card.get("cardAction") or {}).get("actionTarget") or "",
                 "time": card.get("publishedAt") or 0,
                 "read": bool(card.get("read")),

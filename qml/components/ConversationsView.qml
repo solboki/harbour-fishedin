@@ -75,6 +75,7 @@ SilicaListView {
             x: Theme.horizontalPageMargin
             anchors.verticalCenter: parent.verticalCenter
             source: model.picture
+            identity: model.profileId || ""
             fallback: model.group ? "image://theme/icon-m-users" : "image://theme/icon-m-person"
         }
         Column {

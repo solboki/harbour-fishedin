@@ -47,6 +47,7 @@ SilicaListView {
             anchors.verticalCenter: parent.verticalCenter
             width: Theme.iconSizeLarge
             source: model.picture
+            link: model.pictureUrl || ""
             fallback: "image://theme/icon-m-notifications"
         }
         Column {

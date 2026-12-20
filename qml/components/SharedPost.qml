@@ -36,6 +36,7 @@ BackgroundItem {
                 id: avatar
                 width: Theme.iconSizeMedium
                 source: root.post.actorPicture || ""
+                link: root.post.actorUrl || ""
             }
             Column {
                 anchors {

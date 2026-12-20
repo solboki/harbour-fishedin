@@ -73,6 +73,7 @@ Column {
             id: avatar
             x: Theme.horizontalPageMargin
             source: root.post.actorPicture
+            link: root.post.actorUrl || ""
         }
         Column {
             id: who

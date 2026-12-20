@@ -5,6 +5,9 @@
 - Profiles: the logo of the company or the school beside each position and
   diploma, and an Activity section with what the member published,
   reposted or reacted to.
+- Profiles: the About text shows its first lines and opens on a tap.
+- A tap on a picture opens the profile of the person: in the feed, the
+  comments, the notifications and the list of conversations.
 - Posts: a long press on the like button offers LinkedIn's other reactions
   (celebrate, support, love, insightful, funny); the one chosen shows on the
   button.
