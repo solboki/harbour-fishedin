@@ -32,7 +32,7 @@ Column {
         if (type === before) return
         reacted = type
         likes = count + (type !== "" ? 1 : 0) - (before !== "" ? 1 : 0)
-        app.request("react", [post.threadUrn, type || before, type !== "", type !== "" ? before : ""],
+        app.request("react", [post.threadUrn, type || before, type !== "", type !== "" ? before : "", post.urn],
                     null, function(e) {
                         reacted = before
                         likes = count

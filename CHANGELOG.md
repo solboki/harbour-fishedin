@@ -5,6 +5,8 @@
 - Posts: a long press on the like button offers LinkedIn's other reactions
   (celebrate, support, love, insightful, funny); the one chosen shows on the
   button.
+- Posts: a reaction can be removed again. LinkedIn refused the removal
+  since the first version; a refused reaction now says why under the post.
 
 ## 0.3.4
 

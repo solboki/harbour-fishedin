@@ -333,8 +333,9 @@ class Client:
             self.save()
 
     def request(self, method, url, body=None, accept=ACCEPT_NORMALIZED,
-                content_type=None, extra=None, timeout=30, name=None):
-        """One API call. Returns the decoded JSON (None for an empty body)."""
+                content_type=None, extra=None, timeout=30, name=None, as_bytes=False):
+        """One API call. Returns the decoded JSON (None for an empty body),
+        or the bytes of the answer when as_bytes."""
         if isinstance(body, (dict, list)):
             body = json.dumps(body, separators=(",", ":")).encode()
             content_type = content_type or "application/json; charset=UTF-8"
@@ -360,6 +361,8 @@ class Client:
             raise AuthError(status, "session refused")
         if status >= 400:
             raise ApiError(status, raw[:300].decode("utf-8", "replace"))
+        if as_bytes:
+            return raw
         if not raw.strip():
             return None
         try:
@@ -766,17 +769,18 @@ class Client:
             return posts[0]
         raise ApiError(404, "post not found")
 
-    def react(self, thread_urn, reaction="LIKE", on=True, previous=""):
+    def react(self, thread_urn, reaction="LIKE", on=True, previous="", post_urn=""):
         """Sets, changes or removes the user's reaction to a publication.
-        A new reaction replaces the former one (previous) by itself."""
+        To change it, the former one (previous) is removed first: a second
+        reaction sent over the first is not always taken."""
         try:
+            if on and previous:
+                self._unreact(thread_urn, post_urn, previous)
             if on:
                 self.post("/voyagerSocialDashReactions", {"reactionType": reaction},
                           "threadUrn=" + quote(thread_urn), accept=ACCEPT_JSON, name="react")
             else:
-                self.request("DELETE", API + "/voyagerSocialDashReactions/" + quote(
-                    "urn:li:fsd_reaction:(%s,%s,0)" % (self.profile_urn, thread_urn)),
-                    accept=ACCEPT_JSON, name="unreact")
+                self._unreact(thread_urn, post_urn, reaction)
         except AuthError:
             raise
         except ApiError as e:
@@ -784,6 +788,39 @@ class Client:
             self._note_reaction("%s %s on %s: %s" % ("react" if on else "unreact", reaction, thread_urn, e))
             raise
         return True
+
+    def _unreact(self, thread_urn, post_urn, reaction):
+        """Removes a reaction. The Voyager API refuses every DELETE on a
+        reaction: this is the request of LinkedIn's current web pages (their
+        "server-driven UI"), which names the publication by its activity
+        number and answers with a stream, not with JSON."""
+        found = re.search(r"urn:li:activity:(\d+)", post_urn or "") or \
+            re.search(r"urn:li:activity:(\d+)", thread_urn or "")
+        if not found:
+            raise ApiError(400, "no activity number in %s" % (post_urn or thread_urn))
+        name = "com.linkedin.sdui.reactions.delete"
+        arguments = {
+            "$type": "proto.sdui.actions.requests.RequestedArguments",
+            "requestedStateKeys": [],
+            "payload": {
+                "threadUrn": {"threadUrnActivityThreadUrn": {
+                    "activityUrn": {"activityId": found.group(1)}}},
+                "reactionType": "ReactionType_" + reaction,
+                "reactionSource": "Update"},
+            "requestMetadata": {"$type": "proto.sdui.common.RequestMetadata"}}
+        body = {
+            "requestId": name,
+            "serverRequest": {"requestId": name, "requestedArguments": arguments,
+                              "isApfcEnabled": False, "isStreaming": False, "rumPageKey": ""},
+            "states": [],
+            "requestedArguments": dict(
+                arguments, states=[], knownTemplateIds=[],
+                screenId="com.linkedin.sdui.flagshipnav.feed.UpdateDetail")}
+        answer = self.request(
+            "POST", BASE + "/flagship-web/rsc-action/actions/server-request?sduiid=" + name,
+            body=body, accept="*/*", extra={"x-li-rsc-stream": "true"}, name="unreact", as_bytes=True)
+        if b'"errors":[]' not in answer:
+            raise ApiError(400, answer[:200].decode("utf-8", "replace"))
 
     @staticmethod
     def _note_reaction(text):
