@@ -1,7 +1,7 @@
 %{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.3.4
+Version:    0.4.0
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 URL:        https://github.com/solboki/harbour-fishedin
@@ -105,6 +105,11 @@ exit 0
 %{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
 %changelog
+* Sun Dec 20 2026 Boris Solodki <solboki@solodki.fr> - 0.4.0-1
+- Posts: LinkedIn's six reactions, and a reaction can be removed.
+- Profiles: logos of companies and schools, the member's activity, shortened About text.
+- A tap on a picture opens the profile.
+
 * Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.4-1
 - The background service starts again after the update from two packages.
 - Notifications carry the icon of FishedIn.

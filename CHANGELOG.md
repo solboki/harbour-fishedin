@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Profiles: the logo of the company or the school beside each position and
   diploma, and an Activity section with what the member published,
