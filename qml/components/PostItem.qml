@@ -15,14 +15,14 @@ Column {
     // love, insightful, funny.
     readonly property var reactions: [
         { type: "LIKE", emoji: "\ud83d\udc4d" }, { type: "PRAISE", emoji: "\ud83d\udc4f" },
-        { type: "APPRECIATION", emoji: "\ud83d\udc9c" }, { type: "EMPATHY", emoji: "\u2764\ufe0f" },
+        { type: "APPRECIATION", emoji: "", icon: Qt.resolvedUrl("../icons/support.svg") }, { type: "EMPATHY", emoji: "\u2764\ufe0f" },
         { type: "INTEREST", emoji: "\ud83d\udca1" }, { type: "ENTERTAINMENT", emoji: "\ud83d\ude04" }
     ]
 
-    function emojiOf(type) {
+    function reaction(type) {
         for (var i = 0; i < reactions.length; i++)
-            if (reactions[i].type === type) return reactions[i].emoji
-        return ""
+            if (reactions[i].type === type) return reactions[i]
+        return { type: type, emoji: "" }
     }
 
     // Sets the reaction, changes it, or removes it (type "").
@@ -213,6 +213,15 @@ Column {
                     font.pixelSize: Theme.fontSizeExtraLarge
                     text: modelData.emoji
                 }
+                // Drawn here: no emoji shows a heart in a hand, and a plain
+                // heart would be taken for "love".
+                Icon {
+                    visible: !!modelData.icon
+                    anchors.centerIn: parent
+                    width: Theme.iconSizeMedium; height: width
+                    sourceSize.width: width; sourceSize.height: height
+                    source: modelData.icon || ""
+                }
             }
         }
     }
@@ -242,10 +251,18 @@ Column {
                     highlighted: root.reacted !== ""
                 }
                 Label {
-                    visible: !(root.reacted === "" || root.reacted === "LIKE")
+                    visible: text !== ""
                     anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: Theme.fontSizeMedium
-                    text: root.emojiOf(root.reacted)
+                    text: root.reacted === "LIKE" ? "" : root.reaction(root.reacted).emoji
+                }
+                Icon {
+                    visible: !!root.reaction(root.reacted).icon
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Theme.iconSizeSmallPlus; height: width
+                    sourceSize.width: width; sourceSize.height: height
+                    source: root.reaction(root.reacted).icon || ""
+                    highlighted: true
                 }
                 Label {
                     anchors.verticalCenter: parent.verticalCenter

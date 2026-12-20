@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- "Support" reaction: a heart held in an open hand. -->
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 31 C36 31 23 24 23 15.5 C23 9.5 31 7 36 13.5 C41 7 49 9.5 49 15.5 C49 24 36 31 36 31 Z"/>
+    <path d="M5 43 L15 41 C20 40 24 42 28 44 L39 44 C44 44 44 50.5 39 50.5 L29 50.5"/>
+    <path d="M5 56 L20 59 C28 60.5 36 59 42 56 L57 47.5 C61 45 58.5 39.5 54 41.5 L43 47"/>
+  </g>
+</svg>
