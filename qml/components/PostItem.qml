@@ -216,6 +216,7 @@ Column {
                 Label {
                     anchors.centerIn: parent
                     font.pixelSize: Theme.fontSizeExtraLarge
+                    color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
                     text: modelData.emoji
                 }
                 // Drawn here: no emoji shows a heart in a hand, and a plain
@@ -226,6 +227,7 @@ Column {
                     width: Theme.iconSizeMedium; height: width
                     sourceSize.width: width; sourceSize.height: height
                     source: modelData.icon || ""
+                    highlighted: parent.highlighted
                 }
             }
         }
@@ -270,6 +272,7 @@ Column {
                     visible: text !== ""
                     anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: Theme.fontSizeMedium
+                    color: Theme.highlightColor
                     text: root.reacted === "LIKE" ? "" : root.reaction(root.reacted).emoji
                 }
                 Icon {
