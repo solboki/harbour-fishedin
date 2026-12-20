@@ -170,7 +170,7 @@ ApplicationWindow {
         }, function(e) {})
     }
 
-    onMeChanged: if (me) { refreshBadges(true); loadGames() }
+    onMeChanged: if (me) { refreshBadges(true); loadGames(); openShared() }
 
     Timer {
         interval: 10 * 60 * 1000
@@ -270,6 +270,45 @@ ApplicationWindow {
         iface: "fr.solodki.fishedin"
         path: "/"
         function activate() { app.activate() }
+    }
+
+    // FishedIn in the sharing menu of Sailfish OS (the "message" method of
+    // the launcher file): what was shared goes to contacts in a private
+    // message. A resource is a file (its path or file:// address) or a
+    // piece of data: a link or a text.
+    DBusAdaptor {
+        service: "fr.solodki.harbour-fishedin"
+        iface: "org.sailfishos.share"
+        path: "/share/message"
+        function share(configuration) {
+            var files = [], texts = []
+            var resources = (configuration && configuration.resources) || []
+            for (var i = 0; i < resources.length; i++) {
+                var r = resources[i]
+                if (typeof r === "string") {
+                    if (/^https?:/.test(r)) texts.push(r)
+                    else files.push(decodeURIComponent(r.replace(/^file:\/\//, "")))
+                } else if (r) {
+                    var words = [r.linkTitle || r.name || "", r.status || r.data || r.url || ""]
+                    for (var j = 0; j < words.length; j++)
+                        if (words[j] && texts.indexOf(String(words[j])) < 0) texts.push(String(words[j]))
+                }
+            }
+            app.shared = { files: files, text: texts.join("\n") }
+            app.activate()
+            app.openShared()
+        }
+    }
+
+    // What the sharing menu handed over, until the user is logged in and
+    // the contacts can be chosen.
+    property var shared: null
+    function openShared() {
+        if (!shared || !me) return
+        var content = shared
+        shared = null
+        pageStack.push(Qt.resolvedUrl("pages/SendPostPage.qml"),
+                       { files: content.files, sharedText: content.text })
     }
 
     Notice { id: notice; duration: Notice.Short }

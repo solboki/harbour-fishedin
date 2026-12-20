@@ -17,7 +17,9 @@ the login, so the same one is sent here.
 
 import http.client
 import html
+import hashlib
 import json
+import mimetypes
 import re
 import os
 import random
@@ -159,7 +161,8 @@ def artifact_url(image, want=200):
     artifacts = image.get("artifacts") or []
     root = image.get("rootUrl") or ""
     if not artifacts:
-        return image.get("url") or ""
+        # A picture sent in a message has one size only: its root address.
+        return image.get("url") or root
     best = None
     for a in sorted(artifacts, key=lambda a: a.get("width") or 0):
         best = a
@@ -547,10 +550,66 @@ class Client:
                 return c.get("entityUrn", "")
         return ""
 
-    def send_message(self, text, conversation_urn="", profile_id="", post_urn=""):
+    def private_file(self, url):
+        """A picture LinkedIn serves to the logged-in member only (those of
+        the messages): downloaded with the session into the cache. Returns
+        the path of the copy."""
+        folder = os.path.join(CACHE_DIR, "media")
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+        path = os.path.join(folder, hashlib.sha1(url.split("?")[0].encode()).hexdigest())
+        if not os.path.exists(path):
+            request = urllib.request.Request(url, headers=self.headers("image/*,*/*"))
+            try:
+                with self._opener.open(request, timeout=60) as answer:
+                    data = answer.read()
+            except urllib.error.HTTPError as e:
+                raise ApiError(e.code, "picture refused")
+            with open(path + ".part", "wb") as f:
+                f.write(data)
+            os.replace(path + ".part", path)
+        return path
+
+    def upload(self, path):
+        """Uploads a file for a message. Returns the part of the message
+        that shows it: a picture, or a document to download."""
+        with open(path, "rb") as f:
+            data = f.read()
+        name = os.path.basename(path)
+        kind = mimetypes.guess_type(name)[0] or "application/octet-stream"
+        picture = kind in ("image/jpeg", "image/png", "image/gif")
+        slot = (self.post("/voyagerVideoDashMediaUploadMetadata", {
+            "mediaUploadType": "MESSAGING_PHOTO_ATTACHMENT" if picture else "MESSAGING_FILE_ATTACHMENT",
+            "fileSize": len(data), "filename": name}, "action=upload",
+            accept=ACCEPT_JSON, name="upload") or {}).get("value") or {}
+        if not slot.get("singleUploadUrl"):
+            raise ApiError(400, "no upload address for %s" % name)
+        headers = self.headers("*/*", kind)
+        headers.update(slot.get("singleUploadHeaders") or {})
+        request = urllib.request.Request(slot["singleUploadUrl"], data=data, method="PUT",
+                                         headers=headers)
+        try:
+            with self._opener.open(request, timeout=300) as answer:
+                answer.read()
+        except urllib.error.HTTPError as e:
+            raise ApiError(e.code, "upload of %s refused" % name)
+        if picture:
+            return {"vectorImage": {"digitalmediaAsset": slot["urn"]}}
+        return {"file": {"assetUrn": slot["urn"], "byteSize": len(data),
+                         "mediaType": kind, "name": name}}
+
+    def send_to(self, profile_ids, text="", files=()):
+        """Sends a text (a link, a word) and files to members, each in
+        their own conversation. The files are uploaded once."""
+        parts = [self.upload(path) for path in files]
+        for profile_id in profile_ids:
+            self.send_message(text, self.conversation_with(profile_id), profile_id, parts=parts)
+        return len(profile_ids)
+
+    def send_message(self, text, conversation_urn="", profile_id="", post_urn="", parts=()):
         """post_urn: a publication to attach, as LinkedIn's "send in a
-        private message" does (urn:li:activity:...)."""
-        render = []
+        private message" does (urn:li:activity:...). parts: uploaded files,
+        as upload() returns them."""
+        render = list(parts)
         if post_urn:
             render.append({"hostUrnData": {"type": "FEED_UPDATE", "hostUrn":
                            "urn:li:fsd_update:(%s,MESSAGING_RESHARE,EMPTY,DEFAULT,false)" % post_urn}})

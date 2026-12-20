@@ -175,7 +175,18 @@ Page {
                                         : (visible ? width * 0.6 : 0)
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true
-                                source: visible ? modelData.url : ""
+                                // LinkedIn serves the pictures of the messages
+                                // to the logged-in member only: those come
+                                // through the client, as a file of the cache.
+                                property string local
+                                readonly property bool mine: /^https:\/\/www\.linkedin\.com\//.test(modelData.url || "")
+                                source: !visible ? "" : mine ? local : modelData.url
+                                Component.onCompleted: if (visible && mine) {
+                                    var picture = this
+                                    app.request("private_file", [modelData.url],
+                                                function(path) { picture.local = "file://" + path },
+                                                function(e) {})
+                                }
                             }
                             // A publication sent in the message: its author,
                             // the start of its text and its first picture,

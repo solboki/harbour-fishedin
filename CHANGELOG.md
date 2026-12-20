@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- FishedIn is in the sharing menu of Sailfish OS: a link, a picture or a
+  document shared from another application goes to contacts in a private
+  message.
 - Posts: a third button sends the post to contacts in a private message,
   with an optional word. In a conversation, a post sent this way shows
   as a preview (author, start of the text, first picture) and opens on a

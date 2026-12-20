@@ -1,5 +1,6 @@
 // Sends a publication to contacts, each in a private message, with an
-// optional word: LinkedIn's "send in a private message".
+// optional word: LinkedIn's "send in a private message". Also sends what
+// another application shared to FishedIn: files, a link or a text.
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "../components"
@@ -7,7 +8,17 @@ import "../components"
 Dialog {
     id: page
 
-    property var post
+    property var post: null
+    property var files: []         // paths of the shared files
+    property string sharedText     // a shared link or text
+    // What is being sent, in one line.
+    readonly property string summary: {
+        if (post) return post.actor + (post.text ? " – " + post.text.split("\n")[0] : "")
+        var names = []
+        for (var i = 0; i < files.length; i++) names.push(String(files[i]).replace(/^.*\//, ""))
+        if (sharedText) names.push(sharedText.split("\n").join(" – "))
+        return names.join(", ")
+    }
     property bool busy
     // The contacts chosen, kept across searches: profile id -> name.
     property var chosen: ({})
@@ -41,9 +52,14 @@ Dialog {
     onAccepted: {
         var ids = []
         for (var id in chosen) ids.push(id)
-        app.request("share_post", [post.urn, post.url, ids, note.trim()],
-                    function(n) { app.toast(qsTr("Sent")) },
-                    function(e) { app.toast(qsTr("Message not sent: %1").arg(e.message)) })
+        var done = function(n) { app.toast(qsTr("Sent")) }
+        var failed = function(e) { app.toast(qsTr("Message not sent: %1").arg(e.message)) }
+        if (post) {
+            app.request("share_post", [post.urn, post.url, ids, note.trim()], done, failed)
+        } else {
+            var words = [note.trim(), sharedText]
+            app.request("send_to", [ids, words.join("\n").trim(), files], done, failed)
+        }
     }
     Component.onCompleted: load("")
 
@@ -61,7 +77,7 @@ Dialog {
                 truncationMode: TruncationMode.Fade
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryHighlightColor
-                text: page.post ? (page.post.actor + (page.post.text ? " – " + page.post.text.split("\n")[0] : "")) : ""
+                text: page.summary
             }
             TextArea {
                 width: parent.width

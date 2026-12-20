@@ -51,8 +51,65 @@ Comment[zh_Hant]=LinkedIn 原生用戶端
 Icon=harbour-fishedin
 Exec=/usr/bin/sailfish-qml harbour-fishedin
 X-Nemo-Application-Type=silica-qt5
+# In the sharing menu of Sailfish OS: a link, a picture or a document goes
+# to contacts in a private message. See the share adaptor in the main QML file.
+X-Share-Methods=message;
 
 [X-Sailjail]
-Permissions=Internet;WebView;Audio
+# UserDirs and RemovableMedia: to read the pictures and documents shared
+# to FishedIn from other applications.
+Permissions=Internet;WebView;Audio;UserDirs;RemovableMedia
 OrganizationName=fr.solodki
 ApplicationName=harbour-fishedin
+ExecDBus=/usr/bin/sailfish-qml harbour-fishedin
+
+[X-Share Method message]
+Description=Message
+Description[ar]=رسالة
+Description[bg]=Съобщение
+Description[bn]=মেসেজ
+Description[ca]=Missatge
+Description[cs]=Zpráva
+Description[da]=Besked
+Description[de]=Nachricht
+Description[el]=Μήνυμα
+Description[es]=Mensaje
+Description[et]=Sõnum
+Description[eu]=Mezua
+Description[fa]=پیام
+Description[fi]=Viesti
+Description[fr]=Message
+Description[gl]=Mensaxe
+Description[he]=הודעה
+Description[hi]=मैसेज
+Description[hr]=Poruka
+Description[hu]=Üzenet
+Description[id]=Pesan
+Description[it]=Messaggio
+Description[ja]=メッセージ
+Description[ko]=메시지
+Description[lt]=Žinutė
+Description[lv]=Ziņa
+Description[ms]=Mesej
+Description[nb]=Melding
+Description[nl]=Bericht
+Description[pl]=Wiadomość
+Description[pt]=Mensagem
+Description[ro]=Mesaj
+Description[ru]=Сообщение
+Description[sk]=Správa
+Description[sl]=Sporočilo
+Description[sr]=Порука
+Description[sv]=Meddelande
+Description[sw]=Ujumbe
+Description[th]=ข้อความ
+Description[tr]=Mesaj
+Description[uk]=Повідомлення
+Description[ur]=پیغام
+Description[vi]=Tin nhắn
+Description[yue]=訊息
+Description[zh_HK]=訊息
+Description[zh_Hans]=消息
+Description[zh_Hant]=訊息
+Capabilities=application/*;image/*;text/*;
+SupportsMultipleFiles=yes
