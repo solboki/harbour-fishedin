@@ -767,40 +767,23 @@ class Client:
         raise ApiError(404, "post not found")
 
     def react(self, thread_urn, reaction="LIKE", on=True, previous=""):
-        """Sets, changes (previous: the reaction to replace) or removes the
-        user's reaction to a publication."""
-        if on and previous:
-            self.react(thread_urn, previous, False)
-        if on:
-            try:
+        """Sets, changes or removes the user's reaction to a publication.
+        A new reaction replaces the former one (previous) by itself."""
+        try:
+            if on:
                 self.post("/voyagerSocialDashReactions", {"reactionType": reaction},
-                          "threadUrn=" + quote(thread_urn, safe=""), accept=ACCEPT_JSON, name="react")
-            except ApiError as e:
-                self._note_reaction("react %s on %s: %s" % (reaction, thread_urn, e))
-                raise
-            return True
-        # The reaction is a resource with a compound key: its brackets stay
-        # as they are and each part is encoded. The other spellings are
-        # tried after a refusal, and every refusal is noted in the cache
-        # folder (reactions.log), LinkedIn giving no reason in its answers.
-        parts = [quote(part, safe="") for part in (self.profile_urn, thread_urn, "0")]
-        head = "/voyagerSocialDashReactions/urn%3Ali%3Afsd_reaction%3A"
-        keys = [head + "(" + ",".join(parts) + ")",
-                head + "(" + "%2C".join(parts) + ")",
-                head + "%28" + "%2C".join(parts) + "%29"]
-        error = None
-        for number, key in enumerate(keys):
-            try:
-                self.request("DELETE", API + key, accept=ACCEPT_JSON, name="unreact")
-                return True
-            except AuthError:
-                raise
-            except ApiError as e:
-                error = e
-                self._note_reaction("unreact form %d on %s: %s" % (number, thread_urn, e))
-                if e.status not in (400, 404):
-                    break
-        raise error
+                          "threadUrn=" + quote(thread_urn), accept=ACCEPT_JSON, name="react")
+            else:
+                self.request("DELETE", API + "/voyagerSocialDashReactions/" + quote(
+                    "urn:li:fsd_reaction:(%s,%s,0)" % (self.profile_urn, thread_urn)),
+                    accept=ACCEPT_JSON, name="unreact")
+        except AuthError:
+            raise
+        except ApiError as e:
+            # LinkedIn gives no reason in its answers: kept in the cache folder.
+            self._note_reaction("%s %s on %s: %s" % ("react" if on else "unreact", reaction, thread_urn, e))
+            raise
+        return True
 
     @staticmethod
     def _note_reaction(text):
