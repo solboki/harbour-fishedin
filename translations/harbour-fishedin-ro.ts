@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Nu se poate răspunde la această conversație.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Postare</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Afișează mai mult</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… vezi mai mult</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Niciun rezultat</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Trimis</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Mesaj netrimis: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Trimite</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Numele unei persoane</translation>
     </message>
 </context>
 <context>

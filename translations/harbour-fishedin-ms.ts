@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Perbualan ini tidak boleh dibalas.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Siaran</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Tunjukkan lagi</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… lihat lagi</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Tiada hasil</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Dihantar</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Mesej tidak dihantar: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Hantar</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesej</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Nama seseorang</translation>
     </message>
 </context>
 <context>

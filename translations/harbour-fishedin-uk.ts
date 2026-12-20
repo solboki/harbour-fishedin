@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>У цій розмові неможливо відповісти.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Допис</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Показати більше</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… показати більше</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Немає результатів</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Надіслано</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Повідомлення не надіслано: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Надіслати</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Повідомлення</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Ім’я людини</translation>
     </message>
 </context>
 <context>

@@ -145,6 +145,12 @@ ApplicationWindow {
     signal conversationChanged(var conversation)
 
     // Calls a method of the Python client; onError is optional.
+    // A short word on the screen, whatever the page.
+    function toast(text) {
+        notice.text = text
+        notice.show()
+    }
+
     function request(method, args, onOk, onError) {
         var id = _nextId++
         _callbacks[id] = [onOk, onError]
@@ -265,6 +271,8 @@ ApplicationWindow {
         path: "/"
         function activate() { app.activate() }
     }
+
+    Notice { id: notice; duration: Notice.Short }
 
     Notification {
         id: banner

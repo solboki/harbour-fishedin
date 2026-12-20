@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>无法回复此对话。</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>动态</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>显示更多</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>…展开</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>没有结果</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>已发送</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>消息未发送：%1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>人名</translation>
     </message>
 </context>
 <context>

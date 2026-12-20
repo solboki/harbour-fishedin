@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Posts: a third button sends the post to contacts in a private message,
+  with an optional word. A post received this way opens from the
+  conversation.
+
 ## 0.4.0
 
 - Profiles: the logo of the company or the school beside each position and

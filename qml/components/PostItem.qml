@@ -255,7 +255,7 @@ Column {
         // A tap likes (or removes the reaction); a long press offers the
         // other reactions.
         BackgroundItem {
-            width: parent.width / 2
+            width: parent.width * 0.35
             height: parent.height
             onClicked: root.react(root.reacted === "" ? "LIKE" : "")
             onPressAndHold: root.picking = true
@@ -293,11 +293,11 @@ Column {
             }
         }
         BackgroundItem {
-            width: parent.width / 2
+            width: parent.width * 0.45
             height: parent.height
             onClicked: root.opened()
             Row {
-                anchors { verticalCenter: parent.verticalCenter; right: parent.right }
+                anchors.centerIn: parent
                 spacing: Theme.paddingMedium
                 Icon {
                     width: Theme.iconSizeSmallPlus; height: width
@@ -310,6 +310,18 @@ Column {
                           ? (root.post.comments > 1 ? qsTr("%1 comments") : qsTr("%1 comment")).arg(root.post.comments)
                           : qsTr("Comment")
                 }
+            }
+        }
+        // Sends the publication to contacts, in a private message.
+        BackgroundItem {
+            width: parent.width * 0.2
+            height: parent.height
+            onClicked: pageStack.push(Qt.resolvedUrl("../pages/SendPostPage.qml"), { post: root.post })
+            Icon {
+                anchors { verticalCenter: parent.verticalCenter; right: parent.right }
+                width: Theme.iconSizeSmallPlus; height: width
+                sourceSize.width: width; sourceSize.height: height
+                source: "image://theme/icon-m-send"
             }
         }
     }

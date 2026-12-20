@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Na ta pogovor ni mogoče odgovoriti.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Objava</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Prikaži več</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… prikaži več</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Ni zadetkov</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Poslano</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Sporočilo ni bilo poslano: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Pošlji</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Sporočilo</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Ime osebe</translation>
     </message>
 </context>
 <context>

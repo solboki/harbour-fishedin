@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>इस बातचीत का जवाब देना संभव नहीं है।</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>पोस्ट</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>और दिखाएँ</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… और देखें</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>कोई नतीजा नहीं</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>भेज दिया गया</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>मैसेज नहीं भेजा गया: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>भेजें</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>मैसेज</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>किसी व्यक्ति का नाम</translation>
     </message>
 </context>
 <context>

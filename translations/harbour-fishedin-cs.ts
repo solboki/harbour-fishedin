@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Na tuto konverzaci nelze odpovědět.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Příspěvek</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Zobrazit více</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… zobrazit více</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Žádné výsledky</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Odesláno</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Zpráva nebyla odeslána: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Odeslat</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Zpráva</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Jméno osoby</translation>
     </message>
 </context>
 <context>

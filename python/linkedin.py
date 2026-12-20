@@ -452,6 +452,12 @@ class Client:
                 original = rc["repliedMessageContent"].get("originalMessage") or {}
                 attachments.append({"type": "reply", "url": "",
                                     "name": text_of(original.get("body"))})
+            elif (rc.get("hostUrnData") or {}).get("type") == "FEED_UPDATE":
+                # A publication sent in the message: opened by its urn.
+                shared = re.search(r"urn:li:(?:activity|ugcPost|share):\d+",
+                                   rc["hostUrnData"].get("hostUrn") or "")
+                if shared:
+                    attachments.append({"type": "post", "url": shared.group(0), "name": ""})
             elif rc.get("forwardedMessageContent"):
                 attachments.append({"type": "reply", "url": "", "name": text_of(
                     rc["forwardedMessageContent"].get("forwardedBody"))})
@@ -541,8 +547,14 @@ class Client:
                 return c.get("entityUrn", "")
         return ""
 
-    def send_message(self, text, conversation_urn="", profile_id=""):
-        message = {"body": {"text": text, "attributes": []}, "renderContentUnions": [],
+    def send_message(self, text, conversation_urn="", profile_id="", post_urn=""):
+        """post_urn: a publication to attach, as LinkedIn's "send in a
+        private message" does (urn:li:activity:...)."""
+        render = []
+        if post_urn:
+            render.append({"hostUrnData": {"type": "FEED_UPDATE", "hostUrn":
+                           "urn:li:fsd_update:(%s,MESSAGING_RESHARE,EMPTY,DEFAULT,false)" % post_urn}})
+        message = {"body": {"text": text, "attributes": []}, "renderContentUnions": render,
                    "originToken": str(uuid.uuid4())}
         payload = {"message": message, "mailboxUrn": self.profile_urn,
                    "trackingId": _random_token(16), "dedupeByClientGeneratedToken": False}
@@ -557,6 +569,28 @@ class Client:
         out.update(text=out["text"] or text, mine=True, time=out["time"] or int(time.time() * 1000))
         out["conversationUrn"] = out["conversationUrn"] or sent.get("backendConversationUrn") or conversation_urn
         return out
+
+    def share_post(self, post_urn, post_url, profile_ids, text=""):
+        """Sends a publication to members, each in their own conversation,
+        with an optional message. A publication without an activity number
+        goes as its address in the text."""
+        found = re.search(r"urn:li:activity:\d+", post_urn or "")
+        if not found:
+            text = (text + "\n" + post_url).strip()
+        for profile_id in profile_ids:
+            self.send_message(text, self.conversation_with(profile_id), profile_id,
+                              found.group(0) if found else "")
+        return len(profile_ids)
+
+    def recipients(self, keywords=""):
+        """Whom a publication can be sent to: the connections matching a
+        name, or the most recent ones without a name."""
+        if not keywords.strip():
+            return {"items": self.connections(0, 40)["items"]}
+        found = self.search(keywords.strip(), "CONNECTIONS")["items"]
+        for item in found:
+            item["name"] = item["name"].split(" • ")[0]    # without the degree
+        return {"items": found}
 
     def mark_read(self, conversation_urn, read=True):
         self.post("/voyagerMessagingDashMessengerConversations",
@@ -892,11 +926,11 @@ class Client:
 
     # -- search and profiles ---------------------------------------------
 
-    def search(self, keywords):
+    def search(self, keywords, types="CONNECTIONS,PEOPLE,COWORKERS"):
         """People, by name. (The full search of the web site is no longer
         served by this API; the member typeahead still is.)"""
         data = self.get(GRAPHQL, "includeWebMetadata=true&variables=(keyword:%s,types:List("
-                        "CONNECTIONS,PEOPLE,COWORKERS))&queryId=%s" % (quote(keywords), Q_TYPEAHEAD),
+                        "%s))&queryId=%s" % (quote(keywords), types, Q_TYPEAHEAD),
                         name="search")
         inc = Included(data)
         page = _find_key((data or {}).get("data") or {}, "elements") or []

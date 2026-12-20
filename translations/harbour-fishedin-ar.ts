@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>لا يمكن الرد على هذه المحادثة.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>منشور</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>عرض المزيد</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… عرض المزيد</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>لا توجد نتائج</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>تم الإرسال</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>تعذّر إرسال الرسالة: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>إرسال</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>رسالة</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>اسم شخص</translation>
     </message>
 </context>
 <context>

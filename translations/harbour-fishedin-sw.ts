@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Haiwezekani kujibu mazungumzo haya.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Chapisho</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Onyesha zaidi</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… ona zaidi</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Hakuna matokeo</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Imetumwa</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Ujumbe haukutumwa: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Tuma</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Ujumbe</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Jina la mtu</translation>
     </message>
 </context>
 <context>

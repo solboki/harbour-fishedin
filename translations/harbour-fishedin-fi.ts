@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Tähän keskusteluun ei voi vastata.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Julkaisu</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Näytä lisää</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… näytä lisää</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Ei tuloksia</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Lähetetty</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Viestiä ei lähetetty: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Lähetä</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Viesti</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Henkilön nimi</translation>
     </message>
 </context>
 <context>

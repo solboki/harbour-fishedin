@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Det er ikke mulig å svare på denne samtalen.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Innlegg</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Vis mer</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… se mer</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Ingen resultater</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Sendt</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Meldingen ble ikke sendt: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Send</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Melding</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Navn på en person</translation>
     </message>
 </context>
 <context>

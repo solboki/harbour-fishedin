@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Erre a beszélgetésre nem lehet válaszolni.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Bejegyzés</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Több megjelenítése</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… továbbiak</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Nincs találat</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Elküldve</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Az üzenet nem lett elküldve: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Küldés</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Üzenet</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Személy neve</translation>
     </message>
 </context>
 <context>

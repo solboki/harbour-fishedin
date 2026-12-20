@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Ezin zaio elkarrizketa honi erantzun.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Argitalpena</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Erakutsi gehiago</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… ikusi gehiago</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Emaitzarik ez</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Bidalita</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Mezua ez da bidali: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Bidali</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mezua</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Pertsona baten izena</translation>
     </message>
 </context>
 <context>

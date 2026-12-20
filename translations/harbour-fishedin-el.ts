@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Δεν είναι δυνατή η απάντηση σε αυτή τη συνομιλία.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Δημοσίευση</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Εμφάνιση περισσότερων</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… δείτε περισσότερα</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Κανένα αποτέλεσμα</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Στάλθηκε</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Το μήνυμα δεν στάλθηκε: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Αποστολή</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Μήνυμα</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Όνομα ατόμου</translation>
     </message>
 </context>
 <context>

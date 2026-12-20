@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>এই কথোপকথনে উত্তর দেওয়া সম্ভব নয়।</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>পোস্ট</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>আরও দেখুন</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… আরও দেখুন</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>কোনো ফলাফল নেই</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>পাঠানো হয়েছে</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>মেসেজ পাঠানো যায়নি: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>পাঠান</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>মেসেজ</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>কোনো ব্যক্তির নাম</translation>
     </message>
 </context>
 <context>

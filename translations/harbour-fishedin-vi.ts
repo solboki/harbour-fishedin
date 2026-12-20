@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Không thể trả lời cuộc trò chuyện này.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Bài đăng</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Hiển thị thêm</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… xem thêm</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Không có kết quả</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Đã gửi</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Chưa gửi được tin nhắn: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Gửi</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Tin nhắn</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Tên một người</translation>
     </message>
 </context>
 <context>

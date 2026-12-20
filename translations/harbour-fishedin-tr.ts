@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Bu sohbete yanıt verilemiyor.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Gönderi</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Daha fazla göster</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… devamını gör</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Sonuç yok</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Gönderildi</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Mesaj gönderilemedi: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Gönder</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesaj</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Kişi adı</translation>
     </message>
 </context>
 <context>

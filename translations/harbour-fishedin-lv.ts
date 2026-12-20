@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Uz šo sarunu nevar atbildēt.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Ieraksts</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Rādīt vairāk</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… rādīt vairāk</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Nav rezultātu</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Nosūtīts</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Ziņa nav nosūtīta: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Sūtīt</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Ziņa</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Personas vārds</translation>
     </message>
 </context>
 <context>

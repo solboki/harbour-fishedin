@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>پاسخ دادن به این گفتگو ممکن نیست.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>پست</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>نمایش بیشتر</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… بیشتر</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>نتیجه‌ای نیست</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>ارسال شد</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>پیام ارسال نشد: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>ارسال</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>پیام</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>نام شخص</translation>
     </message>
 </context>
 <context>

@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>この会話には返信できません。</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>投稿</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>もっと見る</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>…さらに表示</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>結果はありません</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>送信しました</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>メッセージを送信できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>人の名前</translation>
     </message>
 </context>
 <context>

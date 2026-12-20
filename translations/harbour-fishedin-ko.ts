@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>이 대화에는 답장할 수 없습니다.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>게시물</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>더 보기</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… 더 보기</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>결과 없음</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>보냈습니다</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>메시지를 보내지 못했습니다: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>보내기</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>사람 이름</translation>
     </message>
 </context>
 <context>

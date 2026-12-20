@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>ไม่สามารถตอบกลับการสนทนานี้ได้</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>โพสต์</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>แสดงเพิ่มเติม</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… ดูเพิ่มเติม</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>ไม่พบผลลัพธ์</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>ส่งแล้ว</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>ส่งข้อความไม่สำเร็จ: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>ส่ง</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>ข้อความ</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>ชื่อบุคคล</translation>
     </message>
 </context>
 <context>

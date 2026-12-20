@@ -43,6 +43,10 @@
         <source>It is not possible to reply to this conversation.</source>
         <translation>Sellele vestlusele ei saa vastata.</translation>
     </message>
+    <message>
+        <source>Post</source>
+        <translation>Postitus</translation>
+    </message>
 </context>
 <context>
     <name>ConversationsView</name>
@@ -413,6 +417,10 @@
         <source>Show more</source>
         <translation>Kuva rohkem</translation>
     </message>
+    <message>
+        <source>… see more</source>
+        <translation>… näita rohkem</translation>
+    </message>
 </context>
 <context>
     <name>ProfileViewsView</name>
@@ -458,6 +466,29 @@
     <message>
         <source>No result</source>
         <translation>Tulemusi pole</translation>
+    </message>
+</context>
+<context>
+    <name>SendPostPage</name>
+    <message>
+        <source>Sent</source>
+        <translation>Saadetud</translation>
+    </message>
+    <message>
+        <source>Message not sent: %1</source>
+        <translation>Sõnumit ei saadetud: %1</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Saada</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Sõnum</translation>
+    </message>
+    <message>
+        <source>Name of a person</source>
+        <translation>Inimese nimi</translation>
     </message>
 </context>
 <context>

@@ -181,11 +181,18 @@ Page {
                                 wrapMode: Text.Wrap
                                 font.pixelSize: Theme.fontSizeExtraSmall
                                 font.italic: modelData.type === "reply"
-                                color: Theme.secondaryColor
-                                text: modelData.type === "reply" ? "« " + modelData.name + " »"
+                                color: modelData.type === "post" ? Theme.highlightColor : Theme.secondaryColor
+                                text: modelData.type === "post" ? "▸ " + qsTr("Post")
+                                    : modelData.type === "reply" ? "« " + modelData.name + " »"
                                     : modelData.type === "file" ? "📎 " + modelData.name
                                     : modelData.type === "audio" ? "🎤 " + qsTr("Voice message")
                                     : modelData.type === "video" ? "▶ " + qsTr("Video") : modelData.name
+                                // A publication sent in the message.
+                                MouseArea {
+                                    anchors.fill: parent
+                                    enabled: modelData.type === "post"
+                                    onClicked: pageStack.push(Qt.resolvedUrl("PostPage.qml"), { urn: modelData.url })
+                                }
                             }
                         }
                     }
