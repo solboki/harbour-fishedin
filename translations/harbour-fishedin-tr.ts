@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Yenile</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Profilim</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Yorum yap</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Gönderi siliniyor</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Gönderi silindi</translation>
     </message>
 </context>
 <context>

@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Actualitza</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>El meu perfil</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Comenta</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>S'està suprimint la publicació</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Publicació suprimida</translation>
     </message>
 </context>
 <context>

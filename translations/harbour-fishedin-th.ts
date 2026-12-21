@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>รีเฟรช</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>โปรไฟล์ของฉัน</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>แสดงความคิดเห็น</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>กำลังลบโพสต์</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>ลบโพสต์แล้ว</translation>
     </message>
 </context>
 <context>

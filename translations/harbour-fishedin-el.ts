@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Ανανέωση</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Το προφίλ μου</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Σχολιασμός</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Διαγραφή της δημοσίευσης</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Η δημοσίευση διαγράφηκε</translation>
     </message>
 </context>
 <context>

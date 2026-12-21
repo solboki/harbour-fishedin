@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Segarkan</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Profil saya</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Komentari</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Menghapus postingan</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Postingan dihapus</translation>
     </message>
 </context>
 <context>

@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Atnaujinti</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Mano profilis</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Komentuoti</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Įrašas trinamas</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Įrašas ištrintas</translation>
     </message>
 </context>
 <context>

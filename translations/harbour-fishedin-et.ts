@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Värskenda</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Minu profiil</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Kommenteeri</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Postituse kustutamine</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Postitus kustutatud</translation>
     </message>
 </context>
 <context>

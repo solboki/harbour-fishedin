@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Reîmprospătează</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Profilul meu</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Comentează</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Se șterge postarea</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Postare ștearsă</translation>
     </message>
 </context>
 <context>

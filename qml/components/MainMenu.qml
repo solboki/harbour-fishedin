@@ -10,6 +10,11 @@ PullDownMenu {
     signal refresh()
 
     MenuItem { text: qsTr("Settings"); onClicked: pageStack.push(Qt.resolvedUrl("../pages/SettingsPage.qml")) }
+    MenuItem {
+        text: qsTr("My profile")
+        visible: !!app.me
+        onClicked: pageStack.push(Qt.resolvedUrl("../pages/ProfilePage.qml"), { identity: app.me.id })
+    }
     MenuItem { text: qsTr("Profile views"); onClicked: app.openSection("views") }
     MenuItem { text: qsTr("Search"); onClicked: app.openSection("search") }
     MenuItem { text: qsTr("Jobs"); onClicked: app.openSection("jobs") }

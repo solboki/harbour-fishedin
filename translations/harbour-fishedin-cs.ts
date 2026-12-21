@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Obnovit</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Můj profil</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Okomentovat</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Mazání příspěvku</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Příspěvek smazán</translation>
     </message>
 </context>
 <context>

@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Freskatu</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Nire profila</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Iruzkindu</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Argitalpena ezabatzen</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Argitalpena ezabatu da</translation>
     </message>
 </context>
 <context>

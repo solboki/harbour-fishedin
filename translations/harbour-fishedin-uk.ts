@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Оновити</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Мій профіль</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Коментувати</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Видалення публікації</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Публікацію видалено</translation>
     </message>
 </context>
 <context>

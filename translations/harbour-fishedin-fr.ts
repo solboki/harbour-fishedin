@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Mon profil</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Commenter</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Suppression du post</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Post supprimé</translation>
     </message>
 </context>
 <context>

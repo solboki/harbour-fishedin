@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Vernieuwen</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Mijn profiel</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Reageren</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Bijdrage wordt verwijderd</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Bijdrage verwijderd</translation>
     </message>
 </context>
 <context>

@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>새로 고침</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>내 프로필</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>댓글 달기</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>게시물 삭제 중</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>게시물 삭제됨</translation>
     </message>
 </context>
 <context>

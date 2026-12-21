@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "My profile" in the menu of every page: your profile and your posts. Your
+  own posts can be deleted there, and wherever else they show.
 - Notifications: a message LinkedIn sends several times is announced once.
 - Posts: a button reposts the post, as it is or with your thoughts, and
   removes your repost of it.

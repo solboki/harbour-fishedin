@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>রিফ্রেশ করুন</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>আমার প্রোফাইল</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>কমেন্ট করুন</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>পোস্ট মুছে ফেলা হচ্ছে</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>পোস্ট মুছে ফেলা হয়েছে</translation>
     </message>
 </context>
 <context>

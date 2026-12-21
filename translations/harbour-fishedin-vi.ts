@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Làm mới</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Hồ sơ của tôi</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Bình luận</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Đang xóa bài đăng</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Đã xóa bài đăng</translation>
     </message>
 </context>
 <context>

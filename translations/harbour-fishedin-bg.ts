@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Опресняване</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Моят профил</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Коментиране</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Изтриване на публикацията</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Публикацията е изтрита</translation>
     </message>
 </context>
 <context>

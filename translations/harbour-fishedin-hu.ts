@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Frissítés</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Profilom</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Hozzászólás</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Bejegyzés törlése</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Bejegyzés törölve</translation>
     </message>
 </context>
 <context>

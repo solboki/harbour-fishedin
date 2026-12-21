@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>רענון</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>הפרופיל שלי</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>תגובה</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>מוחק את הפוסט</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>הפוסט נמחק</translation>
     </message>
 </context>
 <context>

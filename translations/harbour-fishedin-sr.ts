@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Освежи</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Мој профил</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Коментариши</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Брисање објаве</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Објава је избрисана</translation>
     </message>
 </context>
 <context>

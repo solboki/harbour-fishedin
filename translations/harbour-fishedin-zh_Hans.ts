@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>刷新</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>我的个人主页</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>评论</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>正在删除动态</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>动态已删除</translation>
     </message>
 </context>
 <context>

@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Onyesha upya</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Wasifu wangu</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Toa maoni</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Inafuta chapisho</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Chapisho limefutwa</translation>
     </message>
 </context>
 <context>

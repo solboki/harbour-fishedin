@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>Min profil</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>Kommentera</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>Raderar inlägget</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>Inlägg raderat</translation>
     </message>
 </context>
 <context>

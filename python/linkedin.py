@@ -1001,6 +1001,13 @@ class Client:
             raise ApiError(400, "%s is not offered" % name.rsplit(".", 1)[-1])
         return json.JSONDecoder().raw_decode(menu, at + len('"payload":'))[0]
 
+    def delete_post(self, post):
+        """Deletes a publication of the user (urn, threadUrn, shareUrn and
+        trackingId of the post, as the lists give them)."""
+        name = "com.linkedin.sdui.update.deletePost"
+        self._server_request(name, self._menu_request(self._menu(post), name))
+        return True
+
     def unrepost(self, thread_urn):
         """Removes the user's instant repost of a publication."""
         post = self.my_repost(thread_urn)

@@ -259,6 +259,10 @@
         <source>Refresh</source>
         <translation>更新</translation>
     </message>
+    <message>
+        <source>My profile</source>
+        <translation>マイプロフィール</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -338,6 +342,14 @@
     <message>
         <source>Comment</source>
         <translation>コメント</translation>
+    </message>
+    <message>
+        <source>Deleting the post</source>
+        <translation>投稿を削除しています</translation>
+    </message>
+    <message>
+        <source>Post deleted</source>
+        <translation>投稿を削除しました</translation>
     </message>
 </context>
 <context>

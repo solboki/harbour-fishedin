@@ -41,6 +41,24 @@ Column {
     }
     signal opened()
 
+    // A publication of the user themself (not their repost of another's):
+    // it can be deleted.
+    readonly property bool mine: !!app.me && !!app.me.publicId && !post.header
+            && (post.actorUrl || "").indexOf("/in/" + app.me.publicId) >= 0
+    property bool deleted
+    opacity: deleted ? Theme.opacityLow : 1.0
+    enabled: !deleted
+
+    function remove() {
+        var p = { urn: post.urn, threadUrn: post.threadUrn, shareUrn: post.shareUrn, trackingId: post.trackingId }
+        Remorse.popupAction(pageStack.currentPage, qsTr("Deleting the post"), function() {
+            app.request("delete_post", [p], function() {
+                root.deleted = true
+                app.toast(qsTr("Post deleted"))
+            }, function(e) { app.toast(e.message + (e.detail ? " (" + e.detail + ")" : "")) })
+        })
+    }
+
     // The text is shortened here rather than with maximumLineCount and
     // elide: on some long texts that combination freezes the text layout
     // of Qt 5.6.
@@ -79,7 +97,8 @@ Column {
             id: who
             anchors {
                 left: avatar.right; leftMargin: Theme.paddingMedium
-                right: parent.right; rightMargin: Theme.horizontalPageMargin
+                right: bin.visible ? bin.left : parent.right
+                rightMargin: bin.visible ? Theme.paddingSmall : Theme.horizontalPageMargin
             }
             Label {
                 width: parent.width
@@ -103,6 +122,13 @@ Column {
                 visible: text !== ""
                 text: root.post.when
             }
+        }
+        IconButton {
+            id: bin
+            visible: root.mine
+            anchors { right: parent.right; rightMargin: Theme.paddingMedium; verticalCenter: parent.verticalCenter }
+            icon.source: "image://theme/icon-m-delete"
+            onClicked: root.remove()
         }
     }
 
