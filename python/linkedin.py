@@ -229,7 +229,13 @@ class Included:
             return ""
         if obj.get("rootUrl") and obj.get("artifacts"):
             return artifact_url(obj, want)
-        for key, value in obj.items():
+        # A member comes with two pictures, the cover first: the portrait
+        # is the one wanted. And the picture as displayed, which is public,
+        # rather than the original, which only its owner is served.
+        def late(pair):
+            name = pair[0].lstrip("*").lower()
+            return name.startswith("background") or name.startswith("original")
+        for key, value in sorted(obj.items(), key=late):
             if key.startswith("*") and isinstance(value, str):
                 value = self.by_urn.get(value)
             if isinstance(value, (dict, list)):
@@ -947,6 +953,15 @@ class Client:
             "threadUrn": self._activity_thread(post_urn, thread_urn)})
         return True
 
+    def create_post(self, text):
+        """Publishes a text, public like LinkedIn's own default."""
+        self.post("/contentcreation/normShares", {
+            "visibleToConnectionsOnly": False, "externalAudienceProviders": [],
+            "commentaryV2": {"text": text, "attributes": []},
+            "origin": "FEED", "allowedCommentersScope": "ALL", "postState": "PUBLISHED"},
+            accept=ACCEPT_JSON, name="create_post")
+        return True
+
     def repost_with(self, share_urn, post_urn, text):
         """Reposts a publication with the user's words above it: a new
         publication of theirs, public like LinkedIn's own default."""
@@ -1155,6 +1170,9 @@ class Client:
             "summary": p.get("summary") or "",
             "location": geo.get("defaultLocalizedName") or "",
             "picture": inc.find_image(p.get("profilePicture"), 400),
+            "cover": next((url for url in (
+                inc.find_image((q.get("backgroundPicture") or {}).get("displayImageReference"), 800)
+                for q in [p] + mine) if url), ""),
             "url": BASE + "/in/" + (p.get("publicIdentifier") or identity) + "/",
             "experience": [{
                 "title": i.get("title") or "",

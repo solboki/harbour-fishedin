@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="he" sourcelanguage="en_GB">
 <context>
+    <name>ComposePage</name>
+    <message>
+        <source>Published</source>
+        <translation>פורסם</translation>
+    </message>
+    <message>
+        <source>Publish</source>
+        <translation>פרסום</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>פוסט חדש</translation>
+    </message>
+    <message>
+        <source>What do you want to talk about?</source>
+        <translation>על מה ברצונך לדבר?</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Message not sent: %1</source>
@@ -262,6 +281,10 @@
     <message>
         <source>My profile</source>
         <translation>הפרופיל שלי</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>פוסט חדש</translation>
     </message>
 </context>
 <context>

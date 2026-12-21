@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu" sourcelanguage="en_GB">
 <context>
+    <name>ComposePage</name>
+    <message>
+        <source>Published</source>
+        <translation>Közzétéve</translation>
+    </message>
+    <message>
+        <source>Publish</source>
+        <translation>Közzététel</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>Új bejegyzés</translation>
+    </message>
+    <message>
+        <source>What do you want to talk about?</source>
+        <translation>Miről szeretne beszélni?</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Message not sent: %1</source>
@@ -262,6 +281,10 @@
     <message>
         <source>My profile</source>
         <translation>Profilom</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>Új bejegyzés</translation>
     </message>
 </context>
 <context>

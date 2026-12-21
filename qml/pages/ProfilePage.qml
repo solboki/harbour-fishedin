@@ -12,6 +12,7 @@ Page {
     property string headline
     property string location
     property string picture
+    property string cover          // the wide picture behind the portrait
     property string address
     property string summary
     property var experience: []
@@ -61,6 +62,7 @@ Page {
             if (p.headline) headline = p.headline
             if (p.location) location = p.location
             if (p.picture) picture = p.picture
+            cover = p.cover || ""
             if (p.profileId) profileId = p.profileId
             if (p.url) address = p.url
             summary = p.summary || ""
@@ -98,10 +100,26 @@ Page {
             spacing: Theme.paddingMedium
 
             PageHeader { title: qsTr("Profile") }
-            Avatar {
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: Theme.itemSizeHuge
-                source: page.picture
+            // The cover, when the member has one, with the portrait astride
+            // its lower edge, as on LinkedIn.
+            Item {
+                width: parent.width
+                height: (wide.visible ? wide.height - portrait.height / 2 : 0) + portrait.height
+                Image {
+                    id: wide
+                    visible: page.cover !== "" && status === Image.Ready
+                    width: parent.width
+                    height: Math.round(width / 4)
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    source: page.cover
+                }
+                Avatar {
+                    id: portrait
+                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
+                    width: Theme.itemSizeHuge
+                    source: page.picture
+                }
             }
             Label {
                 x: Theme.horizontalPageMargin

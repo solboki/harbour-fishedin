@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- "New post" in the menu of every page: writes a text post.
+- Profiles show the cover picture. Fixed: the cover showed in place of the
+  portrait next to some posts, and your own portrait was missing from your
+  profile.
 - "My profile" in the menu of every page: your profile and your posts. Your
   own posts can be deleted there, and wherever else they show.
 - Notifications: a message LinkedIn sends several times is announced once.

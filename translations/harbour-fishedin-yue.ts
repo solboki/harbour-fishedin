@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="yue" sourcelanguage="en_GB">
 <context>
+    <name>ComposePage</name>
+    <message>
+        <source>Published</source>
+        <translation>發佈咗</translation>
+    </message>
+    <message>
+        <source>Publish</source>
+        <translation>發佈</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>新帖文</translation>
+    </message>
+    <message>
+        <source>What do you want to talk about?</source>
+        <translation>你想傾啲乜嘢？</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Message not sent: %1</source>
@@ -262,6 +281,10 @@
     <message>
         <source>My profile</source>
         <translation>我嘅個人檔案</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>新帖文</translation>
     </message>
 </context>
 <context>

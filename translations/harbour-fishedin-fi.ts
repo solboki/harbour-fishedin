@@ -2,6 +2,25 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi" sourcelanguage="en_GB">
 <context>
+    <name>ComposePage</name>
+    <message>
+        <source>Published</source>
+        <translation>Julkaistu</translation>
+    </message>
+    <message>
+        <source>Publish</source>
+        <translation>Julkaise</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>Uusi julkaisu</translation>
+    </message>
+    <message>
+        <source>What do you want to talk about?</source>
+        <translation>Mistä haluat puhua?</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Message not sent: %1</source>
@@ -262,6 +281,10 @@
     <message>
         <source>My profile</source>
         <translation>Oma profiili</translation>
+    </message>
+    <message>
+        <source>New post</source>
+        <translation>Uusi julkaisu</translation>
     </message>
 </context>
 <context>

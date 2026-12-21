@@ -22,6 +22,11 @@ PullDownMenu {
     MenuItem { text: qsTr("Notifications"); onClicked: app.openSection("notifications") }
     MenuItem { text: qsTr("Messaging"); onClicked: app.openSection("messages") }
     MenuItem { text: qsTr("Network"); onClicked: app.openSection("network") }
+    MenuItem {
+        text: qsTr("New post")
+        visible: !!app.me
+        onClicked: pageStack.push(Qt.resolvedUrl("../pages/ComposePage.qml"))
+    }
     MenuItem { text: qsTr("Home"); onClicked: app.openSection("feed") }
     MenuItem { text: qsTr("Refresh"); visible: menu.canRefresh; onClicked: menu.refresh() }
 }
