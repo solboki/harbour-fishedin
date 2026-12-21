@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - "New post" in the menu of every page: writes a text post.
 - Profiles show the cover picture. Fixed: the cover showed in place of the
