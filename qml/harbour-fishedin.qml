@@ -353,7 +353,8 @@ ApplicationWindow {
                     app.messageReceived(data)
                     var visible = Qt.application.state === Qt.ApplicationActive
                             && app.openConversation === data.conversationUrn
-                    if (!data.mine && !visible) {
+                    // A message LinkedIn sends again is announced once.
+                    if (!data.mine && !visible && !data.repeat) {
                         app.unreadMessages += 1
                         banner.summary = data.senderName
                         banner.body = data.text || qsTr("Attachment")

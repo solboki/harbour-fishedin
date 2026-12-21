@@ -407,6 +407,7 @@ fn listen(session: &Session, bus: &Connection, seen: &mut VecDeque<String>) -> E
     };
 
     let mut reader = BufReader::new(response.into_reader());
+    let mut recent: VecDeque<(String, Instant)> = VecDeque::new();
     let mut line = Vec::new();
     let ended = loop {
         line.clear();
@@ -430,9 +431,21 @@ fn listen(session: &Session, bus: &Connection, seen: &mut VecDeque<String>) -> E
             continue;
         }
         if let Some((id, sender, text)) = incoming_message(&event, session) {
-            // The same message can arrive on two topics.
-            if seen.contains(&id) {
+            // The same message can arrive on two topics, and again as
+            // long as it is unread: it is announced once. By its id, and
+            // by sender and text for five minutes in case the id of a
+            // repeat differs.
+            let words = format!("{}\n{}", sender, text);
+            let repeat = seen.contains(&id)
+                || recent
+                    .iter()
+                    .any(|(w, at)| *w == words && at.elapsed() < Duration::from_secs(300));
+            if repeat {
                 continue;
+            }
+            recent.push_back((words, Instant::now()));
+            if recent.len() > 50 {
+                recent.pop_front();
             }
             seen.push_back(id);
             if seen.len() > 100 {

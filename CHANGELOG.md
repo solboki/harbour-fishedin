@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Notifications: a message LinkedIn sends several times is announced once.
 - Posts: a button reposts the post as it is, after a few seconds left to
   cancel.
 - FishedIn is in the sharing menu of Sailfish OS: a link, a picture or a

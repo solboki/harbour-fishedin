@@ -248,6 +248,7 @@ class Client:
         self.me = me or {}
         self.debug = bool(os.environ.get("FISHEDIN_DEBUG"))
         self.realtime_session = str(uuid.uuid4())
+        self._arrived = {}   # messages the event stream already brought
         self.page_instance = "urn:li:page:d_flagship3_feed;" + _random_token(22) + "=="
         self.track = json.dumps({
             "clientVersion": SERVICE_VERSION, "mpVersion": SERVICE_VERSION,
@@ -748,7 +749,21 @@ class Client:
         data = (decorated.get("payload") or {}).get("data") or {}
         if data.get("doDecorateMessageMessengerRealtimeDecoration"):
             result = data["doDecorateMessageMessengerRealtimeDecoration"].get("result")
-            on_event("message", self._message(result))
+            message = self._message(result)
+            # LinkedIn sends a message again as long as it is unread, and
+            # on two topics: only its first arrival is news. Kept by urn,
+            # and by sender and text for a few minutes in case the urn of
+            # a repeat differs.
+            now = time.monotonic()
+            words = (message["senderName"], message["text"])
+            known = self._arrived.get(message["urn"]) or self._arrived.get(words)
+            message["repeat"] = bool(known and (known[0] == "urn" or now - known[1] < 300))
+            if not message["repeat"]:
+                if len(self._arrived) > 400:
+                    self._arrived.clear()
+                self._arrived[message["urn"]] = ("urn", now)
+                self._arrived[words] = ("words", now)
+            on_event("message", message)
         elif data.get("doDecorateConversationMessengerRealtimeDecoration"):
             result = data["doDecorateConversationMessengerRealtimeDecoration"].get("result")
             on_event("conversation", self._conversation(result))
