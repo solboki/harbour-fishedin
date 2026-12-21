@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>تبصرہ کریں</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>دوبارہ پوسٹ ہو رہی ہے</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>دوبارہ پوسٹ ہو گئی</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn آپ کے پروفائل کا کوئی وزیٹر نہیں دکھاتا</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>دوبارہ پوسٹ ہو گئی</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>دوبارہ پوسٹ کریں</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>آپ کی رائے (اختیاری)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>آپ یہ پوسٹ پہلے ہی دوبارہ پوسٹ کر چکے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>میری دوبارہ پوسٹ ہٹائیں</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>دوبارہ پوسٹ ہٹا دی گئی</translation>
     </message>
 </context>
 <context>

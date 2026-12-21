@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Bình luận</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Đang đăng lại</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Đã đăng lại</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn không hiển thị người nào đã xem hồ sơ của bạn</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Đã đăng lại</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Đăng lại</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Ý kiến của bạn (không bắt buộc)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Bạn đã đăng lại bài đăng này rồi.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Gỡ bài đăng lại của tôi</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Đã gỡ bài đăng lại</translation>
     </message>
 </context>
 <context>

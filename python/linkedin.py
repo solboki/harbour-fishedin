@@ -803,6 +803,9 @@ class Client:
             "reacted": counts.get("reacted") or ("LIKE" if counts.get("liked") else ""),
             "url": BASE + "/feed/update/" + urn + "/" if urn else "",
             "reshared": None,
+            # What LinkedIn's menu of the publication asks for.
+            "shareUrn": meta.get("shareUrn") or "",
+            "trackingId": (meta.get("trackingData") or {}).get("trackingId") or "",
         }
         post["sponsored"] = "sponsored" in urn.lower() or post["when"].lower() in (
             "promoted", "sponsorisé", "post sponsorisé")
@@ -942,6 +945,69 @@ class Client:
         LinkedIn's "repost instantly"."""
         self._server_request("com.linkedin.sdui.feed.requests.createInstantRepost", {
             "threadUrn": self._activity_thread(post_urn, thread_urn)})
+        return True
+
+    def repost_with(self, share_urn, post_urn, text):
+        """Reposts a publication with the user's words above it: a new
+        publication of theirs, public like LinkedIn's own default."""
+        if not share_urn:
+            # The feed does not always name the share behind an activity.
+            share_urn = (self.update(post_urn) or {}).get("shareUrn") or ""
+        if not share_urn:
+            raise ApiError(400, "no share behind %s" % post_urn)
+        self.post("/contentcreation/normShares", {
+            "visibleToConnectionsOnly": False, "externalAudienceProviders": [],
+            "commentaryV2": {"text": text, "attributes": []},
+            "origin": "FEED", "allowedCommentersScope": "ALL",
+            "postState": "PUBLISHED", "parentUrn": share_urn},
+            accept=ACCEPT_JSON, name="repost_with")
+        return True
+
+    def my_repost(self, thread_urn):
+        """The user's own instant repost of a publication, looked for in
+        their recent activity: the entry of the activity, or None."""
+        me = self.profile_urn.split(":")[-1]
+        for post in self.profile_activity(me, 0, 20)["items"]:
+            if post["threadUrn"] == thread_urn and post["urn"] != thread_urn and post["header"]:
+                return post
+        return None
+
+    def _menu(self, post, repost=False):
+        """LinkedIn's menu of a publication of the user: it holds the
+        requests that delete it, with their arguments."""
+        return self._server_request("feedUpdateControlMenuRequest", {
+            "updateKey": {
+                "feedType": 3,
+                "items": [dict(self._update_key(post["urn"]), trackingId=post["trackingId"])],
+                "aggregationType": 0, "aggregationReasonTypes": [], "isVideoCarousel": False},
+            "requestId": "no-request-id", "collapseBehaviorType": "UpdateDetail",
+            "isSponsored": False, "isRepost": repost, "isUpdateInCarousel": False,
+            "moduleKey": "FeedItem", "contentReplaceableRef": "feedControlMenu",
+            "viewerProfileId": self.profile_urn.split(":")[-1],
+            "threadUrn": self._activity_thread(post["threadUrn"], post["urn"]),
+            "rootUrn": post["shareUrn"]}).decode("utf-8", "replace")
+
+    @staticmethod
+    def _update_key(urn):
+        return {"feedUpdateUrn": {"updateUrnActivityUrn": {"activityUrn": {
+            "activityId": re.search(r"urn:li:activity:(\d+)", urn).group(1)}}}}
+
+    @staticmethod
+    def _menu_request(menu, name):
+        """The arguments the menu gives to one of its requests."""
+        at = menu.find('"requestId":"%s"' % name)
+        at = menu.find('"payload":', at) if at >= 0 else -1
+        if at < 0:
+            raise ApiError(400, "%s is not offered" % name.rsplit(".", 1)[-1])
+        return json.JSONDecoder().raw_decode(menu, at + len('"payload":'))[0]
+
+    def unrepost(self, thread_urn):
+        """Removes the user's instant repost of a publication."""
+        post = self.my_repost(thread_urn)
+        if not post:
+            raise ApiError(404, "repost not found")
+        name = "com.linkedin.sdui.update.deleteInstantPost"
+        self._server_request(name, self._menu_request(self._menu(post, True), name))
         return True
 
     @staticmethod

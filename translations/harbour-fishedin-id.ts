@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Komentari</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Memposting ulang</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Diposting ulang</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn tidak menampilkan pengunjung profil Anda</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Diposting ulang</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Posting ulang</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Pendapat Anda (opsional)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Anda sudah memposting ulang postingan ini.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Hapus posting ulang saya</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Posting ulang dihapus</translation>
     </message>
 </context>
 <context>

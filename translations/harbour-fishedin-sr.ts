@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Коментариши</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Поновно објављивање</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Поново објављено</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn не приказује ниједног посетиоца вашег профила</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Поново објављено</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Поново објави</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Ваше мишљење (необавезно)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Већ сте поново објавили ову објаву.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Уклони моју поновну објаву</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Поновна објава је уклоњена</translation>
     </message>
 </context>
 <context>

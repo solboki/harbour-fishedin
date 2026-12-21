@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Komentēt</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Publicē atkārtoti</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Publicēts atkārtoti</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nerāda nevienu jūsu profila apmeklētāju</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Publicēts atkārtoti</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Pārpublicēt</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Jūsu domas (neobligāti)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Jūs jau esat pārpublicējis šo ierakstu.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Noņemt manu pārpublicējumu</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Pārpublicējums noņemts</translation>
     </message>
 </context>
 <context>

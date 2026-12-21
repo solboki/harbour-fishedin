@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>แสดงความคิดเห็น</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>กำลังโพสต์ซ้ำ</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>โพสต์ซ้ำแล้ว</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ไม่แสดงผู้เข้าชมโปรไฟล์ของคุณ</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>โพสต์ซ้ำแล้ว</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>รีโพสต์</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>ความคิดเห็นของคุณ (ไม่บังคับ)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>คุณได้รีโพสต์โพสต์นี้แล้ว</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>ลบรีโพสต์ของฉัน</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>ลบรีโพสต์แล้ว</translation>
     </message>
 </context>
 <context>

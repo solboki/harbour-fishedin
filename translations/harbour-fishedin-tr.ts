@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Yorum yap</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Yeniden yayınlanıyor</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Yeniden yayınlandı</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn profilinizi ziyaret eden kimseyi göstermiyor</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Yeniden yayınlandı</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Yeniden yayınla</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Düşünceleriniz (isteğe bağlı)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Bu gönderiyi zaten yeniden yayınladınız.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Yeniden yayınlamamı kaldır</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Yeniden yayınlama kaldırıldı</translation>
     </message>
 </context>
 <context>

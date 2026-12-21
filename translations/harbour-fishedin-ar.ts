@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>تعليق</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>جارٍ إعادة النشر</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>تمت إعادة النشر</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>لا يعرض LinkedIn أي زائر لملفك الشخصي</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>تمت إعادة النشر</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>إعادة النشر</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>رأيك (اختياري)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>لقد أعدت نشر هذا المنشور من قبل.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>إزالة إعادة النشر</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>تمت إزالة إعادة النشر</translation>
     </message>
 </context>
 <context>

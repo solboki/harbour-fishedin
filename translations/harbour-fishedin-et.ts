@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Kommenteeri</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Uuesti postitamine</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Uuesti postitatud</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ei näita ühtegi sinu profiili külastajat</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Uuesti postitatud</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Postita uuesti</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Teie mõtted (valikuline)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Olete seda postitust juba uuesti postitanud.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Eemalda minu taaspostitus</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Taaspostitus eemaldatud</translation>
     </message>
 </context>
 <context>

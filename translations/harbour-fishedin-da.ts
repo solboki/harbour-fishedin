@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Kommenter</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Deler igen</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Delt igen</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn viser ingen besøgende på din profil</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Delt igen</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Genopslå</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Dine tanker (valgfrit)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Du har allerede genopslået dette opslag.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Fjern mit genopslag</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Genopslag fjernet</translation>
     </message>
 </context>
 <context>

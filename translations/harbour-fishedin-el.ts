@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Σχολιασμός</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Αναδημοσίευση</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Αναδημοσιεύτηκε</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>Το LinkedIn δεν εμφανίζει κανέναν επισκέπτη του προφίλ σας</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Αναδημοσιεύτηκε</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Αναδημοσίευση</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Οι σκέψεις σας (προαιρετικό)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Έχετε ήδη αναδημοσιεύσει αυτή τη δημοσίευση.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Κατάργηση της αναδημοσίευσής μου</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Η αναδημοσίευση καταργήθηκε</translation>
     </message>
 </context>
 <context>

@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Comenta</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Republicació</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Republicat</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn no mostra cap visitant del teu perfil</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Republicat</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Republica</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>La vostra opinió (opcional)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Ja heu republicat aquesta publicació.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Suprimeix la meva republicació</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Republicació suprimida</translation>
     </message>
 </context>
 <context>

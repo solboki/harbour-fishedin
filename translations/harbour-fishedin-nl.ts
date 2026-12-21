@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Reageren</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Opnieuw plaatsen</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Opnieuw geplaatst</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn toont geen bezoekers van je profiel</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Opnieuw geplaatst</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Reposten</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Uw mening (optioneel)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>U hebt deze bijdrage al gerepost.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Mijn repost verwijderen</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Repost verwijderd</translation>
     </message>
 </context>
 <context>

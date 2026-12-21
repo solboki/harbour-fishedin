@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Kommentieren</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Wird erneut gepostet</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Erneut gepostet</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn zeigt keine Besucher Ihres Profils an</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Erneut gepostet</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Reposten</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Ihre Gedanken (optional)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Sie haben diesen Beitrag bereits repostet.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Meinen Repost entfernen</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Repost entfernt</translation>
     </message>
 </context>
 <context>

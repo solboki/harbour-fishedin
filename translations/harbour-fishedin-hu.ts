@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Hozzászólás</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Újraközzététel</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Újraközzétéve</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>A LinkedIn nem mutat látogatót a profiljánál</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Újraközzétéve</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Újramegosztás</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Az Ön gondolatai (nem kötelező)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Ezt a bejegyzést már újramegosztotta.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Újramegosztásom eltávolítása</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Újramegosztás eltávolítva</translation>
     </message>
 </context>
 <context>

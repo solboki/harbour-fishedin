@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Commenta</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Diffusione del post</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Post diffuso</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn non mostra alcun visitatore del tuo profilo</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Post diffuso</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Diffondi post</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Le tue riflessioni (facoltativo)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Hai già diffuso questo post.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Rimuovi la mia diffusione</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Diffusione rimossa</translation>
     </message>
 </context>
 <context>

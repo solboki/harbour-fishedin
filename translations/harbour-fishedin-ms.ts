@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Komen</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Menyiarkan semula</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Disiarkan semula</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn tidak menunjukkan sebarang pelawat profil anda</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Disiarkan semula</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Siar semula</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Pendapat anda (pilihan)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Anda telah menyiarkan semula siaran ini.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Alih keluar siaran semula saya</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Siaran semula dialih keluar</translation>
     </message>
 </context>
 <context>

@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Коментувати</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Поширення допису</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Допис поширено</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn не показує відвідувачів вашого профілю</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Допис поширено</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Зробити репост</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Ваша думка (необов’язково)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Ви вже зробили репост цього допису.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Видалити мій репост</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Репост видалено</translation>
     </message>
 </context>
 <context>

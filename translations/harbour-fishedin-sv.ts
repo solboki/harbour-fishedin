@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Kommentera</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Delar på nytt</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Delat på nytt</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn visar inga besökare på din profil</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Delat på nytt</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Dela vidare</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Dina tankar (valfritt)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Du har redan delat det här inlägget vidare.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Ta bort min vidaredelning</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Vidaredelning borttagen</translation>
     </message>
 </context>
 <context>

@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Comentează</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Se redistribuie</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Redistribuit</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nu arată niciun vizitator al profilului tău</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Redistribuit</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Redistribuiți</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Părerea dvs. (opțional)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Ați redistribuit deja această postare.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Eliminați redistribuirea mea</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Redistribuire eliminată</translation>
     </message>
 </context>
 <context>

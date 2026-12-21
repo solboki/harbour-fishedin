@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>评论</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>正在转发</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>已转发</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn 未显示任何个人主页访客</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>已转发</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>转发</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>您的想法（可选）</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>您已转发过这条动态。</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>移除我的转发</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>已移除转发</translation>
     </message>
 </context>
 <context>

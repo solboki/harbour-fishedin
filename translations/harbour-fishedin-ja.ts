@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>再投稿します</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>再投稿しました</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedInにプロフィールの閲覧者は表示されていません</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>再投稿しました</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>再投稿</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>コメント（任意）</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>この投稿はすでに再投稿しています。</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>再投稿を取り消す</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>再投稿を取り消しました</translation>
     </message>
 </context>
 <context>

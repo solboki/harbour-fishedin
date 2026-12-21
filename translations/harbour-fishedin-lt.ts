@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Komentuoti</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Skelbiama iš naujo</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Paskelbta iš naujo</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nerodo jūsų profilio lankytojų</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Paskelbta iš naujo</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Paskelbti pakartotinai</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Jūsų mintys (neprivaloma)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Šį įrašą jau paskelbėte pakartotinai.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Pašalinti mano pakartotinį paskelbimą</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Pakartotinis paskelbimas pašalintas</translation>
     </message>
 </context>
 <context>

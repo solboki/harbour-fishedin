@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>댓글 달기</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>퍼가는 중</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>퍼갔습니다</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn에 프로필 방문자가 표시되지 않습니다</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>퍼갔습니다</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>퍼가기</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>내 의견 (선택 사항)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>이미 퍼간 게시물입니다.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>내 퍼가기 삭제</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>퍼가기를 삭제했습니다</translation>
     </message>
 </context>
 <context>

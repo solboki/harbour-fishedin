@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Comentar</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>A republicar</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Republicado</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>O LinkedIn não mostra nenhum visitante do seu perfil</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Republicado</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Republicar</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>A sua opinião (opcional)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Já republicou esta publicação.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Remover a minha republicação</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Republicação removida</translation>
     </message>
 </context>
 <context>

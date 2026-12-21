@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Komentovať</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Opätovné zdieľanie</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Znova zdieľané</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nezobrazuje žiadnych návštevníkov vášho profilu</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Znova zdieľané</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Znova zverejniť</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Váš názor (nepovinné)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Tento príspevok ste už znova zverejnili.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Odstrániť moje opätovné zverejnenie</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Opätovné zverejnenie odstránené</translation>
     </message>
 </context>
 <context>

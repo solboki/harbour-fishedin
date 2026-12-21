@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>תגובה</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>מפרסם מחדש</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>פורסם מחדש</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn לא מציג מבקרים בפרופיל שלך</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>פורסם מחדש</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>פרסום מחדש</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>דעתך (לא חובה)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>כבר פרסמת מחדש את הפוסט הזה.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>הסרת הפרסום מחדש שלי</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>הפרסום מחדש הוסר</translation>
     </message>
 </context>
 <context>

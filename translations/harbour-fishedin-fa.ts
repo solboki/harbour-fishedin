@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>نظر دادن</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>در حال بازنشر</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>بازنشر شد</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn هیچ بازدیدکننده‌ای برای پروفایل شما نشان نمی‌دهد</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>بازنشر شد</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>بازنشر</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>نظر شما (اختیاری)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>شما قبلاً این پست را بازنشر کرده‌اید.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>حذف بازنشر من</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>بازنشر حذف شد</translation>
     </message>
 </context>
 <context>

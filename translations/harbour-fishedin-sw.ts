@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Toa maoni</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Inachapisha tena</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Imechapishwa tena</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn haionyeshi mtu yeyote aliyetazama wasifu wako</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Imechapishwa tena</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Chapisha tena</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Maoni yako (si lazima)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Tayari umechapisha tena chapisho hili.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Ondoa uchapishaji wangu tena</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Uchapishaji tena umeondolewa</translation>
     </message>
 </context>
 <context>

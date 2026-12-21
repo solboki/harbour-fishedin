@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>कमेंट करें</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>रीपोस्ट किया जा रहा है</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>रीपोस्ट किया गया</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn आपकी प्रोफ़ाइल का कोई विज़िटर नहीं दिखाता</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>रीपोस्ट किया गया</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>रीपोस्ट करें</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>आपके विचार (वैकल्पिक)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>आप इस पोस्ट को पहले ही रीपोस्ट कर चुके हैं।</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>मेरा रीपोस्ट हटाएँ</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>रीपोस्ट हटाया गया</translation>
     </message>
 </context>
 <context>

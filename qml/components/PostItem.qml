@@ -312,16 +312,13 @@ Column {
                 }
             }
         }
-        // Reposts the publication as it is. It shows to the whole network:
-        // a few seconds are left to cancel.
+        // Reposts the publication, as it is or with a few words, or
+        // removes the user's repost: on a page of its own, as a repost
+        // shows to the whole network.
         BackgroundItem {
             width: parent.width * 0.15
             height: parent.height
-            onClicked: Remorse.popupAction(pageStack.currentPage, qsTr("Reposting"), function() {
-                app.request("repost", [root.post.urn, root.post.threadUrn],
-                            function() { app.toast(qsTr("Reposted")) },
-                            function(e) { app.toast(e.message + (e.detail ? " (" + e.detail + ")" : "")) })
-            })
+            onClicked: pageStack.push(Qt.resolvedUrl("../pages/RepostPage.qml"), { post: root.post })
             Icon {
                 anchors.centerIn: parent
                 width: Theme.iconSizeSmallPlus; height: width

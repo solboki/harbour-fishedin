@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Комментировать</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Репост</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Репост сделан</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn не показывает посетителей вашего профиля</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Репост сделан</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Сделать репост</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Ваше мнение (необязательно)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Вы уже сделали репост этой публикации.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Удалить мой репост</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Репост удалён</translation>
     </message>
 </context>
 <context>

@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Iruzkindu</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Birargitaratzen</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Birargitaratuta</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn-ek ez du zure profilaren bisitaririk erakusten</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Birargitaratuta</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Birargitaratu</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Zure iritzia (aukerakoa)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Dagoeneko birargitaratu duzu argitalpen hau.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Kendu nire birargitalpena</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Birargitalpena kenduta</translation>
     </message>
 </context>
 <context>

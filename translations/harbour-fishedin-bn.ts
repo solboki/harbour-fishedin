@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>কমেন্ট করুন</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>রিপোস্ট করা হচ্ছে</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>রিপোস্ট করা হয়েছে</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn আপনার প্রোফাইলের কোনো দর্শক দেখাচ্ছে না</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>রিপোস্ট করা হয়েছে</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>রিপোস্ট করুন</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>আপনার মতামত (ঐচ্ছিক)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>আপনি ইতিমধ্যে এই পোস্টটি রিপোস্ট করেছেন।</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>আমার রিপোস্ট সরান</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>রিপোস্ট সরানো হয়েছে</translation>
     </message>
 </context>
 <context>

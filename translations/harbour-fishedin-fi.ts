@@ -339,14 +339,6 @@
         <source>Comment</source>
         <translation>Kommentoi</translation>
     </message>
-    <message>
-        <source>Reposting</source>
-        <translation>Julkaistaan uudelleen</translation>
-    </message>
-    <message>
-        <source>Reposted</source>
-        <translation>Julkaistu uudelleen</translation>
-    </message>
 </context>
 <context>
     <name>PostPage</name>
@@ -459,6 +451,33 @@
     <message>
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ei näytä profiilisi katsojia</translation>
+    </message>
+</context>
+<context>
+    <name>RepostPage</name>
+    <message>
+        <source>Reposted</source>
+        <translation>Julkaistu uudelleen</translation>
+    </message>
+    <message>
+        <source>Repost</source>
+        <translation>Julkaise uudelleen</translation>
+    </message>
+    <message>
+        <source>Your thoughts (optional)</source>
+        <translation>Ajatuksesi (valinnainen)</translation>
+    </message>
+    <message>
+        <source>You have already reposted this post.</source>
+        <translation>Olet jo julkaissut tämän julkaisun uudelleen.</translation>
+    </message>
+    <message>
+        <source>Remove my repost</source>
+        <translation>Poista uudelleenjulkaisuni</translation>
+    </message>
+    <message>
+        <source>Repost removed</source>
+        <translation>Uudelleenjulkaisu poistettu</translation>
     </message>
 </context>
 <context>
