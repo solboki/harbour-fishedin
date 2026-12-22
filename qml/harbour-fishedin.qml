@@ -170,7 +170,7 @@ ApplicationWindow {
         }, function(e) {})
     }
 
-    onMeChanged: if (me) { refreshBadges(true); loadGames(); openShared() }
+    onMeChanged: if (me) { refreshBadges(true); loadGames(); openShared(); openPending() }
 
     Timer {
         interval: 10 * 60 * 1000
@@ -217,6 +217,8 @@ ApplicationWindow {
         var path = u.replace(/^https?:\/\/([a-z]+\.)?linkedin\.com/, "")
         var m
         if (path === u) { openWeb(u, title); return }       // another site
+        // The links of LinkedIn's mails: the same pages below /comm.
+        path = path.replace(/^\/comm\//, "/")
         var post = parameter(path, "highlightedUpdateUrn")
         if (post === "" && (m = /^\/feed\/update\/([^\/?#]+)/.exec(path))) post = decodeURIComponent(m[1])
         if (post === "" && (m = /^\/video\/event\/([^\/?#]+)/.exec(path))) post = decodeURIComponent(m[1])
@@ -270,6 +272,15 @@ ApplicationWindow {
         iface: "fr.solodki.fishedin"
         path: "/"
         function activate() { app.activate() }
+        // A link to LinkedIn tapped in another application.
+        function openUrl(urls) {
+            var url = String(urls instanceof Array || (urls && urls.length !== undefined && typeof urls !== "string")
+                             ? (urls[0] || "") : (urls || ""))
+            app.activate()
+            if (url === "") return
+            app.pendingLink = url
+            app.openPending()
+        }
     }
 
     // FishedIn in the sharing menu of Sailfish OS (the "message" method of
@@ -303,6 +314,17 @@ ApplicationWindow {
     // What the sharing menu handed over, until the user is logged in and
     // the contacts can be chosen.
     property var shared: null
+    // A link another application handed over, until the user is logged in.
+    property string pendingLink
+    function openPending() {
+        if (pendingLink === "" || !me) return
+        var url = pendingLink
+        pendingLink = ""
+        // A short link says nothing of where it leads: LinkedIn is asked.
+        if (/^https?:\/\/lnkd\.in\//.test(url))
+            request("resolve", [url], function(target) { openLink(target) }, function(e) { openWeb(url) })
+        else openLink(url)
+    }
     function openShared() {
         if (!shared || !me) return
         var content = shared

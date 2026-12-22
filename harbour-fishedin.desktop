@@ -54,6 +54,12 @@ X-Nemo-Application-Type=silica-qt5
 # In the sharing menu of Sailfish OS: a link, a picture or a document goes
 # to contacts in a private message. See the share adaptor in the main QML file.
 X-Share-Methods=message;
+# Links to LinkedIn tapped in other applications (mail, messages) open in
+# FishedIn: the system calls openUrl of the main QML file with them.
+MimeType=x-url-handler/linkedin.com;x-url-handler/www.linkedin.com;x-url-handler/fr.linkedin.com;x-url-handler/lnkd.in;
+X-Maemo-Service=fr.solodki.harbour-fishedin
+X-Maemo-Object-Path=/
+X-Maemo-Method=fr.solodki.fishedin.openUrl
 
 [X-Sailjail]
 # UserDirs and RemovableMedia: to read the pictures and documents shared

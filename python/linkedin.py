@@ -557,6 +557,19 @@ class Client:
                 return c.get("entityUrn", "")
         return ""
 
+    def resolve(self, url):
+        """Where a short link (lnkd.in) leads: the address it redirects
+        to, or the link itself when it does not say."""
+        request = urllib.request.Request(url, method="HEAD",
+                                         headers={"User-Agent": self.user_agent})
+        try:
+            urllib.request.build_opener(_NoRedirect).open(request, timeout=20).close()
+        except urllib.error.HTTPError as e:
+            return e.headers.get("Location") or url
+        except OSError:
+            pass
+        return url
+
     def private_file(self, url):
         """A picture LinkedIn serves to the logged-in member only (those of
         the messages): downloaded with the session into the cache. Returns

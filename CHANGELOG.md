@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Links to LinkedIn tapped in other applications (mail, messages) open in
+  FishedIn: posts, profiles, jobs and messages on their own pages, the
+  rest in the built-in web view.
+
 ## 0.5.0
 
 - "New post" in the menu of every page: writes a text post.
