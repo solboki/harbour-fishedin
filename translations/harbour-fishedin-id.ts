@@ -2,6 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="id" sourcelanguage="en_GB">
 <context>
+    <name>CompanyPage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Buka di LinkedIn</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Perusahaan</translation>
+    </message>
+    <message>
+        <source>%1 employees</source>
+        <translation>%1 karyawan</translation>
+    </message>
+    <message>
+        <source>%1 followers</source>
+        <translation>%1 pengikut</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Situs web</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Tentang</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>… lihat selengkapnya</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <translation>Postingan</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Tampilkan lainnya</translation>
+    </message>
+</context>
+<context>
     <name>ComposePage</name>
     <message>
         <source>Published</source>

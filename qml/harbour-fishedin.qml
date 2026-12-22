@@ -232,6 +232,8 @@ ApplicationWindow {
             var keywords = parameter(path, "keywords")
             if (keywords) openSection("jobs", { keywords: keywords })
             else openSection("jobs")
+        } else if ((m = /^\/(company|showcase|school)\/([^\/?#]+)\/?(posts\/?|about\/?)?(\?.*)?$/.exec(path))) {
+            pageStack.push(Qt.resolvedUrl("pages/CompanyPage.qml"), { identity: decodeURIComponent(m[2]) })
         } else if (/^\/me\/search-appearances/.test(path)) {
             pageStack.push(Qt.resolvedUrl("pages/SearchAppearancesPage.qml"))
         } else if (/^\/(analytics|me)\/profile-views/.test(path)) {

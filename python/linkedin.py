@@ -1304,6 +1304,53 @@ class Client:
             })
         return {"items": out, "next": start + count, "more": len(order) >= count}
 
+    def company(self, name):
+        """The page of a company, a showcase or a school, by the name in
+        the address of its LinkedIn page."""
+        data = self.get("/organization/companies", "q=universalName&universalName=" + quote(name),
+                        name="company")
+        inc = Included(data)
+        found = [i for i in inc.items if i.get("$type", "").endswith(".Company")]
+        if not found:
+            raise ApiError(404, "company not found")
+        c = max(found, key=len)
+        industries = [i.get("localizedName") for i in inc.items
+                      if i.get("$type", "").endswith(".Industry") and i.get("localizedName")]
+        size = c.get("staffCountRange") or {}
+
+        def number(n):
+            return "{:,}".format(n).replace(",", "\u202f")
+        staff = ""
+        if size.get("start") and size.get("end"):
+            staff = "%s–%s" % (number(size["start"]), number(size["end"]))
+        elif size.get("start"):
+            staff = "%s+" % number(size["start"])
+        following = inc.get(c, "followingInfo") or {}
+        about = c.get("description") or ""
+        if c.get("specialities"):
+            about = (about + "\n\n" + ", ".join(c["specialities"])).strip()
+        return {
+            "name": c.get("name") or "",
+            "tagline": c.get("tagline") or "",
+            "facts": "  ·  ".join(x for x in (industries[0] if industries else "",
+                                              (c.get("headquarter") or {}).get("city") or "") if x),
+            "logo": inc.find_image((c.get("logo") or {}).get("image"), 200),
+            "cover": inc.find_image((c.get("backgroundCoverImage") or {}).get("image"), 800),
+            "about": about,
+            "website": c.get("companyPageUrl") or "",
+            "url": c.get("url") or "",
+            "followers": following.get("followerCount") or 0,
+            "staff": staff,
+        }
+
+    def company_posts(self, name, start=0, count=5):
+        """What a company published, most recent first."""
+        data = self.get("/organization/updatesV2", "companyUniversalName=%s&q=companyFeedByUniversalName"
+                        "&moduleKey=member-share&count=%d&start=%d" % (quote(name), count, start),
+                        name="company-posts")
+        posts, _root = self._updates(data)
+        return {"items": posts, "next": start + count}
+
     def search_appearances(self):
         """How often the member's profile appeared in searches over the last
         week, and LinkedIn's three views of who searched: their companies,

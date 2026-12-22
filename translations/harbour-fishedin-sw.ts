@@ -2,6 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sw" sourcelanguage="en_GB">
 <context>
+    <name>CompanyPage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Fungua katika LinkedIn</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Kampuni</translation>
+    </message>
+    <message>
+        <source>%1 employees</source>
+        <translation>Wafanyakazi %1</translation>
+    </message>
+    <message>
+        <source>%1 followers</source>
+        <translation>Wafuasi %1</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Tovuti</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Kuhusu</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>… ona zaidi</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <translation>Machapisho</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Onyesha zaidi</translation>
+    </message>
+</context>
+<context>
     <name>ComposePage</name>
     <message>
         <source>Published</source>

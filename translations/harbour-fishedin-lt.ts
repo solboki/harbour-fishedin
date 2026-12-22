@@ -2,6 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt" sourcelanguage="en_GB">
 <context>
+    <name>CompanyPage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Atidaryti LinkedIn</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Įmonė</translation>
+    </message>
+    <message>
+        <source>%1 employees</source>
+        <translation>%1 darbuotojų</translation>
+    </message>
+    <message>
+        <source>%1 followers</source>
+        <translation>%1 sekėjų</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Svetainė</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Apie</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>… rodyti daugiau</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <translation>Įrašai</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Rodyti daugiau</translation>
+    </message>
+</context>
+<context>
     <name>ComposePage</name>
     <message>
         <source>Published</source>

@@ -2,6 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sl" sourcelanguage="en_GB">
 <context>
+    <name>CompanyPage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Odpri v LinkedInu</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Podjetje</translation>
+    </message>
+    <message>
+        <source>%1 employees</source>
+        <translation>%1 zaposlenih</translation>
+    </message>
+    <message>
+        <source>%1 followers</source>
+        <translation>%1 sledilcev</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Spletno mesto</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Informacije</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>… prikaži več</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <translation>Objave</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Prikaži več</translation>
+    </message>
+</context>
+<context>
     <name>ComposePage</name>
     <message>
         <source>Published</source>

@@ -2,6 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu" sourcelanguage="en_GB">
 <context>
+    <name>CompanyPage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Megnyitás a LinkedIn-ben</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>Cég</translation>
+    </message>
+    <message>
+        <source>%1 employees</source>
+        <translation>%1 alkalmazott</translation>
+    </message>
+    <message>
+        <source>%1 followers</source>
+        <translation>%1 követő</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Webhely</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Névjegy</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>… továbbiak</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <translation>Bejegyzések</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>Több megjelenítése</translation>
+    </message>
+</context>
+<context>
     <name>ComposePage</name>
     <message>
         <source>Published</source>

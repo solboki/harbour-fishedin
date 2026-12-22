@@ -2,6 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_HK" sourcelanguage="en_GB">
 <context>
+    <name>CompanyPage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>在 LinkedIn 開啟</translation>
+    </message>
+    <message>
+        <source>Company</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>%1 employees</source>
+        <translation>%1 名員工</translation>
+    </message>
+    <message>
+        <source>%1 followers</source>
+        <translation>%1 位關注者</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>網站</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>簡介</translation>
+    </message>
+    <message>
+        <source>… see more</source>
+        <translation>…顯示更多</translation>
+    </message>
+    <message>
+        <source>Posts</source>
+        <translation>帖文</translation>
+    </message>
+    <message>
+        <source>Show more</source>
+        <translation>顯示更多</translation>
+    </message>
+</context>
+<context>
     <name>ComposePage</name>
     <message>
         <source>Published</source>
