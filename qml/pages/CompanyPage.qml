@@ -16,6 +16,19 @@ Page {
     property string website
     property string address
     property int followers
+    property bool following
+    property string companyId
+    property string universalName
+    property bool followBusy
+
+    function follow(on) {
+        followBusy = true
+        app.request("follow_company", [companyId, on], function(now) {
+            followBusy = false
+            following = now
+            followers += now ? 1 : -1
+        }, function(e) { followBusy = false; app.toast(e.message + (e.detail ? " (" + e.detail + ")" : "")) })
+    }
     property string staff
     property bool busy
     property string error
@@ -62,6 +75,9 @@ Page {
             website = c.website
             address = c.url
             followers = c.followers
+            following = c.following
+            companyId = c.id
+            universalName = c.universalName
             staff = c.staff
             loadPosts()
         }, function(e) { busy = false; error = e.message })
@@ -156,9 +172,32 @@ Page {
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
-                visible: page.website !== ""
-                text: qsTr("Website")
-                onClicked: Qt.openUrlExternally(page.website)
+                visible: page.companyId !== ""
+                enabled: !page.followBusy
+                text: page.following ? qsTr("Unfollow") : qsTr("Follow")
+                onClicked: page.follow(!page.following)
+            }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: Theme.paddingMedium
+                visible: page.companyId !== ""
+                Button {
+                    width: Theme.buttonWidthExtraSmall
+                    text: qsTr("Jobs")
+                    onClicked: app.openSection("jobs", { company: page.companyId, companyName: page.name })
+                }
+                Button {
+                    width: Theme.buttonWidthExtraSmall
+                    text: qsTr("People")
+                    onClicked: pageStack.push(Qt.resolvedUrl("CompanyPeoplePage.qml"),
+                                              { identity: page.universalName, title: page.name })
+                }
+                Button {
+                    width: Theme.buttonWidthExtraSmall
+                    visible: page.website !== ""
+                    text: qsTr("Website")
+                    onClicked: Qt.openUrlExternally(page.website)
+                }
             }
 
             SectionHeader { text: qsTr("About"); visible: page.about !== "" }

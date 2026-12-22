@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Vis mer</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Slutt å følge</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Følg</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Stillinger</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Personer</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Åpne i LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Personer</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

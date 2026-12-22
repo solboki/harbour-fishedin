@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Erakutsi gehiago</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Utzi jarraitzeari</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Jarraitu</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Lanak</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Pertsonak</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Ireki LinkedIn-en</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Freskatu</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Pertsonak</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

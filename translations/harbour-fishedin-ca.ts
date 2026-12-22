@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Mostra'n més</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Deixa de seguir</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Segueix</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Feina</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Persones</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Obre a LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Actualitza</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Persones</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

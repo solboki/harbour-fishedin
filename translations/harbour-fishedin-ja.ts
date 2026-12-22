@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>もっと見る</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>フォローをやめる</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>フォローする</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>求人</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>社員</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>LinkedInで開く</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>社員</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

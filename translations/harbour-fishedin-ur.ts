@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>مزید دکھائیں</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>ان فالو کریں</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>فالو کریں</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>ملازمتیں</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>لوگ</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>LinkedIn میں کھولیں</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تازہ کریں</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>لوگ</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

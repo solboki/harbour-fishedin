@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>더 보기</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>팔로우 취소</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>팔로우</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>채용공고</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>사람</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>LinkedIn에서 열기</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>사람</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

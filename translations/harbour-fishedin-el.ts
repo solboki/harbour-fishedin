@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Εμφάνιση περισσότερων</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Διακοπή παρακολούθησης</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Ακολουθήστε</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Θέσεις εργασίας</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Άτομα</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Άνοιγμα στο LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Ανανέωση</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Άτομα</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

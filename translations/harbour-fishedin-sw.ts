@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Onyesha zaidi</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Acha kufuata</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Fuata</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Kazi</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Watu</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Fungua katika LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Onyesha upya</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Watu</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

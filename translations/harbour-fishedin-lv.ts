@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Rādīt vairāk</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Nesekot</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Sekot</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Vakances</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Cilvēki</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Atvērt LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atsvaidzināt</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Cilvēki</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

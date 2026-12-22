@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>睇多啲</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>取消關注</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>關注</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>職位</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>人物</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>喺 LinkedIn 開啟</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>重新整理</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>人物</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

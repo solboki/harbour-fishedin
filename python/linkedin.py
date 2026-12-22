@@ -18,6 +18,7 @@ the login, so the same one is sent here.
 import http.client
 import html
 import hashlib
+import html
 import json
 import mimetypes
 import re
@@ -1172,6 +1173,14 @@ class Client:
                     return picture
             return ""
 
+        def page(item, *fields):
+            """Address of the LinkedIn page of that company or school."""
+            for field in fields:
+                url = (inc.get(item, field) or {}).get("url")
+                if url:
+                    return url
+            return ""
+
         positions = [i for i in inc.items if i.get("$type", "").endswith(".Position")]
         schools = [i for i in inc.items if i.get("$type", "").endswith(".Education")]
         geo = inc.get(p.get("geoLocation") or {}, "geo") or {}
@@ -1192,12 +1201,14 @@ class Client:
                 "subtitle": i.get("companyName") or "",
                 "caption": " · ".join(x for x in (period(i), i.get("locationName") or "") if x),
                 "logo": logo(i, "company"),
+                "link": page(i, "company"),
             } for i in sorted(positions, key=started, reverse=True)],
             "education": [{
                 "title": i.get("schoolName") or "",
                 "subtitle": ", ".join(x for x in (i.get("degreeName"), i.get("fieldOfStudy")) if x),
                 "caption": period(i),
                 "logo": logo(i, "school", "company"),
+                "link": page(i, "school", "company"),
             } for i in sorted(schools, key=started, reverse=True)],
         }
 
@@ -1340,8 +1351,45 @@ class Client:
             "website": c.get("companyPageUrl") or "",
             "url": c.get("url") or "",
             "followers": following.get("followerCount") or 0,
+            "following": bool(following.get("following")),
             "staff": staff,
+            "id": urn_id(c.get("entityUrn")),
+            "universalName": c.get("universalName") or name,
         }
+
+    def follow_company(self, company_id, on=True):
+        """Follows a company, or stops following it."""
+        self.post("/feed/follows", {"urn": "urn:li:fs_followingInfo:urn:li:company:%s" % company_id},
+                  "action=followByEntityUrn" if on else "action=unfollowByEntityUrn",
+                  accept=ACCEPT_JSON, name="follow")
+        return on
+
+    def company_people(self, name):
+        """Members LinkedIn associates with a company: the first ones of
+        its "People" tab. The API no longer serves them: they are read in
+        LinkedIn's own page, which may change without notice."""
+        request = urllib.request.Request(
+            BASE + "/company/%s/people/" % quote(name),
+            headers={"Cookie": self.headers()["Cookie"], "User-Agent": self.user_agent,
+                     "Accept": "text/html", "Accept-Language": self.headers()["Accept-Language"]})
+        try:
+            with self._opener.open(request, timeout=60) as answer:
+                page = answer.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            raise ApiError(e.code, "people of %s" % name)
+        parts = re.split(r'<a [^>]*href="https://www\.linkedin\.com/in/([^/"]+)/"', page)
+        out, seen = [], set()
+        for at in range(1, len(parts) - 1, 2):
+            slug = urllib.parse.unquote(parts[at])
+            body = re.sub(r"<svg.*?</svg>", "", parts[at + 1][:6000], flags=re.S)
+            texts = [t for t in (html.unescape(x).strip() for x in re.findall(r">([^<>]+)<", body)) if t]
+            # A person card: the name, then the degree ("· 2nd"), then the headline.
+            if slug in seen or len(texts) < 2 or not texts[1].startswith("·"):
+                continue
+            seen.add(slug)
+            out.append({"identity": slug, "name": texts[0], "degree": texts[1].lstrip("· ").strip(),
+                        "headline": texts[2] if len(texts) > 2 else ""})
+        return {"items": out}
 
     def company_posts(self, name, start=0, count=5):
         """What a company published, most recent first."""
@@ -1439,9 +1487,14 @@ class Client:
 
     # -- jobs -----------------------------------------------------------
 
-    def jobs(self, keywords="", start=0, count=20):
-        """Job search; without keywords, LinkedIn's suggestions for the member."""
-        if keywords:
+    def jobs(self, keywords="", start=0, count=20, company=""):
+        """Job search; without keywords, LinkedIn's suggestions for the member.
+        company: the number of a company, for its own offers."""
+        if company:
+            query = "(origin:COMPANY_PAGE_JOBS_CLUSTER_EXPANSION,%sselectedFilters:(company:List(%s))," \
+                "spellCorrectionEnabled:true)" % ("keywords:%s," % quote(keywords) if keywords else "",
+                                                  quote(company))
+        elif keywords:
             query = "(origin:JOB_SEARCH_PAGE_QUERY_EXPANSION,keywords:%s,spellCorrectionEnabled:true)" \
                 % quote(keywords)
         else:

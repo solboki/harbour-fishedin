@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Prikaži više</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Prestani pratiti</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Prati</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Poslovi</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Osobe</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Otvori u LinkedInu</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Osvježi</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Osobe</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

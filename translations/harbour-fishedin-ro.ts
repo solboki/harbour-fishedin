@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Afișează mai mult</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Nu mai urmăriți</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Urmăriți</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Joburi</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Persoane</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Deschide în LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Reîmprospătează</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Persoane</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

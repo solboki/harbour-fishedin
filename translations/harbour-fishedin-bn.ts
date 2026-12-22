@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>আরও দেখুন</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>অনুসরণ বন্ধ করুন</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>অনুসরণ করুন</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>চাকরি</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>ব্যক্তি</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>LinkedIn-এ খুলুন</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>রিফ্রেশ করুন</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>ব্যক্তি</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

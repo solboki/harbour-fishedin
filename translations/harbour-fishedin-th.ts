@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>แสดงเพิ่มเติม</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>เลิกติดตาม</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>ติดตาม</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>งาน</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>บุคคล</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>เปิดใน LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>รีเฟรช</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>บุคคล</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

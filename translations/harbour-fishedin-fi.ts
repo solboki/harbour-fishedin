@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Näytä lisää</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Lopeta seuraaminen</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Seuraa</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Työpaikat</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Henkilöt</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Avaa LinkedInissä</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Päivitä</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Henkilöt</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

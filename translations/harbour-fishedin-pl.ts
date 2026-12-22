@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Pokaż więcej</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Przestań obserwować</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Obserwuj</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Praca</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Osoby</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Otwórz w LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Odśwież</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Osoby</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

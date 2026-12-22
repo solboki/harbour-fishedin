@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>显示更多</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>取消关注</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>关注</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>职位</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>会员</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>在 LinkedIn 中打开</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>会员</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

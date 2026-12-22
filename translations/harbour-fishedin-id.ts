@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Tampilkan lainnya</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Berhenti mengikuti</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Ikuti</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Pekerjaan</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Orang</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Buka di LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Segarkan</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Orang</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

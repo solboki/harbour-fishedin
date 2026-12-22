@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Daha fazla göster</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Takibi bırak</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Takip et</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>İş İlanları</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Kişiler</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>LinkedIn'de aç</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Kişiler</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

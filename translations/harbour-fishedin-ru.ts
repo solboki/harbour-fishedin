@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Показать ещё</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Отменить отслеживание</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Отслеживать</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Вакансии</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Люди</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Открыть в LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Люди</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>הצג עוד</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>הפסק לעקוב</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>עקוב</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>משרות</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>אנשים</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>פתיחה ב-LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>רענון</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>אנשים</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

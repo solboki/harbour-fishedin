@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>نمایش بیشتر</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>لغو دنبال کردن</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>دنبال کردن</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>مشاغل</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>افراد</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>باز کردن در LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تازه‌سازی</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>افراد</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

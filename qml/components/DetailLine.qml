@@ -8,6 +8,7 @@ Row {
     property string subtitle
     property string caption
     property string logo
+    property string link       // the LinkedIn page of the company or the school
     x: Theme.horizontalPageMargin
     width: parent.width - 2 * x
     spacing: Theme.paddingMedium
@@ -28,6 +29,12 @@ Row {
             sourceSize.height: height
             asynchronous: true
             source: logo
+        }
+        // The logo opens the page of the organisation, when it has one.
+        MouseArea {
+            anchors { fill: parent; margins: -Theme.paddingMedium }
+            enabled: link !== ""
+            onClicked: app.openLink(link)
         }
     }
     Column {

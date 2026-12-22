@@ -10,6 +10,8 @@ Item {
     property bool busy
     property string error
     property string keywords
+    property string company        // the number of a company: its offers only
+    property string companyName
     property int next
     property bool more
     property int total
@@ -19,7 +21,7 @@ Item {
         busy = true
         error = ""
         if (!again) jobs.clear()
-        app.request("jobs", [keywords, again ? next : 0], function(result) {
+        app.request("jobs", [keywords, again ? next : 0, 20, company], function(result) {
             busy = false
             for (var i = 0; i < result.items.length; i++) jobs.append(result.items[i])
             next = result.next
@@ -44,8 +46,8 @@ Item {
         header: Column {
             width: list.width
             PageHeader {
-                title: qsTr("Jobs")
-                description: page.keywords === "" ? qsTr("Offers suggested for you")
+                title: page.companyName || qsTr("Jobs")
+                description: page.keywords === "" && page.company === "" ? qsTr("Offers suggested for you")
                            : (page.total > 1 ? qsTr("%1 offers") : qsTr("%1 offer")).arg(page.total)
             }
             SearchField {

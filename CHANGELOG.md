@@ -3,8 +3,11 @@
 ## Unreleased
 
 - Companies, showcases and schools have a page of the application: logo,
-  cover, industry, size, followers, website, About text and posts. Fixed
-  with it: a tap on a company in the feed opened an error page.
+  cover, industry, size, followers, website, About text and posts, with
+  buttons to follow it or stop, to see its job offers and its people.
+  Fixed with it: a tap on a company in the feed opened an error page.
+- Profiles: the logo beside a position or a diploma opens the page of the
+  company or the school.
 - Search appearances (how often your profile came up in searches, where
   the searchers work, what they do, their keywords) on a page of the
   application instead of LinkedIn's web page; also in the menu of Profile

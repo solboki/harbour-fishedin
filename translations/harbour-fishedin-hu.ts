@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Több megjelenítése</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Követés leállítása</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Követés</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Állások</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Személyek</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Megnyitás a LinkedIn-ben</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Frissítés</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Személyek</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

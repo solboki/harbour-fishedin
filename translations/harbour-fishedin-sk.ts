@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Zobraziť viac</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Prestať sledovať</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Sledovať</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Práca</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Ľudia</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Otvoriť v LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Obnoviť</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Ľudia</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Rodyti daugiau</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Nebesekti</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Sekti</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Darbai</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Žmonės</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Atidaryti LinkedIn</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Žmonės</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>

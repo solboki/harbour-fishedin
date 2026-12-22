@@ -173,12 +173,12 @@ Page {
             SectionHeader { text: qsTr("Experience"); visible: page.experience.length > 0 }
             Repeater {
                 model: page.experience
-                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption; logo: modelData.logo || "" }
+                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption; logo: modelData.logo || ""; link: modelData.link || "" }
             }
             SectionHeader { text: qsTr("Education"); visible: page.education.length > 0 }
             Repeater {
                 model: page.education
-                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption; logo: modelData.logo || "" }
+                DetailLine { title: modelData.title; subtitle: modelData.subtitle; caption: modelData.caption; logo: modelData.logo || ""; link: modelData.link || "" }
             }
 
             SectionHeader { text: qsTr("Activity"); visible: activity.count > 0 }

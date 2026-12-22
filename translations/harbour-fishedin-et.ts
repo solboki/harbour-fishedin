@@ -39,6 +39,37 @@
         <source>Show more</source>
         <translation>Kuva rohkem</translation>
     </message>
+    <message>
+        <source>Unfollow</source>
+        <translation>Lõpeta jälgimine</translation>
+    </message>
+    <message>
+        <source>Follow</source>
+        <translation>Jälgi</translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Töökohad</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Inimesed</translation>
+    </message>
+</context>
+<context>
+    <name>CompanyPeoplePage</name>
+    <message>
+        <source>Open in LinkedIn</source>
+        <translation>Ava LinkedInis</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Inimesed</translation>
+    </message>
 </context>
 <context>
     <name>ComposePage</name>
