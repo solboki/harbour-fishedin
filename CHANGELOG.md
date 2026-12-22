@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 - Companies, showcases and schools have a page of the application: logo,
   cover, industry, size, followers, website, About text and posts, with

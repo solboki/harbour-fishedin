@@ -1,7 +1,7 @@
 %{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.5.1
+Version:    0.6.0
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 URL:        https://github.com/solboki/harbour-fishedin
@@ -105,6 +105,11 @@ exit 0
 %{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
 %changelog
+* Tue Dec 22 2026 Boris Solodki <solboki@solodki.fr> - 0.6.0-1
+- Company pages: follow, job offers, people, posts. Fixes the error page behind a company in the feed.
+- Profiles: the logo of a position or a diploma opens the company or the school.
+- Search appearances on a page of the application.
+
 * Tue Dec 22 2026 Boris Solodki <solboki@solodki.fr> - 0.5.1-1
 - Links to LinkedIn tapped in other applications open in FishedIn.
 
