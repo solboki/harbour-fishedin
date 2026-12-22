@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1
 
 - Links to LinkedIn tapped in other applications (mail, messages) open in
   FishedIn: posts, profiles, jobs and messages on their own pages, the

@@ -1,7 +1,7 @@
 %{!?_userunitdir: %global _userunitdir /usr/lib/systemd/user}
 Name:       harbour-fishedin
 Summary:    Native LinkedIn client for Sailfish OS
-Version:    0.5.0
+Version:    0.5.1
 Release:    %{?release_override}%{!?release_override:1}
 License:    AGPLv3+
 URL:        https://github.com/solboki/harbour-fishedin
@@ -105,6 +105,9 @@ exit 0
 %{_datadir}/dbus-1/services/fr.solodki.harbour-fishedin.service
 
 %changelog
+* Tue Dec 22 2026 Boris Solodki <solboki@solodki.fr> - 0.5.1-1
+- Links to LinkedIn tapped in other applications open in FishedIn.
+
 * Mon Dec 21 2026 Boris Solodki <solboki@solodki.fr> - 0.5.0-1
 - New post, repost (as it is or with your thoughts), deleting your own posts and reposts.
 - Posts sent to contacts in a private message, with a preview in the conversation.
