@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn에 프로필 방문자가 표시되지 않습니다</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>검색 결과 노출</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>퍼가기를 삭제했습니다</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>검색 결과 노출</translation>
     </message>
 </context>
 <context>

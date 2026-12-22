@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ne prikazuje nobenega obiskovalca vašega profila</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Prikazi v iskanjih</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Ponovna objava odstranjena</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Prikazi v iskanjih</translation>
     </message>
 </context>
 <context>

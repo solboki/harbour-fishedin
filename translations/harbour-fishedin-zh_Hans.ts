@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn 未显示任何个人主页访客</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>搜索曝光次数</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>已移除转发</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>搜索曝光次数</translation>
     </message>
 </context>
 <context>

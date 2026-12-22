@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn toont geen bezoekers van je profiel</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Weergaven in zoekresultaten</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Repost verwijderd</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Vernieuwen</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Weergaven in zoekresultaten</translation>
     </message>
 </context>
 <context>

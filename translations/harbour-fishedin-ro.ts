@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nu arată niciun vizitator al profilului tău</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Apariții în căutări</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Redistribuire eliminată</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Reîmprospătează</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Apariții în căutări</translation>
     </message>
 </context>
 <context>

@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn-ek ez du zure profilaren bisitaririk erakusten</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Agerraldiak bilaketetan</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Birargitalpena kenduta</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Freskatu</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Agerraldiak bilaketetan</translation>
     </message>
 </context>
 <context>

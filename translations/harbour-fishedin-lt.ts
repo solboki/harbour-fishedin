@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nerodo jūsų profilio lankytojų</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Pasirodymai paieškose</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Pakartotinis paskelbimas pašalintas</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Atnaujinti</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Pasirodymai paieškose</translation>
     </message>
 </context>
 <context>

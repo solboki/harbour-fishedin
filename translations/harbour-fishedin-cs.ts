@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nezobrazuje žádné návštěvníky vašeho profilu</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Zobrazení ve vyhledávání</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Další sdílení odebráno</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Obnovit</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Zobrazení ve vyhledávání</translation>
     </message>
 </context>
 <context>

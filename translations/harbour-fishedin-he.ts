@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn לא מציג מבקרים בפרופיל שלך</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>הופעות בחיפושים</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>הפרסום מחדש הוסר</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>רענון</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>הופעות בחיפושים</translation>
     </message>
 </context>
 <context>

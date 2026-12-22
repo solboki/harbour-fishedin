@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn nie pokazuje żadnych odwiedzających Twój profil</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Wystąpienia w wynikach wyszukiwania</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Udostępnienie usunięte</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Odśwież</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Wystąpienia w wynikach wyszukiwania</translation>
     </message>
 </context>
 <context>

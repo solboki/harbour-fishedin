@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn আপনার প্রোফাইলের কোনো দর্শক দেখাচ্ছে না</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>সার্চে উপস্থিতি</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>রিপোস্ট সরানো হয়েছে</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>রিফ্রেশ করুন</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>সার্চে উপস্থিতি</translation>
     </message>
 </context>
 <context>

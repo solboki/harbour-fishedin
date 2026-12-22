@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn non mostra alcun visitatore del tuo profilo</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Comparse nelle ricerche</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Diffusione rimossa</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Aggiorna</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Comparse nelle ricerche</translation>
     </message>
 </context>
 <context>

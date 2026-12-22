@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn не показує відвідувачів вашого профілю</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Появи в пошуку</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Репост видалено</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Оновити</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Появи в пошуку</translation>
     </message>
 </context>
 <context>

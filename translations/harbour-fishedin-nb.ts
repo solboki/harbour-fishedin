@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn viser ingen besøkende på profilen din</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Visninger i søk</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Republisering fjernet</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Oppdater</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Visninger i søk</translation>
     </message>
 </context>
 <context>

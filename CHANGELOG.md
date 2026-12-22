@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Search appearances (how often your profile came up in searches, where
+  the searchers work, what they do, their keywords) on a page of the
+  application instead of LinkedIn's web page; also in the menu of Profile
+  views.
+
 ## 0.5.1
 
 - Links to LinkedIn tapped in other applications (mail, messages) open in

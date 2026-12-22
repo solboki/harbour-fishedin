@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedInにプロフィールの閲覧者は表示されていません</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>検索での表示回数</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>再投稿を取り消しました</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>検索での表示回数</translation>
     </message>
 </context>
 <context>

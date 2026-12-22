@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ไม่แสดงผู้เข้าชมโปรไฟล์ของคุณ</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>การปรากฏในการค้นหา</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>ลบรีโพสต์แล้ว</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>รีเฟรช</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>การปรากฏในการค้นหา</translation>
     </message>
 </context>
 <context>

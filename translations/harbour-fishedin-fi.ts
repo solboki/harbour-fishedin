@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ei näytä profiilisi katsojia</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Näkymiset hauissa</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Uudelleenjulkaisu poistettu</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Päivitä</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Näkymiset hauissa</translation>
     </message>
 </context>
 <context>

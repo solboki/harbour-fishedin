@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn haionyeshi mtu yeyote aliyetazama wasifu wako</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Kuonekana katika utafutaji</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Uchapishaji tena umeondolewa</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Onyesha upya</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Kuonekana katika utafutaji</translation>
     </message>
 </context>
 <context>

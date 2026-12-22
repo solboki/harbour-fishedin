@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn ei näita ühtegi sinu profiili külastajat</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Ilmumised otsingutes</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Taaspostitus eemaldatud</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Ilmumised otsingutes</translation>
     </message>
 </context>
 <context>

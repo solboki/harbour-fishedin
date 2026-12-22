@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>LinkedIn tidak menunjukkan sebarang pelawat profil anda</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Kemunculan dalam carian</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>Siaran semula dialih keluar</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Muat semula</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>Kemunculan dalam carian</translation>
     </message>
 </context>
 <context>

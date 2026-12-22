@@ -1304,6 +1304,32 @@ class Client:
             })
         return {"items": out, "next": start + count, "more": len(order) >= count}
 
+    def search_appearances(self):
+        """How often the member's profile appeared in searches over the last
+        week, and LinkedIn's three views of who searched: their companies,
+        their job titles, their keywords."""
+        data = self.get("/identity/searchAppearances", name="search-appearances")
+        inc = Included(data)
+        root = (data or {}).get("data") or {}
+        meta = root.get("metadata") or {}
+        blocks = []
+        for element in root.get("elements") or []:
+            items = []
+            for info in element.get("searchInfos") or []:
+                company = inc.get(info, "miniCompany") or {}
+                title = company.get("name") or info.get("searcherTitle") or info.get("keyword") or ""
+                if title:
+                    items.append({
+                        "title": title,
+                        "subtitle": (inc.get(info, "industry") or {}).get("localizedName") or "",
+                        "logo": inc.find_image(company.get("logo"), 100),
+                        "percent": info.get("appearancePercentage") or 0})
+            if items:
+                blocks.append({"type": element.get("type") or "",
+                               "title": text_of(element.get("title")), "items": items})
+        caption = meta.get("headerTitle") or ""
+        return {"count": meta.get("numAppearances") or 0, "caption": caption, "blocks": blocks}
+
     def profile_views(self):
         """Who viewed the member's profile: the count over the period and the
         viewers LinkedIn agrees to show (some are anonymous or aggregated)."""

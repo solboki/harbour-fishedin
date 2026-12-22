@@ -43,6 +43,10 @@ Item {
         MainMenu {
             busy: page.busy
             canRefresh: false
+            MenuItem {
+                text: qsTr("Search appearances")
+                onClicked: pageStack.push(Qt.resolvedUrl("../pages/SearchAppearancesPage.qml"))
+            }
             MenuItem { text: qsTr("Refresh"); onClicked: page.load() }
         }
 

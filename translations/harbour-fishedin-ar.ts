@@ -487,6 +487,10 @@
         <source>LinkedIn shows no visitor of your profile</source>
         <translation>لا يعرض LinkedIn أي زائر لملفك الشخصي</translation>
     </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>مرات الظهور في البحث</translation>
+    </message>
 </context>
 <context>
     <name>RepostPage</name>
@@ -513,6 +517,17 @@
     <message>
         <source>Repost removed</source>
         <translation>تمت إزالة إعادة النشر</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAppearancesPage</name>
+    <message>
+        <source>Refresh</source>
+        <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>Search appearances</source>
+        <translation>مرات الظهور في البحث</translation>
     </message>
 </context>
 <context>
