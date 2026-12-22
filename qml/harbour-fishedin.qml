@@ -243,7 +243,10 @@ ApplicationWindow {
         } else if (/^\/messaging\//.test(path)) {
             openSection("messages")
         } else {
-            openWeb(u, title)
+            // LinkedIn's pages for phones have no "posts" tab address for a
+            // company, a showcase or a school, which the feed links to:
+            // their main page is opened instead.
+            openWeb(u.replace(/(\/(company|showcase|school)\/[^\/?#]+)\/posts\/?($|[?#])/, "$1/$3"), title)
         }
     }
 
